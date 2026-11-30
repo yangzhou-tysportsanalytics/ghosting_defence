@@ -1,4 +1,4 @@
-"""Phase 3 task 5: is the learned ghost multimodal where it should be (switch or stay at a screen)?
+"""Phase 3: is the learned ghost multimodal where it should be (switch or stay at a screen)?
 
 For on-ball screens in held-out games, the screened defender alone is hidden (individual ghost,
 online) and his mixture is read for 1.4 s after screen contact. Each component with weight

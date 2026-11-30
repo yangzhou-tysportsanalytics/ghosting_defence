@@ -1,0 +1,767 @@
+{
+ "ghost": "learned:cf_gpu_d128_lr1e-3_wins",
+ "n_players": 348,
+ "bootstrap": "games, B=200",
+ "date_cutoff": "2015-12-09",
+ "context": "offense_phases",
+ "metrics": {
+  "nll_ind_adjusted": {
+   "discrimination": 0.9482576518063563,
+   "stability_parity": {
+    "stability": 1.0021355117749873,
+    "r_between_halves": 0.9031985543976725,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9193740659039079,
+    "r_between_halves": 0.8346663084233295,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9806776227093823,
+     "r2_raw": 0.023980675159471443,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.9575209091395429,
+     "r2_raw": 0.0485784043079851,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.9447901369769224,
+     "r2_raw": 0.06600802845201859,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.9311528764118688,
+     1.0016410873274957
+    ],
+    "position_height": [
+     0.893850129410733,
+     0.9869755792529064
+    ],
+    "position_height_guarded_threat": [
+     0.8727795548493418,
+     0.9766000343664516
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.06129296413642547,
+     "spearman": -0.08130383170552738,
+     "pearson_disattenuated_by_D": -0.06294300115751979,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.04336721127002721,
+     "spearman": 0.034188815577376235,
+     "pearson_disattenuated_by_D": 0.044534678125405444,
+     "n_players": 348
+    }
+   }
+  },
+  "nll_ind_within_team": {
+   "discrimination": 0.933267780686268,
+   "stability_parity": {
+    "stability": 1.0010719898262268,
+    "r_between_halves": 0.878310835458191,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.8985068085271116,
+    "r_between_halves": 0.7938914313423123,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9760604454458328,
+     "r2_raw": 0.027976931289734663,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.9606141208247062,
+     "r2_raw": 0.045085316382180385,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.9491363592631742,
+     "r2_raw": 0.061194621933613025,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.9234501865530061,
+     0.9994555304907142
+    ],
+    "position_height": [
+     0.8993873767242738,
+     0.9897212430655373
+    ],
+    "position_height_guarded_threat": [
+     0.8774153037316191,
+     0.9820344267573411
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.017847167848845623,
+     "spearman": -0.03212995947877939,
+     "pearson_disattenuated_by_D": -0.018474222576145085,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.12117609882086673,
+     "spearman": 0.10526927077880684,
+     "pearson_disattenuated_by_D": 0.12543358360752133,
+     "n_players": 348
+    }
+   }
+  },
+  "nll_team_adjusted": {
+   "discrimination": 0.9692627825832724,
+   "stability_parity": {
+    "stability": 1.0074231415906207,
+    "r_between_halves": 0.9473172416170476,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9381410490063404,
+    "r_between_halves": 0.886039143629573,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.8400300462624711,
+     "r2_raw": 0.15992293446347938,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.800975170931948,
+     "r2_raw": 0.19988510579604357,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.7592479891394275,
+     "r2_raw": 0.2443987656312938,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.735446821502437,
+     0.916216119398217
+    ],
+    "position_height": [
+     0.6938705078875179,
+     0.8721470671751735
+    ],
+    "position_height_guarded_threat": [
+     0.6599950325633627,
+     0.8196665204835355
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.12562947376694517,
+     "spearman": -0.1607585677281835,
+     "pearson_disattenuated_by_D": -0.1276059050236228,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": -0.02140436407973595,
+     "spearman": -0.046257517470458615,
+     "pearson_disattenuated_by_D": -0.021741102369947817,
+     "n_players": 348
+    }
+   }
+  },
+  "nll_team_within_team": {
+   "discrimination": 0.9647770620964011,
+   "stability_parity": {
+    "stability": 1.008532173171465,
+    "r_between_halves": 0.9398367722264007,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9292211062260923,
+    "r_between_halves": 0.8708871086913519,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.8155604149152993,
+     "r2_raw": 0.1826811612568945,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.7822650706633835,
+     "r2_raw": 0.21689506890995702,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.7439837512864322,
+     "r2_raw": 0.25784876848623506,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.7095327413080417,
+     0.8967316028763683
+    ],
+    "position_height": [
+     0.6785685770709853,
+     0.856910901720487
+    ],
+    "position_height_guarded_threat": [
+     0.6450474106144871,
+     0.8102251828190254
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.11443717645589002,
+     "spearman": -0.15680952121975392,
+     "pearson_disattenuated_by_D": -0.11650743715499616,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.005318473820532828,
+     "spearman": -0.027764338415412863,
+     "pearson_disattenuated_by_D": 0.005414689295878098,
+     "n_players": 348
+    }
+   }
+  },
+  "d_mean_adjusted": {
+   "discrimination": 0.9029463976385381,
+   "stability_parity": {
+    "stability": 1.0194239236726566,
+    "r_between_halves": 0.8344112018690014,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.8644438222619368,
+    "r_between_halves": 0.7176827421739278,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9689049582528733,
+     "r2_raw": 0.033679016702725884,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.9395633038647422,
+     "r2_raw": 0.06274483397352759,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.922632282013491,
+     "r2_raw": 0.08326151172710639,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.9129036390940846,
+     0.9963961674865975
+    ],
+    "position_height": [
+     0.8711223525561632,
+     0.9756399950037056
+    ],
+    "position_height_guarded_threat": [
+     0.8423094877815205,
+     0.9622213393297481
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.1315713762407097,
+     "spearman": -0.1472969575342961,
+     "pearson_disattenuated_by_D": -0.13846194648896074,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": -0.02435472808749789,
+     "spearman": -0.04571683871407212,
+     "pearson_disattenuated_by_D": -0.02563021801212203,
+     "n_players": 348
+    }
+   }
+  },
+  "d_mean_within_team": {
+   "discrimination": 0.8719842534924244,
+   "stability_parity": {
+    "stability": 1.0277395109837002,
+    "r_between_halves": 0.7893051988983075,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.8235582999980501,
+    "r_between_halves": 0.6501784845554744,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9575912248480609,
+     "r2_raw": 0.04253033293696007,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.938014031451028,
+     "r2_raw": 0.06222902376999995,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.9215212515493313,
+     "r2_raw": 0.08185539955593502,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.8957557408673357,
+     0.9912458544559872
+    ],
+    "position_height": [
+     0.8659706949348839,
+     0.9762653856698804
+    ],
+    "position_height_guarded_threat": [
+     0.8373282010481907,
+     0.967383672765836
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.0960096137509254,
+     "spearman": -0.10953742140845052,
+     "pearson_disattenuated_by_D": -0.10281592837203123,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.05169115904308025,
+     "spearman": 0.030327150023332312,
+     "pearson_disattenuated_by_D": 0.05535564927308528,
+     "n_players": 348
+    }
+   }
+  },
+  "d_mode_adjusted": {
+   "discrimination": 0.9088510770564527,
+   "stability_parity": {
+    "stability": 0.9952857642140798,
+    "r_between_halves": 0.8259726402206823,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.8865318262269934,
+    "r_between_halves": 0.7490273907298062,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9566899568731425,
+     "r2_raw": 0.044899195600593855,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.9326904940975971,
+     "r2_raw": 0.06929096549228986,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.9004879068887839,
+     "r2_raw": 0.1035477007707799,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.8964298667430279,
+     0.9900988548918364
+    ],
+    "position_height": [
+     0.8594361635228508,
+     0.973291169298064
+    ],
+    "position_height_guarded_threat": [
+     0.818114584979408,
+     0.9424138174741906
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.13612402652996788,
+     "spearman": -0.1551637292507062,
+     "pearson_disattenuated_by_D": -0.14278691939811688,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": -0.005935166298552761,
+     "spearman": -0.020936488693363457,
+     "pearson_disattenuated_by_D": -0.0062256761975763505,
+     "n_players": 348
+    }
+   }
+  },
+  "d_mode_within_team": {
+   "discrimination": 0.879615467538431,
+   "stability_parity": {
+    "stability": 0.997700242372347,
+    "r_between_halves": 0.780837956641038,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.8524296551190297,
+    "r_between_halves": 0.6871175087024057,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.9406935122446985,
+     "r2_raw": 0.0576299189177375,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.9268754208844252,
+     "r2_raw": 0.07241095023478472,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.8899523463612774,
+     "r2_raw": 0.10981403302873438,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.8705033362304982,
+     0.9814974360573304
+    ],
+    "position_height": [
+     0.8528477431399311,
+     0.9713040733365097
+    ],
+    "position_height_guarded_threat": [
+     0.8002381413200892,
+     0.9407453459322894
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.09383830540449326,
+     "spearman": -0.1166151810926407,
+     "pearson_disattenuated_by_D": -0.10005383225457168,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.08447708355315971,
+     "spearman": 0.05731949716908901,
+     "pearson_disattenuated_by_D": 0.09007255524009664,
+     "n_players": 348
+    }
+   }
+  },
+  "dev_ft_adjusted": {
+   "discrimination": 0.9608950874875419,
+   "stability_parity": {
+    "stability": 1.0057463143240322,
+    "r_between_halves": 0.9319228525821126,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9430223977398902,
+    "r_between_halves": 0.8737585876415835,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.8487603440722613,
+     "r2_raw": 0.15025152055597457,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.7899081229851128,
+     "r2_raw": 0.2087764578540542,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.7539148765042357,
+     "r2_raw": 0.2474639749412939,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.7619382816236613,
+     0.9114024127403074
+    ],
+    "position_height": [
+     0.7016783629615199,
+     0.8596521520322296
+    ],
+    "position_height_guarded_threat": [
+     0.6615141397242823,
+     0.814557654946213
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.038853860589387175,
+     "spearman": -0.056280675298627236,
+     "pearson_disattenuated_by_D": -0.03963658148063416,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.030534706778776774,
+     "spearman": 0.01859758304040701,
+     "pearson_disattenuated_by_D": 0.031149836203274113,
+     "n_players": 348
+    }
+   }
+  },
+  "dev_ft_within_team": {
+   "discrimination": 0.9554022493709458,
+   "stability_parity": {
+    "stability": 1.006569009937244,
+    "r_between_halves": 0.9230453526857598,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9347140356450181,
+    "r_between_halves": 0.8577183964710094,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.8167647731730647,
+     "r2_raw": 0.17981802598468322,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.7591357241813848,
+     "r2_raw": 0.23677827433173448,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.734001355169611,
+     "r2_raw": 0.2648830277561883,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.7309659473111536,
+     0.8839704618860237
+    ],
+    "position_height": [
+     0.6715275986922636,
+     0.8284302193833042
+    ],
+    "position_height_guarded_threat": [
+     0.6387197319623453,
+     0.8020496350022692
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.013887277010125739,
+     "spearman": -0.04143864997222369,
+     "pearson_disattenuated_by_D": -0.014207706231848617,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.0770918207642238,
+     "spearman": 0.053743553845106026,
+     "pearson_disattenuated_by_D": 0.0788706051947978,
+     "n_players": 348
+    }
+   }
+  },
+  "sag_ft_adjusted": {
+   "discrimination": 0.9800783968147615,
+   "stability_parity": {
+    "stability": 0.9953447174728149,
+    "r_between_halves": 0.9578510110037491,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9581572593108765,
+    "r_between_halves": 0.9223100847041649,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.5189223896774939,
+     "r2_raw": 0.4745399184685406,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.47014238536348607,
+     "r2_raw": 0.5234578919700534,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.3720297914984487,
+     "r2_raw": 0.6210009568786918,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.44338157052470906,
+     0.5933193625775901
+    ],
+    "position_height": [
+     0.4014226415776162,
+     0.5372952502288798
+    ],
+    "position_height_guarded_threat": [
+     0.31176906728338716,
+     0.427253439635998
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": 0.29133956338524863,
+     "spearman": 0.2943123081036461,
+     "pearson_disattenuated_by_D": 0.2942856305707661,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.20543157052791947,
+     "spearman": 0.18998747876382394,
+     "pearson_disattenuated_by_D": 0.20750892384639522,
+     "n_players": 348
+    }
+   }
+  },
+  "sag_ft_within_team": {
+   "discrimination": 0.9783372084835139,
+   "stability_parity": {
+    "stability": 0.994814372910589,
+    "r_between_halves": 0.9545614506975562,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9549421039231526,
+    "r_between_halves": 0.9166563567989418,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.4833145650216073,
+     "r2_raw": 0.5083427729443618,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.43126051540710936,
+     "r2_raw": 0.5602539939497713,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.3264608975945988,
+     "r2_raw": 0.6638626539369246,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.4107358492737988,
+     0.5554320847816789
+    ],
+    "position_height": [
+     0.3625586420294755,
+     0.4992574878490085
+    ],
+    "position_height_guarded_threat": [
+     0.2693480369123637,
+     0.37707169328917495
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": 0.30796561037300596,
+     "spearman": 0.3086679990558051,
+     "pearson_disattenuated_by_D": 0.3113565004333162,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": 0.2225654138230653,
+     "spearman": 0.21474788805063003,
+     "pearson_disattenuated_by_D": 0.2250159953947784,
+     "n_players": 348
+    }
+   }
+  },
+  "help_b_rate": {
+   "discrimination": 0.9024445041728839,
+   "stability_parity": {
+    "stability": 0.9911933942528779,
+    "r_between_halves": 0.8205929914082946,
+    "n_players": 348
+   },
+   "stability_date": {
+    "stability": 0.9312760934524685,
+    "r_between_halves": 0.7696046444745703,
+    "n_players": 344
+   },
+   "independence": {
+    "position": {
+     "independence": 0.691926325359092,
+     "r2_raw": 0.28218066606112757,
+     "n_players": 348
+    },
+    "position_height": {
+     "independence": 0.6934877839212235,
+     "r2_raw": 0.28286435479128913,
+     "n_players": 348
+    },
+    "position_height_guarded_threat": {
+     "independence": 0.2585251195072377,
+     "r2_raw": 0.6739073670373639,
+     "n_players": 348
+    }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.6136983655488523,
+     0.769506887392786
+    ],
+    "position_height": [
+     0.608288311653836,
+     0.7628963477239931
+    ],
+    "position_height_guarded_threat": [
+     0.2035115324331599,
+     0.31082401107818475
+    ]
+   },
+   "external_correlations": {
+    "raptor_defense": {
+     "pearson": -0.28505575616407797,
+     "spearman": -0.29400741531947155,
+     "pearson_disattenuated_by_D": -0.3000679166121747,
+     "n_players": 348
+    },
+    "dbpm": {
+     "pearson": -0.07394854591854015,
+     "spearman": -0.0952596124380812,
+     "pearson_disattenuated_by_D": -0.07784296801747011,
+     "n_players": 348
+    }
+   }
+  }
+ },
+ "sources": {
+  "basketball_reference": "local research use only; do not redistribute",
+  "raptor": "FiveThirtyEight, CC BY 4.0 (attribution required)"
+ }
+}

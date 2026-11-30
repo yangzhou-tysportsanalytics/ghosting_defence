@@ -34,6 +34,20 @@
      "n_players": 348
     }
    },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.7621394467930828,
+     0.9114066608534968
+    ],
+    "position_height": [
+     0.7017005686587126,
+     0.8597127530498527
+    ],
+    "position_height_guarded_threat": [
+     0.6614991702523066,
+     0.8145811146425549
+    ]
+   },
    "external_correlations": {
     "raptor_defense": {
      "pearson": -0.038853860589387175,
@@ -58,37 +72,51 @@
    },
    "stability_date": {
     "stability": 0.9354242556408989,
-    "r_between_halves": 0.8577183964710093,
+    "r_between_halves": 0.8577183964710097,
     "n_players": 344
    },
    "independence": {
     "position": {
-     "independence": 0.8168633766305115,
-     "r2_raw": 0.17981802598468344,
+     "independence": 0.8168633766305117,
+     "r2_raw": 0.17981802598468333,
      "n_players": 348
     },
     "position_height": {
-     "independence": 0.7592653392711384,
-     "r2_raw": 0.2367782743317346,
+     "independence": 0.7592653392711382,
+     "r2_raw": 0.2367782743317347,
      "n_players": 348
     },
     "position_height_guarded_threat": {
      "independence": 0.7341444956918276,
-     "r2_raw": 0.2648830277561883,
+     "r2_raw": 0.26488302775618844,
      "n_players": 348
     }
    },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.7308481258793336,
+     0.8840625489192727
+    ],
+    "position_height": [
+     0.6715541271648031,
+     0.8284745186429247
+    ],
+    "position_height_guarded_threat": [
+     0.6389380441005311,
+     0.8021142466466951
+    ]
+   },
    "external_correlations": {
     "raptor_defense": {
-     "pearson": -0.01388727701012576,
+     "pearson": -0.013887277010125735,
      "spearman": -0.04143864997222369,
-     "pearson_disattenuated_by_D": -0.014203882956432202,
+     "pearson_disattenuated_by_D": -0.014203882956432176,
      "n_players": 348
     },
     "dbpm": {
-     "pearson": 0.07709182076422372,
+     "pearson": 0.07709182076422381,
      "spearman": 0.053743553845106026,
-     "pearson_disattenuated_by_D": 0.07884938121669738,
+     "pearson_disattenuated_by_D": 0.07884938121669748,
      "n_players": 348
     }
    }
@@ -122,6 +150,20 @@
      "n_players": 348
     }
    },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.443310225875815,
+     0.5931343614906859
+    ],
+    "position_height": [
+     0.4012142620140471,
+     0.5371324853812105
+    ],
+    "position_height_guarded_threat": [
+     0.311702682186564,
+     0.4270498084349357
+    ]
+   },
    "external_correlations": {
     "raptor_defense": {
      "pearson": 0.29133956338524863,
@@ -141,30 +183,44 @@
    "discrimination": 0.9783882101073778,
    "stability_parity": {
     "stability": 0.9948885413410066,
-    "r_between_halves": 0.9545614506975564,
+    "r_between_halves": 0.954561450697556,
     "n_players": 348
    },
    "stability_date": {
     "stability": 0.954440801374971,
-    "r_between_halves": 0.9166563567989419,
+    "r_between_halves": 0.9166563567989415,
     "n_players": 344
    },
    "independence": {
     "position": {
-     "independence": 0.48334149890729633,
-     "r2_raw": 0.508342772944362,
+     "independence": 0.4833414989072964,
+     "r2_raw": 0.5083427729443619,
      "n_players": 348
     },
     "position_height": {
-     "independence": 0.4312901627771103,
-     "r2_raw": 0.5602539939497714,
+     "independence": 0.43129016277711046,
+     "r2_raw": 0.5602539939497713,
      "n_players": 348
     },
     "position_height_guarded_threat": {
-     "independence": 0.3264960079808479,
+     "independence": 0.32649600798084794,
      "r2_raw": 0.6638626539369246,
      "n_players": 348
     }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.4108400053330835,
+     0.5553194673287521
+    ],
+    "position_height": [
+     0.36273070987341727,
+     0.4991128742354894
+    ],
+    "position_height_guarded_threat": [
+     0.2695290444730056,
+     0.3769940280277609
+    ]
    },
    "external_correlations": {
     "raptor_defense": {
@@ -174,9 +230,9 @@
      "n_players": 348
     },
     "dbpm": {
-     "pearson": 0.22256541382306533,
+     "pearson": 0.2225654138230653,
      "spearman": 0.21474788805063003,
-     "pearson_disattenuated_by_D": 0.2250101304780695,
+     "pearson_disattenuated_by_D": 0.22501013047806948,
      "n_players": 348
     }
    }
@@ -209,6 +265,20 @@
      "r2_raw": 0.6739073670373639,
      "n_players": 348
     }
+   },
+   "independence_ci95_player_bootstrap": {
+    "position": [
+     0.6141550528239696,
+     0.7694375381962141
+    ],
+    "position_height": [
+     0.6087932755450108,
+     0.7631658723694698
+    ],
+    "position_height_guarded_threat": [
+     0.20432507255087673,
+     0.3120102032079287
+    ]
    },
    "external_correlations": {
     "raptor_defense": {

@@ -1,0 +1,233 @@
+{
+ "n_team_games": 1262,
+ "units": "points allowed per 100 possessions per 10 pp",
+ "equation": "y_i = alpha_d(i) [+ delta_o(i)] + beta' x_i + e_i, WLS with weights = possessions; i = team-game; x_i = early-help rate, or early and late rates",
+ "rows": {
+  "team_fe": {
+   "early_alone": {
+    "twoway_cgm": {
+     "coef": -1.382221960670091,
+     "se": 0.7220651994156467,
+     "ci95": [
+      -2.7974697515247584,
+      0.03302583018457678
+     ],
+     "p_normal": 0.055586689399581335
+    },
+    "dyadic": {
+     "coef": -1.382221960670091,
+     "se": 0.7184969824153266,
+     "ci95": [
+      -2.790476046204131,
+      0.02603212486394918
+     ],
+     "p_normal": 0.05438359027136008
+    },
+    "wcr_p_defence_clusters": 0.073,
+    "wcr_p_opponent_clusters": 0.0762,
+    "wcr_mcse_defence_clusters": 0.002601495104296329,
+    "wcr_mcse_opponent_clusters": 0.0026533111400664266
+   },
+   "joint_early": {
+    "twoway_cgm": {
+     "coef": -1.2688790502523402,
+     "se": 0.7049224022245373,
+     "ci95": [
+      -2.6505269586124336,
+      0.11276885810775322
+     ],
+     "p_normal": 0.07185644370768585
+    },
+    "dyadic": {
+     "coef": -1.2688790502523402,
+     "se": 0.6950479600829604,
+     "ci95": [
+      -2.631173052014942,
+      0.09341495151026225
+     ],
+     "p_normal": 0.06791064548483394
+    },
+    "wcr_p_defence_clusters": 0.0918,
+    "wcr_p_opponent_clusters": 0.0992,
+    "wcr_mcse_defence_clusters": 0.0028875785376299462,
+    "wcr_mcse_opponent_clusters": 0.0029894530742208174
+   },
+   "joint_late": {
+    "twoway_cgm": {
+     "coef": 0.6587846939289799,
+     "se": 0.5492424081287692,
+     "ci95": [
+      -0.4177304260034079,
+      1.7352998138613676
+     ],
+     "p_normal": 0.23035592550119
+    },
+    "dyadic": {
+     "coef": 0.6587846939289799,
+     "se": 0.42468551584389425,
+     "ci95": [
+      -0.17359891712505293,
+      1.4911683049830127
+     ],
+     "p_normal": 0.12084669860896957
+    },
+    "wcr_p_defence_clusters": 0.2449,
+    "wcr_p_opponent_clusters": 0.2519,
+    "wcr_mcse_defence_clusters": 0.0043004939745153094,
+    "wcr_mcse_opponent_clusters": 0.0043412583028846876
+   },
+   "early_minus_late": {
+    "twoway_cgm": {
+     "coef": -1.9276637441812685,
+     "se": 0.9235318796824337,
+     "ci95": [
+      -3.7377862283588383,
+      -0.11754126000369874
+     ],
+     "p_normal": 0.03686340654575471
+    },
+    "dyadic": {
+     "coef": -1.9276637441812685,
+     "se": 0.9031525164354408,
+     "ci95": [
+      -3.6978426763947327,
+      -0.15748481196780462
+     ],
+     "p_normal": 0.032812314436700074
+    },
+    "wcr_p_defence_clusters": 0.0525,
+    "wcr_p_opponent_clusters": 0.0465,
+    "wcr_mcse_defence_clusters": 0.0022304422178681797,
+    "wcr_mcse_opponent_clusters": 0.0021057583958854786
+   }
+  },
+  "team_and_opponent_fe": {
+   "early_alone": {
+    "twoway_cgm": {
+     "coef": -0.9663319708910247,
+     "se": 0.48106000492453427,
+     "ci95": [
+      -1.909209580543112,
+      -0.023454361238937627
+     ],
+     "p_normal": 0.04456306080044303
+    },
+    "dyadic": {
+     "coef": -0.9663319708910247,
+     "se": 0.5024477023565378,
+     "ci95": [
+      -1.951129467509839,
+      0.018465525727789367
+     ],
+     "p_normal": 0.0544488037023636
+    },
+    "wcr_p_defence_clusters": 0.0669,
+    "wcr_p_opponent_clusters": 0.0537,
+    "wcr_mcse_defence_clusters": 0.0024986122761106082,
+    "wcr_mcse_opponent_clusters": 0.0022543600453169394
+   },
+   "joint_early": {
+    "twoway_cgm": {
+     "coef": -0.8200360434962051,
+     "se": 0.4995286012732159,
+     "ci95": [
+      -1.7991121019917085,
+      0.15904001499929807
+     ],
+     "p_normal": 0.10066882126791299
+    },
+    "dyadic": {
+     "coef": -0.8200360434962051,
+     "se": 0.5354294212509089,
+     "ci95": [
+      -1.8694777091479864,
+      0.22940562215557625
+     ],
+     "p_normal": 0.1256339279129044
+    },
+    "wcr_p_defence_clusters": 0.1192,
+    "wcr_p_opponent_clusters": 0.1154,
+    "wcr_mcse_defence_clusters": 0.0032403990523702264,
+    "wcr_mcse_opponent_clusters": 0.0031952002958332754
+   },
+   "joint_late": {
+    "twoway_cgm": {
+     "coef": 0.7367612383510115,
+     "se": 0.5352899790575854,
+     "ci95": [
+      -0.3124071206018558,
+      1.785929597303879
+     ],
+     "p_normal": 0.1687047005114315
+    },
+    "dyadic": {
+     "coef": 0.7367612383510115,
+     "se": 0.5152422115777612,
+     "ci95": [
+      -0.2731134963414005,
+      1.7466359730434233
+     ],
+     "p_normal": 0.15273658551757485
+    },
+    "wcr_p_defence_clusters": 0.1803,
+    "wcr_p_opponent_clusters": 0.1792,
+    "wcr_mcse_defence_clusters": 0.0038445635730088652,
+    "wcr_mcse_opponent_clusters": 0.00383538877047713
+   },
+   "early_minus_late": {
+    "twoway_cgm": {
+     "coef": -1.556797281846547,
+     "se": 0.5980211241547115,
+     "ci95": [
+      -2.7289186851897815,
+      -0.3846758785033123
+     ],
+     "p_normal": 0.009234513361366048
+    },
+    "dyadic": {
+     "coef": -1.556797281846547,
+     "se": 0.5600022211515778,
+     "ci95": [
+      -2.654401635303639,
+      -0.4591929283894544
+     ],
+     "p_normal": 0.00543615567617195
+    },
+    "wcr_p_defence_clusters": 0.0208,
+    "wcr_p_opponent_clusters": 0.0151,
+    "wcr_mcse_defence_clusters": 0.0014272139622247943,
+    "wcr_mcse_opponent_clusters": 0.0012195686675105578
+   }
+  }
+ },
+ "sampling_noise": {
+  "within_team_var_early": 0.005188411574371473,
+  "binomial_var_mean": 0.0026922529618960203,
+  "share_noise": 0.5188973394467383,
+  "mean_screens_per_team_game": 74.05150554675119
+ },
+ "threshold_grid": {
+  "single": 11,
+  "early_minus_late": 10,
+  "taus": [
+   0.4,
+   0.6,
+   0.8,
+   1.0,
+   1.2,
+   1.4,
+   1.6,
+   1.8,
+   2.0,
+   2.4,
+   3.0
+  ]
+ },
+ "bootstrap": {
+  "draws": 9999,
+  "seed": 20261130,
+  "weights": "Webb six-point",
+  "studentisation": "two-way CGM",
+  "mcse": "sqrt(p (1 - p) / draws)"
+ }
+}

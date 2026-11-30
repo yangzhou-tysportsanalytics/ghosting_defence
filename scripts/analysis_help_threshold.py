@@ -1,4 +1,4 @@
-"""Early-help threshold curve, censoring and garbage-time checks (SSAC27 review, 2026-11-02).
+"""Early-help threshold curve, censoring and garbage-time checks (2026-11-02).
 
 The team-game panel (analysis_team_game_panel.py) defines early help as third-defender help
 within 1 s of on-ball screen contact. The 1 s threshold was chosen after the first results, so:
@@ -184,6 +184,9 @@ def main() -> None:
         },
     }
     rep["threshold_curve"] = curve(S, pts)
+    # pooled (no fixed effects) joint model at 1 s, for the pooled column of the journal Table 9
+    Pn1 = rates(S, 1.0).join(pts, on=["game_id", "defense_team_id"], how="inner")
+    rep["pooled_1s"] = {"single": fit(Pn1, ["early"], ()), "joint": fit(Pn1, ["early", "late"], ())}
     rep["censoring_left_ge_3s"] = curve(S.filter(pl.col("left_s") >= 3), pts, [1.0])
     rep["censoring_left_ge_1s"] = curve(S.filter(pl.col("left_s") >= 1), pts, [1.0])
     rep["no_garbage_time"] = curve(S.filter(~pl.col("garbage")), points(cfg, True), [1.0])

@@ -1,4 +1,4 @@
-"""Compute used for the learned ghost (public source for the compute figures; writing v0.10).
+"""Compute used for the learned ghost (public source for the compute figures).
 
 From the cluster job outputs (reports/logs/cluster/slurm-ghost-*.out, lines "<time> [<job>]
 start|done <step>") and the training histories (runs/phase3/<version>_all_<tag>/history.json):

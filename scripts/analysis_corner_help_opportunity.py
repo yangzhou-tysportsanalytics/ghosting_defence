@@ -1,4 +1,4 @@
-"""Corner help per drive opportunity (SSAC27 review c, 2026-11-02).
+"""Corner help per drive opportunity (2026-11-02).
 
 analysis_help_left_man.py gives help rates per 1,000 steps spent guarding a man in a location.
 Reviewers asked for rates per opportunity, a strict corner, intervals and the cost of leaving.

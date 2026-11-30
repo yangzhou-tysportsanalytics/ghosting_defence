@@ -1,0 +1,606 @@
+{
+ "model": "hmm_strat_help",
+ "lanes": [
+  "hmm_stable",
+  "hmm_raw",
+  "min_residual",
+  "rule_hold",
+  "nearest",
+  "franks_fixed"
+ ],
+ "hold_steps": 5,
+ "B_two_moments": {
+  "A1": {
+   "n_defender_pairs": 167,
+   "n_analyst_changed": 42,
+   "mean_seconds_between_moments": 4.7700000000000005,
+   "lanes": {
+    "hmm_stable": {
+     "agree_changed": 0.8622754491017964,
+     "agree_ci95": [
+      0.8101188164945251,
+      0.9107242063492063
+     ],
+     "both_moments_correct": 0.8263473053892215,
+     "both_correct_ci95": [
+      0.7650602409638554,
+      0.8819875776397516
+     ],
+     "recall_of_changes": 0.6904761904761905,
+     "false_change_rate": 0.08,
+     "mean_lane_changes_when_unchanged": 0.208,
+     "mean_lane_changes_when_changed": 0.9523809523809523,
+     "share_unchanged_with_any_lane_change": 0.144
+    },
+    "hmm_raw": {
+     "agree_changed": 0.8682634730538922,
+     "agree_ci95": [
+      0.8159509202453987,
+      0.9176470588235294
+     ],
+     "both_moments_correct": 0.8323353293413174,
+     "both_correct_ci95": [
+      0.7705781877968579,
+      0.8888888888888888
+     ],
+     "recall_of_changes": 0.6904761904761905,
+     "false_change_rate": 0.072,
+     "mean_lane_changes_when_unchanged": 0.224,
+     "mean_lane_changes_when_changed": 0.9761904761904762,
+     "share_unchanged_with_any_lane_change": 0.144,
+     "extra_changes_vs_hmm_when_unchanged": 0.016,
+     "extra_changes_ci95": [
+      0.0,
+      0.051735382308845515
+     ],
+     "agree_minus_hmm": 0.005988023952095809,
+     "agree_minus_hmm_ci95": [
+      0.0,
+      0.018636451863354022
+     ]
+    },
+    "min_residual": {
+     "agree_changed": 0.8682634730538922,
+     "agree_ci95": [
+      0.8202159955335334,
+      0.9127906976744186
+     ],
+     "both_moments_correct": 0.8502994011976048,
+     "both_correct_ci95": [
+      0.8,
+      0.89503565463189
+     ],
+     "recall_of_changes": 0.7619047619047619,
+     "false_change_rate": 0.096,
+     "mean_lane_changes_when_unchanged": 0.68,
+     "mean_lane_changes_when_changed": 1.5714285714285714,
+     "share_unchanged_with_any_lane_change": 0.328,
+     "extra_changes_vs_hmm_when_unchanged": 0.472,
+     "extra_changes_ci95": [
+      0.265302257266543,
+      0.725202661622644
+     ],
+     "agree_minus_hmm": 0.005988023952095809,
+     "agree_minus_hmm_ci95": [
+      -0.03636363636363636,
+      0.04878796947478673
+     ]
+    },
+    "rule_hold": {
+     "agree_changed": 0.874251497005988,
+     "agree_ci95": [
+      0.8271604938271605,
+      0.9171597633136095
+     ],
+     "both_moments_correct": 0.8502994011976048,
+     "both_correct_ci95": [
+      0.8023952095808383,
+      0.893491124260355
+     ],
+     "recall_of_changes": 0.7380952380952381,
+     "false_change_rate": 0.08,
+     "mean_lane_changes_when_unchanged": 0.304,
+     "mean_lane_changes_when_changed": 1.0714285714285714,
+     "share_unchanged_with_any_lane_change": 0.192,
+     "extra_changes_vs_hmm_when_unchanged": 0.096,
+     "extra_changes_ci95": [
+      0.02306818181818182,
+      0.176
+     ],
+     "agree_minus_hmm": 0.011976047904191617,
+     "agree_minus_hmm_ci95": [
+      -0.01853023909985935,
+      0.04608474774213623
+     ]
+    },
+    "nearest": {
+     "agree_changed": 0.7724550898203593,
+     "agree_ci95": [
+      0.7142857142857143,
+      0.8291139240506329
+     ],
+     "both_moments_correct": 0.6646706586826348,
+     "both_correct_ci95": [
+      0.6097560975609756,
+      0.7222222222222222
+     ],
+     "recall_of_changes": 0.8333333333333334,
+     "false_change_rate": 0.248,
+     "mean_lane_changes_when_unchanged": 0.896,
+     "mean_lane_changes_when_changed": 2.0952380952380953,
+     "share_unchanged_with_any_lane_change": 0.464,
+     "extra_changes_vs_hmm_when_unchanged": 0.688,
+     "extra_changes_ci95": [
+      0.44440203562340963,
+      0.9752066115702479
+     ],
+     "agree_minus_hmm": -0.08982035928143713,
+     "agree_minus_hmm_ci95": [
+      -0.16463593974175036,
+      -0.012193274205469338
+     ]
+    },
+    "franks_fixed": {
+     "agree_changed": 0.8802395209580839,
+     "agree_ci95": [
+      0.8343921747042766,
+      0.9263915906030226
+     ],
+     "both_moments_correct": 0.8682634730538922,
+     "both_correct_ci95": [
+      0.8214285714285714,
+      0.9132947976878613
+     ],
+     "recall_of_changes": 0.6904761904761905,
+     "false_change_rate": 0.056,
+     "mean_lane_changes_when_unchanged": 0.184,
+     "mean_lane_changes_when_changed": 0.8095238095238095,
+     "share_unchanged_with_any_lane_change": 0.12,
+     "extra_changes_vs_hmm_when_unchanged": -0.024,
+     "extra_changes_ci95": [
+      -0.054270613107822406,
+      0.0
+     ],
+     "agree_minus_hmm": 0.017964071856287425,
+     "agree_minus_hmm_ci95": [
+      0.0,
+      0.042175063891931326
+     ]
+    }
+   }
+  },
+  "A2": {
+   "n_defender_pairs": 169,
+   "n_analyst_changed": 32,
+   "mean_seconds_between_moments": 4.7700000000000005,
+   "lanes": {
+    "hmm_stable": {
+     "agree_changed": 0.8757396449704142,
+     "agree_ci95": [
+      0.8187357954545454,
+      0.9248554913294798
+     ],
+     "both_moments_correct": 0.8461538461538461,
+     "both_correct_ci95": [
+      0.783625730994152,
+      0.9000146198830409
+     ],
+     "recall_of_changes": 0.78125,
+     "false_change_rate": 0.10218978102189781,
+     "mean_lane_changes_when_unchanged": 0.26277372262773724,
+     "mean_lane_changes_when_changed": 1.03125,
+     "share_unchanged_with_any_lane_change": 0.18248175182481752
+    },
+    "hmm_raw": {
+     "agree_changed": 0.8875739644970414,
+     "agree_ci95": [
+      0.8333333333333334,
+      0.9329794129448439
+     ],
+     "both_moments_correct": 0.8579881656804734,
+     "both_correct_ci95": [
+      0.7975440708239496,
+      0.9085844155844155
+     ],
+     "recall_of_changes": 0.8125,
+     "false_change_rate": 0.0948905109489051,
+     "mean_lane_changes_when_unchanged": 0.2773722627737226,
+     "mean_lane_changes_when_changed": 1.09375,
+     "share_unchanged_with_any_lane_change": 0.18248175182481752,
+     "extra_changes_vs_hmm_when_unchanged": 0.014598540145985401,
+     "extra_changes_ci95": [
+      0.0,
+      0.04616279069767437
+     ],
+     "agree_minus_hmm": 0.011834319526627219,
+     "agree_minus_hmm_ci95": [
+      0.0,
+      0.029766360136869095
+     ]
+    },
+    "min_residual": {
+     "agree_changed": 0.8461538461538461,
+     "agree_ci95": [
+      0.7950124223602484,
+      0.8944181104936253
+     ],
+     "both_moments_correct": 0.8224852071005917,
+     "both_correct_ci95": [
+      0.7713975155279503,
+      0.8705882352941177
+     ],
+     "recall_of_changes": 0.84375,
+     "false_change_rate": 0.15328467153284672,
+     "mean_lane_changes_when_unchanged": 0.6934306569343066,
+     "mean_lane_changes_when_changed": 1.8125,
+     "share_unchanged_with_any_lane_change": 0.3357664233576642,
+     "extra_changes_vs_hmm_when_unchanged": 0.4306569343065693,
+     "extra_changes_ci95": [
+      0.25396520146520146,
+      0.6541488613620381
+     ],
+     "agree_minus_hmm": -0.029585798816568046,
+     "agree_minus_hmm_ci95": [
+      -0.07471264367816093,
+      0.012269938650306749
+     ]
+    },
+    "rule_hold": {
+     "agree_changed": 0.8520710059171598,
+     "agree_ci95": [
+      0.803680981595092,
+      0.8971428571428571
+     ],
+     "both_moments_correct": 0.834319526627219,
+     "both_correct_ci95": [
+      0.7848101265822784,
+      0.8809624697336561
+     ],
+     "recall_of_changes": 0.78125,
+     "false_change_rate": 0.13138686131386862,
+     "mean_lane_changes_when_unchanged": 0.36496350364963503,
+     "mean_lane_changes_when_changed": 1.09375,
+     "share_unchanged_with_any_lane_change": 0.22627737226277372,
+     "extra_changes_vs_hmm_when_unchanged": 0.10218978102189781,
+     "extra_changes_ci95": [
+      0.034235005553498704,
+      0.18045112781954886
+     ],
+     "agree_minus_hmm": -0.023668639053254437,
+     "agree_minus_hmm_ci95": [
+      -0.05715106732348112,
+      0.012196992368696683
+     ]
+    },
+    "nearest": {
+     "agree_changed": 0.7337278106508875,
+     "agree_ci95": [
+      0.6602239884393063,
+      0.8011695906432749
+     ],
+     "both_moments_correct": 0.6390532544378699,
+     "both_correct_ci95": [
+      0.5769117647058823,
+      0.6983240223463687
+     ],
+     "recall_of_changes": 0.875,
+     "false_change_rate": 0.29927007299270075,
+     "mean_lane_changes_when_unchanged": 0.927007299270073,
+     "mean_lane_changes_when_changed": 2.125,
+     "share_unchanged_with_any_lane_change": 0.48175182481751827,
+     "extra_changes_vs_hmm_when_unchanged": 0.6642335766423357,
+     "extra_changes_ci95": [
+      0.4557683521169662,
+      0.9126984126984127
+     ],
+     "agree_minus_hmm": -0.14201183431952663,
+     "agree_minus_hmm_ci95": [
+      -0.20987824841416,
+      -0.06748466257668712
+     ]
+    },
+    "franks_fixed": {
+     "agree_changed": 0.8757396449704142,
+     "agree_ci95": [
+      0.8291003616636528,
+      0.9202506274400446
+     ],
+     "both_moments_correct": 0.8698224852071006,
+     "both_correct_ci95": [
+      0.8209876543209876,
+      0.9161676646706587
+     ],
+     "recall_of_changes": 0.78125,
+     "false_change_rate": 0.10218978102189781,
+     "mean_lane_changes_when_unchanged": 0.23357664233576642,
+     "mean_lane_changes_when_changed": 0.90625,
+     "share_unchanged_with_any_lane_change": 0.16058394160583941,
+     "extra_changes_vs_hmm_when_unchanged": -0.029197080291970802,
+     "extra_changes_ci95": [
+      -0.07827285176309484,
+      0.013335570469798646
+     ],
+     "agree_minus_hmm": 0.0,
+     "agree_minus_hmm_ci95": [
+      -0.028093855138703737,
+      0.02976190476190476
+     ]
+    }
+   }
+  },
+  "both": {
+   "n_defender_pairs": 134,
+   "n_analyst_changed": 23,
+   "mean_seconds_between_moments": 4.7700000000000005,
+   "lanes": {
+    "hmm_stable": {
+     "agree_changed": 0.9253731343283582,
+     "agree_ci95": [
+      0.8749768518518518,
+      0.965283764367816
+     ],
+     "both_moments_correct": 0.9029850746268657,
+     "both_correct_ci95": [
+      0.8449612403100775,
+      0.9517324043457723
+     ],
+     "recall_of_changes": 0.9130434782608695,
+     "false_change_rate": 0.07207207207207207,
+     "mean_lane_changes_when_unchanged": 0.1981981981981982,
+     "mean_lane_changes_when_changed": 1.173913043478261,
+     "share_unchanged_with_any_lane_change": 0.13513513513513514
+    },
+    "hmm_raw": {
+     "agree_changed": 0.9328358208955224,
+     "agree_ci95": [
+      0.8814814814814815,
+      0.9710144927536232
+     ],
+     "both_moments_correct": 0.9104477611940298,
+     "both_correct_ci95": [
+      0.8538414634146341,
+      0.9568345323741008
+     ],
+     "recall_of_changes": 0.9130434782608695,
+     "false_change_rate": 0.06306306306306306,
+     "mean_lane_changes_when_unchanged": 0.21621621621621623,
+     "mean_lane_changes_when_changed": 1.2173913043478262,
+     "share_unchanged_with_any_lane_change": 0.13513513513513514,
+     "extra_changes_vs_hmm_when_unchanged": 0.018018018018018018,
+     "extra_changes_ci95": [
+      0.0,
+      0.05770631067961158
+     ],
+     "agree_minus_hmm": 0.007462686567164179,
+     "agree_minus_hmm_ci95": [
+      0.0,
+      0.024
+     ]
+    },
+    "min_residual": {
+     "agree_changed": 0.917910447761194,
+     "agree_ci95": [
+      0.8704967323850843,
+      0.9596854838709677
+     ],
+     "both_moments_correct": 0.9104477611940298,
+     "both_correct_ci95": [
+      0.8615384615384616,
+      0.9552321724709784
+     ],
+     "recall_of_changes": 0.9130434782608695,
+     "false_change_rate": 0.08108108108108109,
+     "mean_lane_changes_when_unchanged": 0.6306306306306306,
+     "mean_lane_changes_when_changed": 1.7826086956521738,
+     "share_unchanged_with_any_lane_change": 0.2882882882882883,
+     "extra_changes_vs_hmm_when_unchanged": 0.43243243243243246,
+     "extra_changes_ci95": [
+      0.226890756302521,
+      0.7029886321965528
+     ],
+     "agree_minus_hmm": -0.007462686567164179,
+     "agree_minus_hmm_ci95": [
+      -0.051094890510948905,
+      0.037037037037037035
+     ]
+    },
+    "rule_hold": {
+     "agree_changed": 0.9253731343283582,
+     "agree_ci95": [
+      0.8854871570043326,
+      0.9635036496350365
+     ],
+     "both_moments_correct": 0.917910447761194,
+     "both_correct_ci95": [
+      0.875,
+      0.9590163934426229
+     ],
+     "recall_of_changes": 0.9130434782608695,
+     "false_change_rate": 0.07207207207207207,
+     "mean_lane_changes_when_unchanged": 0.2702702702702703,
+     "mean_lane_changes_when_changed": 1.2608695652173914,
+     "share_unchanged_with_any_lane_change": 0.17117117117117117,
+     "extra_changes_vs_hmm_when_unchanged": 0.07207207207207207,
+     "extra_changes_ci95": [
+      0.0,
+      0.1504424778761062
+     ],
+     "agree_minus_hmm": 0.0,
+     "agree_minus_hmm_ci95": [
+      -0.03497119078104994,
+      0.037601105035315524
+     ]
+    },
+    "nearest": {
+     "agree_changed": 0.7985074626865671,
+     "agree_ci95": [
+      0.7323915936564268,
+      0.8571428571428571
+     ],
+     "both_moments_correct": 0.7014925373134329,
+     "both_correct_ci95": [
+      0.6370370370370371,
+      0.7596899224806202
+     ],
+     "recall_of_changes": 1.0,
+     "false_change_rate": 0.24324324324324326,
+     "mean_lane_changes_when_unchanged": 0.8828828828828829,
+     "mean_lane_changes_when_changed": 2.130434782608696,
+     "share_unchanged_with_any_lane_change": 0.44144144144144143,
+     "extra_changes_vs_hmm_when_unchanged": 0.6846846846846847,
+     "extra_changes_ci95": [
+      0.44532735613010843,
+      0.9789473684210527
+     ],
+     "agree_minus_hmm": -0.12686567164179105,
+     "agree_minus_hmm_ci95": [
+      -0.19827928297755884,
+      -0.05343511450381679
+     ]
+    },
+    "franks_fixed": {
+     "agree_changed": 0.9477611940298507,
+     "agree_ci95": [
+      0.9112903225806451,
+      0.9790246212121212
+     ],
+     "both_moments_correct": 0.9477611940298507,
+     "both_correct_ci95": [
+      0.9112903225806451,
+      0.9790246212121212
+     ],
+     "recall_of_changes": 0.9130434782608695,
+     "false_change_rate": 0.04504504504504504,
+     "mean_lane_changes_when_unchanged": 0.17117117117117117,
+     "mean_lane_changes_when_changed": 1.0869565217391304,
+     "share_unchanged_with_any_lane_change": 0.10810810810810811,
+     "extra_changes_vs_hmm_when_unchanged": -0.02702702702702703,
+     "extra_changes_ci95": [
+      -0.05984195402298851,
+      0.0
+     ],
+     "agree_minus_hmm": 0.022388059701492536,
+     "agree_minus_hmm_ci95": [
+      0.0,
+      0.050361223626141094
+     ]
+    }
+   }
+  }
+ },
+ "C_after_screen": {
+  "A1": {
+   "moments_within_2s_after_contact": 10,
+   "screen_defender_moments": 17,
+   "accuracy_all_defenders": {
+    "hmm_stable": 0.8979591836734694,
+    "hmm_raw": 0.8979591836734694,
+    "min_residual": 0.8775510204081632,
+    "rule_hold": 0.8775510204081632,
+    "nearest": 0.7551020408163265,
+    "franks_fixed": 0.8775510204081632
+   },
+   "n_all_defenders": 49,
+   "accuracy_screen_defenders": {
+    "hmm_stable": 0.7647058823529411,
+    "hmm_raw": 0.7647058823529411,
+    "min_residual": 0.7058823529411765,
+    "rule_hold": 0.7058823529411765,
+    "nearest": 0.6470588235294118,
+    "franks_fixed": 0.7058823529411765
+   }
+  },
+  "A2": {
+   "moments_within_2s_after_contact": 10,
+   "screen_defender_moments": 18,
+   "accuracy_all_defenders": {
+    "hmm_stable": 0.8775510204081632,
+    "hmm_raw": 0.8775510204081632,
+    "min_residual": 0.8367346938775511,
+    "rule_hold": 0.8571428571428571,
+    "nearest": 0.7551020408163265,
+    "franks_fixed": 0.8571428571428571
+   },
+   "n_all_defenders": 49,
+   "accuracy_screen_defenders": {
+    "hmm_stable": 0.8333333333333334,
+    "hmm_raw": 0.8333333333333334,
+    "min_residual": 0.7222222222222222,
+    "rule_hold": 0.7777777777777778,
+    "nearest": 0.6666666666666666,
+    "franks_fixed": 0.7777777777777778
+   }
+  }
+ },
+ "A_stability_test_games": {
+  "n_possessions": 17526,
+  "n_defender_possessions": 87630,
+  "mean_steps": 50.92183042337099,
+  "lanes": {
+   "hmm_stable": {
+    "changes_per_defender_possession": 0.8883487390163186,
+    "ci95": [
+     0.8793438320209974,
+     0.8975128380691544
+    ],
+    "man_to_man_changes_per_defender_possession": 0.5955494693598082,
+    "changes_per_defender_10s": 0.8897397506086201,
+    "share_defender_possessions_with_change": 0.5315417094602305
+   },
+   "hmm_raw": {
+    "changes_per_defender_possession": 0.9777473467990414,
+    "ci95": [
+     0.9680585986534292,
+     0.9874475065616798
+    ],
+    "man_to_man_changes_per_defender_possession": 0.650256761383088,
+    "changes_per_defender_10s": 0.9792783422673814,
+    "share_defender_possessions_with_change": 0.5602875727490585
+   },
+   "min_residual": {
+    "changes_per_defender_possession": 2.118749286773936,
+    "ci95": [
+     2.101687492867739,
+     2.135182871162844
+    ],
+    "man_to_man_changes_per_defender_possession": 2.118749286773936,
+    "changes_per_defender_10s": 2.1220669082097996,
+    "share_defender_possessions_with_change": 0.7615200273878808
+   },
+   "rule_hold": {
+    "changes_per_defender_possession": 1.0736163414355815,
+    "ci95": [
+     1.0637321693483968,
+     1.0831581650119821
+    ],
+    "man_to_man_changes_per_defender_possession": 1.0736163414355815,
+    "changes_per_defender_10s": 1.075297452367618,
+    "share_defender_possessions_with_change": 0.5810338925025677
+   },
+   "nearest": {
+    "changes_per_defender_possession": 2.9646696336870932,
+    "ci95": [
+     2.943521339723839,
+     2.983751569097341
+    ],
+    "man_to_man_changes_per_defender_possession": 2.9646696336870932,
+    "changes_per_defender_10s": 2.9693118306607387,
+    "share_defender_possessions_with_change": 0.8980942599566358
+   },
+   "franks_fixed": {
+    "changes_per_defender_possession": 0.6883373273992924,
+    "ci95": [
+     0.6805078169576629,
+     0.6958244893301381
+    ],
+    "man_to_man_changes_per_defender_possession": 0.6883373273992924,
+    "changes_per_defender_10s": 0.689415153212257,
+    "share_defender_possessions_with_change": 0.4518657993837727
+   }
+  },
+  "reference": {
+   "switch_b_per_defender_possession": 0.5955494693598082,
+   "screen_switch_per_defender_possession": 0.05848453725892959
+  }
+ }
+}

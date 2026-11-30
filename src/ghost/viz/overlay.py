@@ -1,4 +1,4 @@
-"""Real defence vs ghost overlay animation (Phase 3 task 6), in the spirit of the Grantland ghosts.
+"""Real defence vs ghost overlay animation (Phase 3), in the spirit of the Grantland ghosts.
 
 Half court (attack to the left, as in the possession tensors). Offence blue (ball handler with a
 black edge), ball orange, real defenders red. Team ghost: each slot's mixture components as grey

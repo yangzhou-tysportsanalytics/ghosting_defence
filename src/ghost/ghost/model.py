@@ -62,7 +62,7 @@ class GhostConfig:
         1.0  # initial score per ft of distance to the nearest visible defender
     )
     offset_scale_ft: float = 10.0
-    # Phase 3 task 4: "league" (no identity), "lineup" (the five defenders, no team) or
+    # Phase 3: "league" (no identity), "lineup" (the five defenders, no team) or
     # "scheme" (defending team). Shrinkage: small embeddings and identity dropout; index 0 =
     # unknown (also what the model sees when no ids are passed). Vocab sizes include index 0.
     condition: str = "league"  # league | lineup | scheme
@@ -70,6 +70,9 @@ class GhostConfig:
     n_teams: int = 1
     id_dim: int = 8
     id_dropout: float = 0.3
+    # history ablation (D-038): in online mode, temporal attention sees only the
+    # last ``history_steps`` steps up to t (1 = the current step only; None = the whole past)
+    history_steps: int | None = None
 
 
 class Block(nn.Module):
@@ -116,6 +119,9 @@ class GhostModel(nn.Module):
         elif cfg.anchor != "none":
             raise ValueError(cfg.anchor)
         causal = torch.triu(torch.ones(n_steps, n_steps, dtype=torch.bool), diagonal=1)
+        if cfg.history_steps is not None:  # also block steps more than history_steps - 1 back
+            causal |= torch.tril(torch.ones(n_steps, n_steps, dtype=torch.bool),
+                                 diagonal=-int(cfg.history_steps))  # fmt: skip
         self.register_buffer("causal", causal, persistent=False)
         roles = torch.tensor([0] + [1] * 5 + [2] * 5)
         self.register_buffer("roles", roles, persistent=False)

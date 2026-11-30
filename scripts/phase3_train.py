@@ -167,6 +167,10 @@ def main() -> None:
     ap.add_argument(
         "--anchor", default="none", choices=["none", "rule"], help="rule: residual on rule ghost"
     )
+    ap.add_argument("--seed", type=int, default=None, help="training seed (default 9, TrainConfig)")
+    ap.add_argument("--history-steps", type=int, default=None,
+                    help="history ablation: temporal attention window in 5 Hz steps (1 = current "
+                    "step only, 5 = 1 s, 15 = 3 s); default the whole past")  # fmt: skip
     args = ap.parse_args()
 
     cfg = D.DataConfig.load(game_set=args.game_set)
@@ -268,6 +272,7 @@ def main() -> None:
         condition=args.condition,
         n_players=1 + (len(vocab["players"]) if vocab else 0),
         n_teams=1 + (len(vocab["teams"]) if vocab else 0),
+        history_steps=args.history_steps,
     )
     tcfg = TrainConfig(
         epochs=args.epochs,
@@ -279,6 +284,7 @@ def main() -> None:
         amp=args.amp,
         deadline=args.deadline,
         **({"lr": args.lr} if args.lr else {}),
+        **({"seed": args.seed} if args.seed is not None else {}),
         checkpoint_path=str(
             Path("runs/phase3") / f"{cfg.version}_{cfg.game_set}_{args.tag}" / "checkpoint.pt"
         ),

@@ -1,4 +1,4 @@
-"""Departure vs the spread of the ghost's map (SSAC final review R4 P1, 2026-11-02).
+"""Departure vs the spread of the ghost's map (2026-11-02).
 
 Departure (nll_ind) is the negative log-density of the real position under the individual
 ghost. A spread-out map gives every position a low density, so departure partly measures how

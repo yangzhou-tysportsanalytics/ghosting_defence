@@ -1,4 +1,4 @@
-"""The simple rule's region at an actual 80 % coverage (SSAC final review R4, 2026-11-02).
+"""The simple rule's region at an actual 80 % coverage (2026-11-02).
 
 phase3_lookahead_sharpness.py compares the learned ghost's 80 % region (73 sq ft, holding 78.9 %
 of real positions) with the rule's nominal 80 % region (346 sq ft, holding 86.0 %). Here the

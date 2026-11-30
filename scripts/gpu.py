@@ -170,6 +170,14 @@ def steps(mode: Mode) -> list[Step]:
         Step("conditions:scheme", "train", f"{c}_scheme", [*ca, "--condition", "scheme",
              *mode.extra], ["final"]),
     ]  # fmt: skip
+    # D-038: two extra seeds and the history ablation, each trained on the
+    # training games and scored once on the test games
+    for sd in (1, 2):
+        out.append(Step(f"seed:{sd}", "train", f"{c}_seed{sd}",
+                        [*ca, "--seed", str(sd), "--eval-test", *mode.extra], ["final"]))  # fmt: skip
+    for h in (1, 5, 15):
+        out.append(Step(f"history:{h}", "train", f"{c}_hist{h}",
+                        [*ca, "--history-steps", str(h), "--eval-test", *mode.extra], ["final"]))  # fmt: skip
     folds = [f"crossfit:fold{k}" for k in FOLDS]
     for k in FOLDS:
         out.append(Step(folds[k], "train", f"{c}_fold{k}", [*ca, "--fold-out", str(k), *mode.cf],

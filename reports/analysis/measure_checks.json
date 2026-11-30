@@ -1,0 +1,319 @@
+{
+ "spec": "offense_phases",
+ "outcome": "shooter-aware xFG residual allowed (M3)",
+ "n_players_outcome_both_halves": 282,
+ "measures": {
+  "excess": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.8879664546631395,
+   "repeatability_ci95": [
+    0.853718421093737,
+    0.9141481733938246
+   ],
+   "repeatability_within_position": 0.8952126922068455,
+   "repeatability_within_position_ci95": [
+    0.8594711196477176,
+    0.9194015065821054
+   ],
+   "prediction_pooled": 0.18252471142456558,
+   "prediction_pooled_ci95": [
+    0.08864834540610782,
+    0.27053048334467467
+   ],
+   "prediction_directions": [
+    0.23792752330832279,
+    0.12712189954080838
+   ],
+   "prediction_within_position": 0.19263729679486746,
+   "prediction_within_position_ci95": [
+    0.09862190054517035,
+    0.27992081747121694
+   ],
+   "prediction_disattenuated": 0.3372813204810007,
+   "prediction_disattenuated_ci95": [
+    0.16953744676597862,
+    0.5039125674883279
+   ]
+  },
+  "departure": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.8785944619169275,
+   "repeatability_ci95": [
+    0.8425080224399909,
+    0.9075126752937676
+   ],
+   "repeatability_within_position": 0.878095798321635,
+   "repeatability_within_position_ci95": [
+    0.8427909172450041,
+    0.907146119688667
+   ],
+   "prediction_pooled": 0.10516439091065342,
+   "prediction_pooled_ci95": [
+    0.012661142578986503,
+    0.19146634905272364
+   ],
+   "prediction_directions": [
+    0.1567657450353686,
+    0.053563036785938246
+   ],
+   "prediction_within_position": 0.1523265986341649,
+   "prediction_within_position_ci95": [
+    0.055770856340345426,
+    0.2418304505781613
+   ],
+   "prediction_disattenuated": 0.19536347825167563,
+   "prediction_disattenuated_ci95": [
+    0.023524443545685357,
+    0.35879638549289683
+   ]
+  },
+  "pit": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.9229477230326982,
+   "repeatability_ci95": [
+    0.8983498539604335,
+    0.9405585624331398
+   ],
+   "repeatability_within_position": 0.9283616378405019,
+   "repeatability_within_position_ci95": [
+    0.9056659357647958,
+    0.944062965256597
+   ],
+   "prediction_pooled": 0.17865846654348225,
+   "prediction_pooled_ci95": [
+    0.08412951906020645,
+    0.26472703650224366
+   ],
+   "prediction_directions": [
+    0.2238925358271725,
+    0.133424397259792
+   ],
+   "prediction_within_position": 0.18525693463867215,
+   "prediction_within_position_ci95": [
+    0.09095521421051926,
+    0.27077167622924503
+   ],
+   "prediction_disattenuated": 0.3238202094956399,
+   "prediction_disattenuated_ci95": [
+    0.16181028203410106,
+    0.48356157614337625
+   ]
+  },
+  "departure_winsorised": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.8947960524238551,
+   "repeatability_ci95": [
+    0.8629396712799707,
+    0.920136702151917
+   ],
+   "repeatability_within_position": 0.8930213865936713,
+   "repeatability_within_position_ci95": [
+    0.8616083414344574,
+    0.9186397090675843
+   ],
+   "prediction_pooled": 0.10257407697619252,
+   "prediction_pooled_ci95": [
+    0.00858862317736761,
+    0.1912520223936758
+   ],
+   "prediction_directions": [
+    0.15196588905372097,
+    0.053182264898664074
+   ],
+   "prediction_within_position": 0.1509614512901849,
+   "prediction_within_position_ci95": [
+    0.054981017376548244,
+    0.24076182967442766
+   ],
+   "prediction_disattenuated": 0.18881847539182425,
+   "prediction_disattenuated_ci95": [
+    0.01808674005751306,
+    0.35079199698266467
+   ]
+  },
+  "team_ghost_departure": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.9461062369671369,
+   "repeatability_ci95": [
+    0.9296242246620584,
+    0.9569986844659204
+   ],
+   "repeatability_within_position": 0.935262620341631,
+   "repeatability_within_position_ci95": [
+    0.9121857134129389,
+    0.9509696929351117
+   ],
+   "prediction_pooled": -0.00739295493193352,
+   "prediction_pooled_ci95": [
+    -0.09577640170847845,
+    0.07724835456787964
+   ],
+   "prediction_directions": [
+    0.03401458639275972,
+    -0.04880049625662676
+   ],
+   "prediction_within_position": 0.11853713347218042,
+   "prediction_within_position_ci95": [
+    0.031384137119373455,
+    0.20309373091271532
+   ],
+   "prediction_disattenuated": -0.013234788478755262,
+   "prediction_disattenuated_ci95": [
+    -0.1798930201743873,
+    0.13872378904638677
+   ]
+  },
+  "sag": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.9627766330288958,
+   "repeatability_ci95": [
+    0.9508212053622347,
+    0.9700032552912957
+   ],
+   "repeatability_within_position": 0.9293596514228214,
+   "repeatability_within_position_ci95": [
+    0.9091707057796438,
+    0.9442964809064819
+   ],
+   "prediction_pooled": 0.2866031685378785,
+   "prediction_pooled_ci95": [
+    0.20097831884021272,
+    0.3728339986680908
+   ],
+   "prediction_directions": [
+    0.2861419292700296,
+    0.28706440780572734
+   ],
+   "prediction_within_position": 0.14098924617663128,
+   "prediction_within_position_ci95": [
+    0.04720978010549946,
+    0.22658029166649699
+   ],
+   "prediction_disattenuated": 0.5086126007833993,
+   "prediction_disattenuated_ci95": [
+    0.3621379207732819,
+    0.6611922995653592
+   ]
+  },
+  "deviation": {
+   "n_players_trait_both_halves": 327,
+   "repeatability_spearman": 0.932322804541717,
+   "repeatability_ci95": [
+    0.9136046202808709,
+    0.9456231525249431
+   ],
+   "repeatability_within_position": 0.918527703456806,
+   "repeatability_within_position_ci95": [
+    0.8932829432962772,
+    0.9346778475191266
+   ],
+   "prediction_pooled": 0.019686634030803604,
+   "prediction_pooled_ci95": [
+    -0.06369590472366882,
+    0.10580979852608652
+   ],
+   "prediction_directions": [
+    0.049650735089894704,
+    -0.010277467028287496
+   ],
+   "prediction_within_position": 0.12017348606808612,
+   "prediction_within_position_ci95": [
+    0.03204466168686329,
+    0.20688113826037988
+   ],
+   "prediction_disattenuated": 0.035502359149574336,
+   "prediction_disattenuated_ci95": [
+    -0.11577178032011491,
+    0.1926075297145175
+   ]
+  }
+ },
+ "outcome_split_half_spearman": 0.3298087720373151,
+ "outcome_split_half_pearson": 0.34726513330865866,
+ "outcome_split_half_ci95": [
+  0.21843148372112042,
+  0.4369729666409847
+ ],
+ "paired_differences": {
+  "excess_minus_departure": {
+   "rep": {
+    "difference": 0.009371992746212032,
+    "ci95": [
+     -0.014066257747653762,
+     0.03322257867161501
+    ]
+   },
+   "pred": {
+    "difference": 0.07736032051391216,
+    "ci95": [
+     0.04353193166915958,
+     0.11303117355090615
+    ]
+   },
+   "pred_pos": {
+    "difference": 0.04031069816070257,
+    "ci95": [
+     0.01022028605956909,
+     0.06973952606803471
+    ]
+   }
+  },
+  "pit_minus_departure": {
+   "rep": {
+    "difference": 0.04435326111577076,
+    "ci95": [
+     0.019567208119222346,
+     0.0724964743845541
+    ]
+   },
+   "pred": {
+    "difference": 0.07349407563282882,
+    "ci95": [
+     0.033249541234082684,
+     0.11526037944056951
+    ]
+   },
+   "pred_pos": {
+    "difference": 0.03293033600450726,
+    "ci95": [
+     -0.002879484903530179,
+     0.06859921222000444
+    ]
+   }
+  },
+  "excess_minus_sag": {
+   "rep": {
+    "difference": -0.07481017836575632,
+    "ci95": [
+     -0.10815735694419983,
+     -0.044281444630264774
+    ]
+   },
+   "pred": {
+    "difference": -0.1040784571133129,
+    "ci95": [
+     -0.23125678867609645,
+     0.01961199472397236
+    ]
+   },
+   "pred_pos": {
+    "difference": 0.051648050618236185,
+    "ci95": [
+     -0.08175741442273592,
+     0.17611488804960654
+    ]
+   }
+  }
+ },
+ "entropy_excess_players": {
+  "n_players": 349,
+  "corr_mean_entropy_mean_excess": 0.05622161241347645,
+  "spearman": 0.08722797013282144,
+  "r2_mean_entropy_on_role": 0.7430903092410718,
+  "role_covariates": "listed position, height, guarded shooters' 3P% and 3PA rate"
+ },
+ "bootstrap": {
+  "draws": 2000,
+  "unit": "player"
+ }
+}

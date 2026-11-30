@@ -1,4 +1,4 @@
-"""Phase 2 task 3 (second half): switch A classification and closeouts with nbacore v1.1 events.
+"""Phase 2: switch A classification and closeouts with nbacore v1.1 events.
 
 Inputs: switch-B events and matchup paths from phase2_events.py / phase2_matchups.py; nbacore
 ``screen_candidate`` and ``pass`` / ``handoff`` events filtered to ``offense_match`` (nbacore

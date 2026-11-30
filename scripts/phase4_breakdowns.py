@@ -1,4 +1,4 @@
-"""Phase 4 task 1: discrete breakdown events (D-015, threshold rule D-023).
+"""Phase 4: discrete breakdown events (D-015, threshold rule D-023).
 
 Per 5 Hz step and defender, a deviation: |d| from the rule ghost for steps with a stable man
 (``--ghost rule``, definitions as in phase4_rule_ghost.py; reference only, D-020), or a per-step

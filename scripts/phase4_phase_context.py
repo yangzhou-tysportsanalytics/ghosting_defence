@@ -1,4 +1,4 @@
-"""Phase 4 task 2: phases and help-geometry covariates (D-020), and what they do to the player
+"""Phase 4: phases and help-geometry covariates (D-020), and what they do to the player
 and team components of the rule-ghost deviation.
 
 Per (possession, defender): share of man-guarding steps in each phase (help > closeout > recovery >

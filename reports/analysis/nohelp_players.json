@@ -1,0 +1,51 @@
+{
+ "definitions": "docs/journal_v33_checks_definitions.md",
+ "measures": {
+  "departure": {
+   "n_players": 348,
+   "spearman_with_vs_without": 0.9829797205969155,
+   "pearson_with_vs_without": 0.9862369050829016,
+   "n_players_decile_change_gt1": 8,
+   "n_players_decile_change_eq1": 113,
+   "max_decile_change": 3,
+   "spearman_help_share_vs_effect": 0.44623086588874045,
+   "spearman_help_share_vs_effect_without": 0.3768325452229749,
+   "spearman_help_share_vs_change": -0.5758216075401189
+  },
+  "excess": {
+   "n_players": 348,
+   "spearman_with_vs_without": 0.9878029161269672,
+   "pearson_with_vs_without": 0.9907509868811207,
+   "n_players_decile_change_gt1": 5,
+   "n_players_decile_change_eq1": 112,
+   "max_decile_change": 2,
+   "spearman_help_share_vs_effect": 0.5264299099057028,
+   "spearman_help_share_vs_effect_without": 0.4945146437045467,
+   "spearman_help_share_vs_change": -0.4713741821937267
+  },
+  "pit": {
+   "n_players": 348,
+   "spearman_with_vs_without": 0.9961631406949968,
+   "pearson_with_vs_without": 0.9968766630231135,
+   "n_players_decile_change_gt1": 0,
+   "n_players_decile_change_eq1": 76,
+   "max_decile_change": 1,
+   "spearman_help_share_vs_effect": 0.4946453389491475,
+   "spearman_help_share_vs_effect_without": 0.4726973647681498,
+   "spearman_help_share_vs_change": -0.4296237429124879
+  }
+ },
+ "help_share_players": {
+  "n_players": 348,
+  "mean": 0.05060615086896151,
+  "quantiles_0_10_25_50_75_90_100": [
+   0.025758597437626433,
+   0.036139085077726646,
+   0.04160647197982668,
+   0.04859716147070943,
+   0.05767561467937063,
+   0.06731199566779407,
+   0.10733324665193082
+  ]
+ }
+}

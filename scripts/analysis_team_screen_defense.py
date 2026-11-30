@@ -1,4 +1,4 @@
-"""League-level finding (Phase 5 task 3a, D-014): how teams defend on-ball screens.
+"""League-level finding (Phase 5, D-014): how teams defend on-ball screens.
 
 For every on-ball screen group (nbacore physical-screen grouping: same screener, contact <= 1 s)
 inside a half-court possession:

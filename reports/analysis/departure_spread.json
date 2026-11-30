@@ -8,9 +8,9 @@
    "coverage_80": 0.7911829327336325
   },
   "player_level": {
-   "n_players": 349,
-   "r2_mean_departure_on_mean_entropy": 0.301459802223055,
-   "r2_within_team": 0.22254263394856288
+   "n_players": 348,
+   "r2_mean_departure_on_mean_entropy": 0.28105870963824037,
+   "r2_within_team": 0.2031461924103845
   }
  },
  "versions": {

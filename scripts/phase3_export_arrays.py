@@ -47,7 +47,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--splits", default="train,val,test")
     ap.add_argument("--velocity", default="central", choices=["central", "backward"],
-                    help="backward: strictly causal velocities (review 2026-10-30); writes ghost_arrays_bwd")  # fmt: skip
+                    help="backward: strictly causal velocities (2026-10-30); writes ghost_arrays_bwd")  # fmt: skip
     args = ap.parse_args()
     cfg = D.DataConfig.load(game_set="all")
     base = cfg.processed_dir / "all"

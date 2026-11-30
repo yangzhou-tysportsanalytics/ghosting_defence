@@ -1,4 +1,4 @@
-"""Phase 4 task 3 with the learned ghost: expected points conceded relative to the ghost at the
+"""Phase 4 with the learned ghost: expected points conceded relative to the ghost at the
 shot (D-006, D-007, D-013, D-015).
 
 For every half-court field-goal attempt with a trusted release, at the release step of the 5 Hz

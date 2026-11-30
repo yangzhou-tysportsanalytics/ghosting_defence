@@ -37,7 +37,7 @@ COVS = ["man_to_hoop_ft", "man_to_ball_ft", "share_strong", "share_on_ball"]
 # D-021: the context term adds the phase shares of D-020 ("other" is the reference)
 PHASE_COVS = ["share_pre_screen", "share_screen", "share_help", "share_closeout", "share_recovery"]
 # Context specifications (extra covariates on top of COVS) and their output suffixes.
-# offense_phases (review A6): only the phases set by the offence (pre-screen, screen); help,
+# offense_phases (D-038): only the phases set by the offence (pre-screen, screen); help,
 # closeout and recovery are the defender's own events. help_only: to measure what the help share
 # alone removes from the within-team player variance.
 CONTEXTS = {
@@ -45,9 +45,11 @@ CONTEXTS = {
     "phases": tuple(PHASE_COVS),
     "offense_phases": ("share_pre_screen", "share_screen"),
     "help_only": ("share_help",),
+    # no context adjustment at all : the measure minus its mean
+    "none": ("__none__",),
 }
 CONTEXT_SUFFIX = {"base": "", "phases": "_phases", "offense_phases": "_ophases",
-                  "help_only": "_helponly"}  # fmt: skip
+                  "help_only": "_helponly", "none": "_noadj"}  # fmt: skip
 
 
 def with_phases(df: pl.DataFrame, base) -> pl.DataFrame:
@@ -83,6 +85,9 @@ def load_dev(base, ghost: str = "rule") -> tuple[pl.DataFrame, tuple[str, ...], 
 
 
 def adjust(df: pl.DataFrame, y: str, extra: tuple[str, ...] = ()) -> np.ndarray:
+    if extra == ("__none__",):  # context "none": no adjustment
+        yy = df[y].to_numpy()
+        return yy - yy.mean(), 0.0
     X = np.column_stack(
         [np.ones(df.height)]
         + [df[c].to_numpy() for c in COVS]

@@ -41,7 +41,7 @@ def _load(p: str):
 
 
 def fig_help_sources() -> str:
-    """Figure 4 (review 2026-11-02): per drive opportunity (analysis_corner_help_opportunity.py).
+    """Figure 4 (2026-11-02): per drive opportunity (analysis_corner_help_opportunity.py).
     (a) how often the defender of a strong-side man beyond the arc helps, by the man's location
     and three-point volume; (b) points per possession when he helped vs stayed, by the corner
     man's volume. Game-bootstrap intervals."""
@@ -80,7 +80,7 @@ def fig_help_sources() -> str:
     b.set_xticks(t, ["low", "middle", "high"])
     b.set_xlabel("corner man's three-point attempt rate (tercile)")
     b.set_ylabel("points per 100 possessions")
-    b.set_ylim(0, 140)  # bars start at zero (final review R6)
+    b.set_ylim(0, 140)  # bars start at zero
     b.legend(frameon=False, fontsize=7, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.02))
     b.set_title("(b) Helped vs stayed: the scoring difference is uncertain", fontsize=9,
                 loc="left", y=1.08)  # fmt: skip
@@ -92,7 +92,7 @@ def fig_help_sources() -> str:
 
 
 def fig_help_timing_team() -> str:
-    """Figure 3 (review 2026-11-02): (a) within team, game by game: early help vs points allowed,
+    """Figure 3 (2026-11-02): (a) within team, game by game: early help vs points allowed,
     both centred on the team's own season mean: means of the eighths of early help with 95 %
     intervals and the pooled slope (single games scatter widely; their SD is given).
     (b) the within-team coefficient by early-help threshold (two-way intervals)."""
@@ -165,7 +165,7 @@ def fig_help_timing_team() -> str:
 
 
 def fig_help_threshold() -> str:
-    """Appendix Figure D2 (writing request 2026-11-02c): the single-rate within-team association
+    """Appendix Figure D2 (2026-11-02): the single-rate within-team association
     as the threshold for "early" runs from 0.4 to 3 s, alone and with opponents fixed, two-way
     intervals (analysis_help_threshold.py)."""
     th = _load("reports/analysis/help_threshold.json")
@@ -232,7 +232,7 @@ def fig_player_measures() -> str:
 
 
 def fig_measure_guide() -> str:
-    """Figure 5 (review 2026-11-02): a guide to two player measures, three questions each:
+    """Figure 5 (2026-11-02): a guide to two player measures, three questions each:
     repeatable (split-half within team), independent of role (share not explained by position,
     height and the threat of the man guarded), and predictive (Spearman correlation of the trait
     on one half of the games with the shooter-aware xFG allowed on the other half, both
@@ -289,7 +289,7 @@ def fig_measure_guide() -> str:
 
 
 def fig_pipeline() -> str:
-    """Figure 2: a navigation strip, five labelled steps in one row (writing request 2026-11-02c:
+    """Figure 2: a navigation strip, five labelled steps in one row (2026-11-02:
     about 1-1.2 in tall at 5-6 in wide, little text)."""
     from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 

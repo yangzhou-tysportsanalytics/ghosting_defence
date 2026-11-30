@@ -101,6 +101,15 @@ def independence(pt: pl.DataFrame, covs: list[str]) -> dict:
             "n_players": d.height}  # fmt: skip
 
 
+def indep_ci(pt: pl.DataFrame, covs: list[str], rng: np.random.Generator, b: int = 2000) -> list:
+    """95 % percentile interval of the independence from a bootstrap of players."""
+    d = pt.drop_nulls(covs)
+    vals = []
+    for _ in range(b):
+        vals.append(independence(d[rng.integers(0, d.height, d.height)], covs)["independence"])
+    return [float(np.quantile(vals, 0.025)), float(np.quantile(vals, 0.975))]
+
+
 def external(pt: pl.DataFrame, ext: pl.DataFrame, disc: float) -> dict:
     out = {}
     for c in ("raptor_defense", "dbpm"):
@@ -115,8 +124,8 @@ def external(pt: pl.DataFrame, ext: pl.DataFrame, disc: float) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ghost", default="rule", help='"rule" or "learned:<name>"')
-    ap.add_argument("--context", default="phases", choices=["phases", "offense_phases"],
-                    help="phases = main specification (D-021); offense_phases = review A6")  # fmt: skip
+    ap.add_argument("--context", default="phases", choices=["phases", "offense_phases", "none"],
+                    help="phases = main specification (D-021); offense_phases = offense phases only (D-038)")  # fmt: skip
     args = ap.parse_args()
     cfg = D.DataConfig.load(game_set="all")
     base = cfg.processed_dir / "all"
@@ -193,6 +202,11 @@ def main() -> None:
             "stability_parity": stability(player_table(d, col, "parity", rng), "parity"),
             "stability_date": stability(player_table(d, col, "date_half", rng), "date_half"),
             "independence": {k: independence(pt, v) for k, v in cov_sets.items()},
+            # player bootstrap of independence (separate stream, so the
+            # values above are unchanged): resample players, keep their tau2
+            "independence_ci95_player_bootstrap": {
+                k: indep_ci(pt, v, np.random.default_rng([9, i])) for i, (k, v) in
+                enumerate(cov_sets.items())},  # fmt: skip
             "external_correlations": external(pt, ext, disc),
         }
         m = rep["metrics"][name]

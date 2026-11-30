@@ -1,4 +1,4 @@
-"""Phase 2 task 3: derive switch / help events from the matchup paths.
+"""Phase 2: derive switch / help events from the matchup paths.
 
 Computed now: switch B (reassignments), help B (geometric), help A (help-state posterior).
 Waiting for nbacore v1.1 (screens, passes): switch A classification and closeouts

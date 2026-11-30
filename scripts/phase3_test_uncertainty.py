@@ -1,4 +1,4 @@
-"""Game-bootstrap intervals for the learned-ghost test results (review A4, Table 4).
+"""Game-bootstrap intervals for the learned-ghost test results.
 
 Replays the test evaluation of phase3_train.py exactly (same batches of 32, same mask draws with
 a generator seeded 0 per schedule, the final model on CPU) but keeps per-possession sums, so that

@@ -274,7 +274,7 @@
       ]
     },
     "dev_ft": {
-      "sigma_e_ft": 0.8353597159248043,
+      "sigma_e_ft": 0.8353597159248044,
       "n_cells": 454,
       "n_players": 447,
       "prior_sensitivity": {

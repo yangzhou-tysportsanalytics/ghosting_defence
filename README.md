@@ -4,8 +4,9 @@ Matchup inference, ghost defenders and defensive-positioning measures on the pub
 SportVU tracking data (631 games, October 2015 – January 2016).
 
 This repository contains the code, the aggregate results and a link to the derived data behind
-our MIT Sloan Sports Analytics Conference 2027 research paper (release v1.2) and its earlier
-abstract. It covers:
+our journal manuscript "Where Would a Typical NBA Defender Stand?" (submitted; derived data
+release v1.3), our MIT Sloan Sports Analytics Conference 2027 research paper (release v1.2) and
+its earlier abstract. It covers:
 
 - **Possessions and ball handlers**: half-court possession windows at 5 Hz, mapped to one basket.
 - **Matchup inference**: the hidden Markov model of Franks et al. (2015), fitted by EM, with
@@ -28,7 +29,29 @@ Ghosts here are *descriptive*: where a league-average defender would be given th
 where a defender should have been. Player-level numbers describe observed positioning; they are
 not a ranking of defenders.
 
-## Results in the paper (release v1.2) and where they come from
+## Results in the journal manuscript and where they come from
+
+Every number printed in the journal manuscript and its supplement is listed, section by section,
+with the result file and key it is read from, in
+[`docs/manuscript_sources.md`](docs/manuscript_sources.md). The main specification is the
+offense-phase context adjustment, with the excess as the primary learned-ghost player measure and
+game-clustered hierarchical intervals (D-037, D-038). The analyses that are not part of `make
+pipeline-all` or the learned-ghost steps are run by `bash scripts/run_journal.sh` (`make
+journal`); tables and figures by `make_journal_tables.py` and `make_figures.py`.
+
+| manuscript | result files | scripts |
+|---|---|---|
+| §2, Supp. A | `reports/phase1/v1.6_all/possessions_stats.json`, `reports/phase0/data_provenance.json`, `reports/analysis/stopped_clock_windows.json`, `reports/analysis/second_chance_sensitivity.json`, `reports/analysis/ledger_gaps.json` | `phase1_possessions.py`, `data_provenance.py`, `analysis_stopped_clock_windows.py`, `second_chance_sensitivity.sh`, `analysis_ledger_gaps.py` |
+| §2.1, Supp. B (matchups, events, video check) | `reports/phase2/v1.6_all/{matchup_fit,em_init_sensitivity,events_summary,screen_rates,event_hmm}.json`, `reports/phase2/quick_check_eval.json`, `reports/phase2/matchup_temporal.json`, `reports/phase2/matchup_help_state.json` | `phase2_matchups.py`, `phase2_em_init_sensitivity.py`, `phase2_events.py`, `phase2_screen_rates.py`, `phase2_event_hmm.py`, `quick_check_eval.py`, `analysis_matchup_temporal.py`, `analysis_matchup_help_state.py` |
+| §3, Table 1, Fig. 1, Supp. C–D (references, model, ablations, compute) | `reports/phase3/v1.6_all_gpu_*_eval.json`, `..._final_lookahead_sharpness.json`, `..._final_multimodality.json`, `..._final_slot_coincidence.json`, `reports/phase3/v1.6_all_gpu_compute.json`, `reports/phase3/v1.6_all_model_agreement.json`, `reports/phase4/v1.6_all/conditioned_ghosts_valtest.json`, `paper/figures/learned_ghost_frames.{png,json}` (`...` = `reports/phase3/v1.6_all_gpu_d128_lr1e-3`) | `phase3_train.py` (via `gpu.py`), `phase3_lookahead_sharpness.py`, `phase3_multimodality.py`, `phase3_slot_coincidence.py`, `phase3_compute_summary.py`, `analysis_model_agreement.py`, `analysis_conditioned_ghosts.py`, `make_figure_learned_ghost_frames.py` (needs tracking data) |
+| §3.1, Table 2, Fig. 2, Supp. D.2 (fit, calibration, sharpness) | `..._final_test_uncertainty.json`, `reports/phase3/v1.6_all_rule_baselines{,_extended}.json`, `..._final_calibration_by_context.json`, `..._final_conditional_calibration.json`, `..._final_visible_help_calibration.json`, `..._final_sharpness_curve.json`, `reports/phase3/v1.6_all_rule_area_actual_coverage.json`, `reports/phase3/v1.6_all_release_density_baseline_gpu_d128_lr1e-3_final_test.json` (`...` = `reports/phase3/v1.6_all_gpu_d128_lr1e-3`) | `phase3_test_uncertainty.py`, `phase3_rule_baselines.py`, `analysis_rule_baselines.py`, `phase3_calibration_by_context.py`, `analysis_conditional_calibration.py`, `analysis_visible_help_calibration.py`, `phase3_sharpness_curve.py`, `analysis_rule_area_actual_coverage.py`, `analysis_release_density_baseline.py --learned` |
+| §4, Table 3, Fig. 3, Supp. E–F (player measures) | `reports/analysis/journal_v21_measures_summary.json`, `reports/analysis/measure_checks{,_nohelp,_datesplit}.json`, `reports/analysis/nohelp_{variants,players}.json`, `reports/analysis/departure_spread{,_ophases}.json`, `reports/analysis/meta_metrics*_ophases.json`, `reports/analysis/player_validity_journal.json`, `reports/analysis/supp_ophases_values.json`, `reports/phase4/v1.6_all/*_ophases*.json`, `reports/phase5/v1.6_all/predictive_validity_ophases*.json` | `run_journal_v21_measures.sh` (`phase4_reliability.py`, `phase4_hier.py --cell-variance game_clustered`, `analysis_meta_metrics.py`, `phase5_predictive_validity.py`, all with `--context offense_phases`), `analysis_measure_checks.py`, `analysis_departure_tails.py`, `analysis_nohelp_variants.py`, `analysis_nohelp_players.py`, `analysis_departure_spread.py`, `analysis_player_validity.py --spec journal`, `analysis_journal_v21_summary.py`, `analysis_supp_ophases_values.py`; excess and PIT inputs: `phase4_learned_ghost_spread.py --variants` |
+| §4.3, Supp. E.4–E.6, G (sag, shot model) | `reports/phase4/v1.6_all/{hier,reliability,opponent_skill,context_time_robustness}_ophases*.json`, `reports/phase5/v1.6_all/predictive_validity_{phases,ophases}_m3{d,h,c}.json`, `reports/phase4/v1.6_all/xfg.json`, `reports/analysis/xfg_{defender_variant,subgroup_calibration,open_calibration}.json` | `phase4_opponent_skill.py --spec ophases`, `phase4_context_time_robustness.py --spec ophases`, `phase5_predictive_validity.py --xfg-variant`, `phase4_xfg.py`, `analysis_xfg_defender_features.py`, `analysis_xfg_subgroups.py`, `xfg_open_calibration.py` |
+| §5, Table 4, Supp. H–I (help after ball screens) | `reports/analysis/ghost_help.json`, `reports/analysis/ghost_help_dyadic{,_b9999}.json`, `reports/analysis/panel_dyadic{,_b9999}.json`, `reports/analysis/timing_contrast_difference.json`, `reports/analysis/help_{threshold,threshold_band,extremes,misclassification,strict_sensitivity,timing,timing_matched,timing_sensitivity,value}.json`, `reports/analysis/team_{game_panel,validity,screen_defense,out_of_sample}.json`, `reports/analysis/corner_help_opportunity.json`, `reports/analysis/help_left_man.json` | `analysis_ghost_help.py`, `analysis_ghost_help_dyadic.py`, `analysis_panel_dyadic.py`, `analysis_timing_contrast_difference.py`, `analysis_help_threshold.py`, `analysis_help_threshold_band.py`, `analysis_help_extremes.py`, `analysis_help_misclassification.py`, `analysis_help_strict_sensitivity.py`, `analysis_help_timing.py`, `analysis_help_timing_matched.py --boot 1000`, `analysis_help_timing_sensitivity.py`, `analysis_help_value.py`, `analysis_team_game_panel.py`, `analysis_team_validity.py`, `analysis_team_screen_defense.py`, `analysis_corner_help_opportunity.py`, `analysis_help_left_man.py` |
+| Supp. J–K (shot value, sustained departures) | `reports/phase4/v1.6_all/{ghost_points,learned_ghost_points_reliability_cf_gpu_d128_lr1e-3}.json`, `reports/phase4/v1.6_all/breakdowns*.json`, `reports/analysis/ghost_points_open_mid.json`, `reports/ssac27/clip_list_0021500569*.csv` | `phase4_ghost_points.py`, `phase4_learned_ghost_points.py`, `analysis_learned_points_reliability.py`, `phase4_breakdowns.py`, `analysis_ghost_points_open_mid.py`, `ssac_cards.py` |
+| tables and figures | `paper/tables/*.tex`, `paper/figures/*.png` | `make_journal_tables.py` (with `journal_v2_items.py`), `make_figures.py` |
+
+## Results in the SSAC 2027 paper (release v1.2) and where they come from
 
 | paper | result | file (generated by) |
 |---|---|---|
@@ -63,7 +86,7 @@ Figure 1 and Figure C1 need the tracking data (`ssac_figure1.py`,
 | play level: helped screens +0.07 points (95 % CI 0.05–0.09) | `reports/analysis/help_value.json` (`analysis_help_value.py`) |
 | sag split-half reliability 0.92 within listed position (348 players, ≥ 300 defensive possessions); team share of systematic variation ≈ 8 % | `reports/phase4/v1.6_all/reliability_within_position.json`, `reliability.json` (`phase4_reliability.py`), `hier.json` (`phase4_hier.py`), `paper/figures/reliability_curve.png` |
 
-## Further results (longer version, in progress)
+## Further results (all-phases specification, as in the SSAC paper)
 
 | result | file (generated by) |
 |---|---|
@@ -74,7 +97,7 @@ Figure 1 and Figure C1 need the tracking data (`ssac_figure1.py`,
 | predictive validity: per ft of the primary defender's sag in the 2 s before the release, the nearest defender is 0.15 ft farther at the release; player sag on one half of the games predicts shooter-aware xFG allowed on the other half (Spearman 0.29; 0.16 / 0.13 within listed position) | `reports/phase5/v1.6_all/predictive_validity{,_phases}.json` (`phase5_predictive_validity.py`) |
 | second-chance possessions included (+3.8 % half-court possessions): reliability, team share, player effects (r = 0.9997) and the team help / points association unchanged | `reports/analysis/second_chance_sensitivity.json` (`second_chance_sensitivity.sh`, `compare_second_chance.py`) |
 
-## Learned ghost (longer version, in progress)
+## Learned ghost (all-phases specification, as in the SSAC paper)
 
 | result | file (generated by) |
 |---|---|
@@ -86,7 +109,7 @@ Figure 1 and Figure C1 need the tracking data (`ssac_figure1.py`,
 | player effects of the individual-ghost deviation: within-team split-half reliability 0.86 (within position 0.89); independence of position, height and the threat of the men guarded 0.95 (sag 0.31) | `reports/phase4/v1.6_all/reliability_learned_cf_gpu_d128_lr1e-3_phases.json`, `reports/analysis/meta_metrics_learned_cf_gpu_d128_lr1e-3.json`, `paper/figures/learned_vs_rule_reliability.png` |
 | compute: 17.1 hours on one MIG slice (3/7) of an NVIDIA H100, in jobs under 3 h | `reports/phase3/v1.6_all_gpu_compute.json` (`phase3_compute_summary.py`) |
 
-## Robustness and checks (longer version, in progress)
+## Robustness and checks (all-phases specification, as in the SSAC paper)
 
 | result | file (generated by) |
 |---|---|
@@ -118,13 +141,18 @@ and refitted on their own, without tracking data: tag `xfg-v1.0`, release asset
    package `nbacore-derived-v1.6-shot-p1`,
    zip sha256 `d44a4a92f584204f10972d56a3ed5c3c9cc278df39fbe53d5c305aacd7c0a92f`,
    `MANIFEST.json` sha256 `1551d916078c58df702cf9d32a438eed6c54e48a3c1accd4fd582ae0db855fda`.
-3. **Derived data of this project.** [Release data-v1.2](https://github.com/yangzhou-tysportsanalytics/ghosting_defence/releases/tag/data-v1.2),
-   file `ghost-defense-derived-v1.2.zip` (219,418,350 bytes,
-   sha256 `ed0b9f80ed0bd5b9f055d13f182492f9f68b10af9f16edb75f601c65b5b94b40`; `MANIFEST.json` sha256 `26ed2b2183188abb7969e45f20c6ab3c1878b79927ecbce968c886524d7b6499`):
+3. **Derived data of this project.** [Release data-v1.3](https://github.com/yangzhou-tysportsanalytics/ghosting_defence/releases/tag/data-v1.3),
+   file `ghost-defense-derived-v1.3.zip` (231,306,579 bytes,
+   sha256 `a9303612b7edb5b66d02b05b5b888434dc2b619bb17559ece2c1d4eb59e0aefa`; `MANIFEST.json` sha256 `e68304e2e6cdd61b66e9f6ac48746b5cd6c6cdf5f713d6e2b81d938a6978650e`):
    possession index, per-step matchup labels, switch / help / closeout events, per-(possession,
    defender) deviations, on-ball screens, shots with xFG features, rule-ghost shot values, and
-   the team / player result tables. See `README_DATA.md` inside the zip. No player or ball
-   tracks; the only point coordinates are shot locations.
+   the team / player result tables, the trained learned-ghost models and the anonymised answers
+   of the video check. Release v1.3 (journal manuscript) adds the per-(possession, defender)
+   excess and PIT of the learned ghost (also without the help-state steps), the player effects
+   under the offense-phase specification, the ghost-filtered help events and the expected help
+   spots; the files of v1.2 are unchanged except the video-check summary (one added key). See
+   `README_DATA.md` inside the zip. No player or ball tracks; the only point coordinates are
+   shot locations. Release data-v1.2 (SSAC paper) stays available.
 
 ## Reproducing
 
@@ -150,7 +178,9 @@ release `v1.6` from the raw logs with the nbacore code (see its README), then po
 ```bash
 export NBA_DATA_ROOT=/path/to/nba_data
 bash scripts/pipeline_all.sh          # or: make pipeline-all
-uv run python scripts/make_figures.py
+PART=learned bash scripts/pipeline_all.sh   # learned-ghost results (needs the trained models)
+bash scripts/run_journal.sh           # or: make journal (journal-only analyses)
+make figures
 ```
 
 Without the tracking data, the team- and player-level results can be recomputed from the

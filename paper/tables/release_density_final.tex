@@ -1,0 +1,10 @@
+\begin{tabular}{lccccc}
+\hline
+task (12,706 test shots) & learned ghost (final model) & single-moment network & few-features network & rule ghost & learned $-$ single-moment (95\%) \\
+\hline
+individual & 4.361 & 5.286 & --- & 6.567 & $-$0.93 ($-$0.94 to $-$0.91) \\
+team & 6.027 & 6.128 & 6.382 & 6.407 & $-$0.10 ($-$0.11 to $-$0.09) \\
+\hline
+\end{tabular}
+
+{\footnotesize NLL at the release. All networks trained on the same training games. The difference is an overall gap between two models (no velocity input and release-only training for the single-moment network), not the value of history.}

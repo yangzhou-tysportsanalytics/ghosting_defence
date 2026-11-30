@@ -1,4 +1,4 @@
-"""Velocity features: backward differences are causal (review 2026-10-30)."""
+"""Velocity features: backward differences are causal (2026-10-30)."""
 
 import numpy as np
 

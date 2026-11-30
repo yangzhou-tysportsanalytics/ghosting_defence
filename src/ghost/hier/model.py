@@ -1,4 +1,4 @@
-"""Hierarchical decomposition of defensive deviation (Phase 4 task 4, numpyro).
+"""Hierarchical decomposition of defensive deviation (Phase 4, numpyro).
 
 Two-stage Gaussian model (exact for the Gaussian likelihood up to the stage-1 uncertainty of the
 context coefficients, which is ignored):

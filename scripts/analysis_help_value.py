@@ -1,4 +1,4 @@
-"""Directional value test (Phase 5 task 3b, D-014): is third-defender help after an on-ball screen
+"""Directional value test (Phase 5, D-014): is third-defender help after an on-ball screen
 associated with fewer points on the possession?
 
 Unit: on-ball screen group (analysis_team_screen_defense.py) in a half-court possession.

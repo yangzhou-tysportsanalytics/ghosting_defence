@@ -1,4 +1,4 @@
-"""Early help and the possession outcome, adjusted for the state at screen contact (Phase 5 task 3b).
+"""Early help and the possession outcome, adjusted for the state at screen contact (Phase 5).
 
 The naive contrast is biased: help is triggered by threat. Here the comparison conditions on the
 state of the play at the moment of on-ball screen contact (nothing after the contact is used;
@@ -80,8 +80,8 @@ def state_features(base: Path, S: pl.DataFrame, P: pl.DataFrame, cfg) -> pl.Data
             ds, dsc = ids.index(r["screened_def_id"]), ids.index(r["screener_def_id"])
             off, dfn = pt.off_xy[i, k].astype(float), pt.def_xy[i, k].astype(float)
             # velocities at contact from the step before (backward difference): the stored
-            # velocities are central differences and would reach 0.2 s past the contact (review
-            # 2026-10-30); at the first step of a window there is no earlier step -> 0
+            # velocities are central differences and would reach 0.2 s past the contact
+            # (2026-10-30); at the first step of a window there is no earlier step -> 0
             prev = pt.off_xy[i, k - 1].astype(float) if k >= 1 and pt.valid[i, k - 1] else off
             vel = (off - prev) / 0.2
             hv = vel[h]

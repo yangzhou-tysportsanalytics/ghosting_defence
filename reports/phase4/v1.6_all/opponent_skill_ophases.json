@@ -1,0 +1,125 @@
+{
+ "shooting_prior": {
+  "prior_mean": 0.3594822214817984,
+  "prior_strength": 283.1176946427274,
+  "n_players_prior": 198
+ },
+ "n_rows": 443393,
+ "n_rows_rule_ghost_dev": 443393,
+ "n_players": 348,
+ "metrics": {
+  "sag_ft": {
+   "base": {
+    "without_skill": {
+     "context_r2": 0.0978354559562088,
+     "split_half_r_adjusted": 0.9575909006497471,
+     "split_half_r_player_within_team": 0.9543832619579674,
+     "split_half_r_within_position": 0.92150814155305,
+     "team_share_of_systematic": 0.08132973047535222
+    },
+    "with_skill": {
+     "context_r2": 0.14632504391370416,
+     "split_half_r_adjusted": 0.9474181784186411,
+     "split_half_r_player_within_team": 0.9422049336735471,
+     "split_half_r_within_position": 0.9134198866888619,
+     "team_share_of_systematic": 0.10744705124657371
+    },
+    "corr_player_means_without_vs_with_skill": 0.9893182710783798,
+    "skill_coefficients_per_sd_ft": {
+     "g_three_pct": 0.12293842063290501,
+     "g_three_rate": 1.5294563813204118,
+     "g_three_pct_x_rate": -1.9686350980884784
+    }
+   },
+   "ophases": {
+    "without_skill": {
+     "context_r2": 0.09898417020462325,
+     "split_half_r_adjusted": 0.9576232531948863,
+     "split_half_r_player_within_team": 0.9543834917954077,
+     "split_half_r_within_position": 0.9217396450988292,
+     "team_share_of_systematic": 0.08198798237783682
+    },
+    "with_skill": {
+     "context_r2": 0.14753530780545443,
+     "split_half_r_adjusted": 0.9475161905315251,
+     "split_half_r_player_within_team": 0.942262519243627,
+     "split_half_r_within_position": 0.913770634238217,
+     "team_share_of_systematic": 0.10823977051921573
+    },
+    "corr_player_means_without_vs_with_skill": 0.989283317583755,
+    "skill_coefficients_per_sd_ft": {
+     "share_pre_screen": -0.04869689757902551,
+     "share_screen": 0.056264391970535274,
+     "g_three_pct": 0.12313481540790533,
+     "g_three_rate": 1.526113050840618,
+     "g_three_pct_x_rate": -1.9657038627444532
+    }
+   },
+   "share_of_player_mean_variance_explained_by_guarded_skill": 0.6112564831794225,
+   "player_level_main_spec": {
+    "n_players": 348,
+    "r2_pooled": 0.5799474870121362,
+    "r2_within_position": 0.25879985771492153,
+    "corr_within_position_guarded_three_rate": -0.508675894030362,
+    "corr_within_position_guarded_three_pct": 0.12024260305734569
+   }
+  },
+  "dev_ft": {
+   "base": {
+    "without_skill": {
+     "context_r2": 0.14943817305506468,
+     "split_half_r_adjusted": 0.9318103873690459,
+     "split_half_r_player_within_team": 0.9227977508356731,
+     "split_half_r_within_position": 0.9209759570664919,
+     "team_share_of_systematic": 0.1502889855410134
+    },
+    "with_skill": {
+     "context_r2": 0.15752964090111832,
+     "split_half_r_adjusted": 0.9285354505543146,
+     "split_half_r_player_within_team": 0.9185514890068291,
+     "split_half_r_within_position": 0.9202505116863079,
+     "team_share_of_systematic": 0.15787105577423782
+    },
+    "corr_player_means_without_vs_with_skill": 0.9925282287164108,
+    "skill_coefficients_per_sd_ft": {
+     "g_three_pct": -0.03673318078601917,
+     "g_three_rate": -0.5419832876517097,
+     "g_three_pct_x_rate": 0.6361638872338029
+    }
+   },
+   "ophases": {
+    "without_skill": {
+     "context_r2": 0.14977662482003795,
+     "split_half_r_adjusted": 0.9315770073006916,
+     "split_half_r_player_within_team": 0.9225526779562299,
+     "split_half_r_within_position": 0.9207734665451235,
+     "team_share_of_systematic": 0.150017869354886
+    },
+    "with_skill": {
+     "context_r2": 0.15784074003480442,
+     "split_half_r_adjusted": 0.9282743419836995,
+     "split_half_r_player_within_team": 0.9182853365240069,
+     "split_half_r_within_position": 0.920008642020097,
+     "team_share_of_systematic": 0.15752428683649802
+    },
+    "corr_player_means_without_vs_with_skill": 0.9925348306433789,
+    "skill_coefficients_per_sd_ft": {
+     "share_pre_screen": -0.0129084761119448,
+     "share_screen": -0.007344755031308121,
+     "g_three_pct": -0.036490506119828264,
+     "g_three_rate": -0.5380274317997193,
+     "g_three_pct_x_rate": 0.6320820789991877
+    }
+   },
+   "share_of_player_mean_variance_explained_by_guarded_skill": 0.46585077900658434,
+   "player_level_main_spec": {
+    "n_players": 348,
+    "r2_pooled": 0.17093041110162377,
+    "r2_within_position": 0.083588294788416,
+    "corr_within_position_guarded_three_rate": 0.28696665211108247,
+    "corr_within_position_guarded_three_pct": -0.02969158040701055
+   }
+  }
+ },
+ "spec": "ophases"
+}

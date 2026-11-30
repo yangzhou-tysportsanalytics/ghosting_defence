@@ -1,4 +1,4 @@
-"""Phase 5 task 2: face validity of player-level measures against public defensive metrics.
+"""Phase 5: face validity of player-level measures against public defensive metrics.
 
 Our measures (players with >= 300 defensive half-court possessions):
   sag_effect, dev_effect  within-team player effects from phase4_hier.py (rule ghost)
@@ -40,6 +40,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default=None, help="processed game-set dir (default: config)")
     ap.add_argument("--hier", default=None, help="phase-4 report dir (default: config version)")
+    ap.add_argument("--spec", default="default", choices=["default", "journal"],
+                    help="journal (D-038): game-clustered player effects under the offense-phase "
+                    "specification, with excess and PIT rows; writes player_validity_journal.json")  # fmt: skip
     args = ap.parse_args()
     cfg = D.DataConfig.load(game_set="all")
     src = Path(args.source) if args.source else cfg.processed_dir / "all"
@@ -65,7 +68,8 @@ def main() -> None:
         .filter(pl.col("n_def_poss") >= MIN_POSS)
     )
     for m in ("sag_ft", "dev_ft"):
-        f = hier / f"hier_players_{m}.csv"
+        f = hier / (f"hier_players_{m}_ophases_gclust.csv" if args.spec == "journal"
+                    else f"hier_players_{m}.csv")  # fmt: skip
         if f.exists():
             h = (
                 pl.read_csv(f)
@@ -74,14 +78,22 @@ def main() -> None:
                 .rename({"effect_mean": f"{m.split('_')[0]}_effect"})
             )
             P = P.join(h, on="player_id", how="left")
-    for m in ("nll_ind", "nll_team"):  # learned ghost (D-026), main specification (D-021)
-        f = hier / f"hier_players_{m}_learned_{LEARNED}_phases.csv"
+    learned = (
+        ("nll_ind", "", "nll_ind_learned_effect"),
+        ("nll_team", "", "nll_team_learned_effect"),
+    )
+    if args.spec == "journal":
+        learned += (("nll_ind", "_excess", "excess_learned_effect"),
+                    ("nll_ind", "_pit", "pit_learned_effect"))  # fmt: skip
+    for m, v, col in learned:  # learned ghost (D-026)
+        f = hier / (f"hier_players_{m}_learned_{LEARNED}{v}_ophases_gclust.csv" if args.spec == "journal"
+                    else f"hier_players_{m}_learned_{LEARNED}_phases.csv")  # fmt: skip
         if f.exists():
             h = (
                 pl.read_csv(f)
                 .group_by("player_id")
                 .agg((pl.col("effect_mean") * pl.col("n_poss")).sum() / pl.col("n_poss").sum())
-                .rename({"effect_mean": f"{m}_learned_effect"})
+                .rename({"effect_mean": col})
             )
             P = P.join(h, on="player_id", how="left")
     gp = src / "analysis" / "ghost_points.parquet"
@@ -128,6 +140,8 @@ def main() -> None:
             "dev_effect",
             "nll_ind_learned_effect",
             "nll_team_learned_effect",
+            "excess_learned_effect",
+            "pit_learned_effect",
             "help_b_rate",
             "help_a_rate",
             "indiv_dep",
@@ -172,7 +186,9 @@ def main() -> None:
     )
     out = Path("reports/analysis")
     out.mkdir(parents=True, exist_ok=True)
-    (out / "player_validity.json").write_text(json.dumps(res, indent=2))
+    res["spec"] = args.spec
+    name = "player_validity_journal.json" if args.spec == "journal" else "player_validity.json"
+    (out / name).write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=1))
     np.set_printoptions(precision=3)
 

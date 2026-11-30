@@ -1,0 +1,155 @@
+{
+ "A_A1": {
+  "hmm_stable": {
+   "nobody_help": 6,
+   "nobody_man": 24,
+   "man_help": 10,
+   "man_man": 354,
+   "analyst_nobody": 30,
+   "hmm_help": 16,
+   "recall_of_nobody": 0.2,
+   "precision_of_help_state": 0.375
+  },
+  "hmm_raw": {
+   "nobody_help": 6,
+   "nobody_man": 24,
+   "man_help": 9,
+   "man_man": 355,
+   "analyst_nobody": 30,
+   "hmm_help": 15,
+   "recall_of_nobody": 0.2,
+   "precision_of_help_state": 0.4
+  }
+ },
+ "A_A2": {
+  "hmm_stable": {
+   "nobody_help": 3,
+   "nobody_man": 21,
+   "man_help": 11,
+   "man_man": 350,
+   "analyst_nobody": 24,
+   "hmm_help": 14,
+   "recall_of_nobody": 0.125,
+   "precision_of_help_state": 0.21428571428571427
+  },
+  "hmm_raw": {
+   "nobody_help": 3,
+   "nobody_man": 21,
+   "man_help": 10,
+   "man_man": 351,
+   "analyst_nobody": 24,
+   "hmm_help": 13,
+   "recall_of_nobody": 0.125,
+   "precision_of_help_state": 0.23076923076923078
+  }
+ },
+ "B_agreed_moments": {
+  "n_both_answered": 379,
+  "n_agreed": 332,
+  "accuracy": {
+   "hmm_stable": 0.9307228915662651,
+   "hmm_raw": 0.9337349397590361,
+   "min_residual": 0.927710843373494,
+   "rule_hold": 0.9307228915662651,
+   "nearest": 0.7921686746987951,
+   "franks_fixed": 0.9427710843373494
+  },
+  "accuracy_named_man": {
+   "hmm_stable": 0.953416149068323,
+   "hmm_raw": 0.9565217391304348,
+   "min_residual": 0.9565217391304348,
+   "rule_hold": 0.9596273291925466,
+   "nearest": 0.8167701863354038,
+   "franks_fixed": 0.9720496894409938
+  },
+  "n_named_man": 322,
+  "note": "unweighted; the matchup part had no joint review, so agreement is the consensus"
+ },
+ "C_folds": {
+  "games_per_fold": {
+   "0": 127,
+   "1": 126,
+   "2": 126,
+   "3": 126,
+   "4": 126
+  },
+  "by_split": [
+   {
+    "fold": 0,
+    "split": "test",
+    "len": 27
+   },
+   {
+    "fold": 0,
+    "split": "train",
+    "len": 86
+   },
+   {
+    "fold": 0,
+    "split": "val",
+    "len": 14
+   },
+   {
+    "fold": 1,
+    "split": "test",
+    "len": 27
+   },
+   {
+    "fold": 1,
+    "split": "train",
+    "len": 87
+   },
+   {
+    "fold": 1,
+    "split": "val",
+    "len": 12
+   },
+   {
+    "fold": 2,
+    "split": "test",
+    "len": 24
+   },
+   {
+    "fold": 2,
+    "split": "train",
+    "len": 91
+   },
+   {
+    "fold": 2,
+    "split": "val",
+    "len": 11
+   },
+   {
+    "fold": 3,
+    "split": "test",
+    "len": 22
+   },
+   {
+    "fold": 3,
+    "split": "train",
+    "len": 96
+   },
+   {
+    "fold": 3,
+    "split": "val",
+    "len": 8
+   },
+   {
+    "fold": 4,
+    "split": "test",
+    "len": 26
+   },
+   {
+    "fold": 4,
+    "split": "train",
+    "len": 95
+   },
+   {
+    "fold": 4,
+    "split": "val",
+    "len": 5
+   }
+  ],
+  "rule": "random by game over all usable games, seed 9, independent of the date split (nbacore C-009)"
+ }
+}

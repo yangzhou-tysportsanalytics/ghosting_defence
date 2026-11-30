@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import json
+from functools import partial
 from pathlib import Path
 
 import matplotlib
@@ -346,7 +347,7 @@ def tab_team_game_panel() -> str:
 
 
 def tab_team_game_panel_inference() -> str:
-    """Review A2: team-game panel with two-way clustered intervals and wild-cluster p, the
+    """Team-game panel with two-way clustered intervals and wild-cluster p, the
     early-vs-late help contrast, and early help vs points in screen / non-screen possessions."""
     p = _load("reports/analysis/team_game_panel.json")
     if p is None or "early_vs_3s_help" not in p:
@@ -401,9 +402,10 @@ def tab_help_matched() -> str:
                 r"comparison & points per possession & xFG of the possession's shot", rows)  # fmt: skip
 
 
-def tab_meta_metrics() -> str:
-    """Table 7: meta-metrics (Franks et al. 2016) of the rule-ghost player measures."""
-    mm = _load("reports/analysis/meta_metrics.json")
+def tab_meta_metrics(spec: str = "phases") -> str:
+    """Table 7: meta-metrics (Franks et al. 2016) of the rule-ghost player measures. The
+    all-phases file has no suffix; the offense-phase one ends in _ophases."""
+    mm = _load(f"reports/analysis/meta_metrics{_SFX[spec]}.json")
     if mm is None:
         return "skip meta-metrics table"
     rows = []
@@ -419,7 +421,7 @@ def tab_meta_metrics() -> str:
               ("position", "position_height", "position_height_guarded_threat")],
             _n(ext["raptor_defense"]["pearson"], sign=True), _n(ext["dbpm"]["pearson"], sign=True),
         ]))  # fmt: skip
-    return _tex("meta_metrics.tex", "lcccccccc",
+    return _tex(f"meta_metrics{_SFX[spec]}.tex", "lcccccccc",
                 r"measure & discrimination & stability (parity) & stability (date) & "
                 r"independence: position & + height & + guarded threat & $r$ RAPTOR D & $r$ DBPM",
                 rows)  # fmt: skip
@@ -428,7 +430,7 @@ def tab_meta_metrics() -> str:
 def tab_help_sensitivity() -> str:
     """Table 8: E-values, robustness values and bounds for a confounder k = 1, 2, 3 times as
     strong as a benchmark covariate: the handler's velocity toward the rim, the covariate most
-    related to the treatment and the one most related to the outcome (review A5)."""
+    related to the treatment and the one most related to the outcome."""
     s = _load("reports/analysis/help_timing_sensitivity.json")
     if s is None:
         return "skip sensitivity table"
@@ -468,12 +470,16 @@ def tab_help_sensitivity() -> str:
                 r"T = largest partial $R^2$ with early help, Y = with the outcome.")  # fmt: skip
 
 
-def tab_learned_reliability() -> str:
-    """Table 10: reliability of the learned-ghost player measures and the rule-ghost ones."""
+def tab_learned_reliability(spec: str = "phases") -> str:
+    """Table 7: reliability of the learned-ghost player measures and the rule-ghost ones.
+
+    Player intervals from the hierarchical model with game-clustered cell variances (the main
+    hierarchical model of the journal version, 2026-11-27).
+    """
     R4 = f"reports/phase4/{V}_all"
-    rl = _load(f"{R4}/reliability_learned_{LEARNED_CF}_phases.json")
-    hl = _load(f"{R4}/hier_learned_{LEARNED_CF}_phases.json")
-    rr, hr = _load(f"{R4}/reliability_phases.json"), _load(f"{R4}/hier_phases.json")
+    rl = _load(f"{R4}/reliability_learned_{LEARNED_CF}_{spec}.json")
+    hl = _load(f"{R4}/hier_learned_{LEARNED_CF}_{spec}_gclust.json")
+    rr, hr = _load(f"{R4}/reliability_{spec}.json"), _load(f"{R4}/hier_{spec}_gclust.json")
     if None in (rl, hl, rr, hr):
         return "skip learned reliability table"
 
@@ -492,13 +498,13 @@ def tab_learned_reliability() -> str:
     s, v = cells(rr, hr, "sag_ft"), cells(rr, hr, "dev_ft")
     rows.append(f"rule ghost: sag / deviation & {s[0]:.3f} / {v[0]:.3f} & {s[1]:.3f} / {v[1]:.3f} "
                 f"& {s[2]:.2f} / {v[2]:.2f} & {100 * s[3]:.0f}\\% / {100 * v[3]:.0f}\\%")  # fmt: skip
-    return _tex("learned_reliability.tex", "lcccc",
+    return _tex(f"learned_reliability{_SFX[spec]}.tex", "lcccc",
                 r"metric & split-half $r$, within team & within listed position & team share of "
                 r"systematic variance (descriptive) & player intervals excluding 0", rows)  # fmt: skip
 
 
 def tab_ghost_coverage() -> str:
-    """Review A4: HPD coverage of the learned ghosts on all test possessions, overall and by game
+    """HPD coverage of the learned ghosts on all test possessions, overall and by game
     situation, with game-bootstrap 95 % intervals."""
     c = _load(f"reports/phase3/{V}_all_{LEARNED_FINAL}_calibration_by_context.json")
     if c is None or "game_bootstrap" not in c:
@@ -519,27 +525,28 @@ def tab_ghost_coverage() -> str:
                 "95\\% intervals from a game bootstrap.")  # fmt: skip
 
 
-def tab_rule_reliability() -> str:
+def tab_rule_reliability(spec: str = "phases") -> str:
     """Split-half reliability of sag and dev (348 players), main and base specification."""
     R4 = f"reports/phase4/{V}_all"
-    rel = {s: _load(f"{R4}/reliability{s}.json") for s in ("_phases", "")}
-    pos = {s: _load(f"{R4}/reliability_within_position{s}.json") for s in ("_phases", "")}
+    main = f"_{spec}"
+    rel = {s: _load(f"{R4}/reliability{s}.json") for s in (main, "")}
+    pos = {s: _load(f"{R4}/reliability_within_position{s}.json") for s in (main, "")}
     if None in (*rel.values(), *pos.values()):
         return "skip rule reliability table"
     rows = []
     for k, lab in (("sag_ft", "sag"), ("dev_ft", "dev")):
-        for s, spec in (("_phases", "main (with phases)"), ("", "base")):
+        for s, sp in ((main, _SPEC_LABEL[spec]), ("", "base")):
             m = rel[s]["metrics"][k]
-            rows.append(f"{lab} & {spec if k == 'sag_ft' else spec.split(' ')[0]} & "
+            rows.append(f"{lab} & {sp} & "
                         f"{m['split_half_r_adjusted']:.3f} & {m['split_half_r_player_within_team']:.3f} & "
                         f"{pos[s][k]['split_half_r_within_position']:.3f}")  # fmt: skip
-    return _tex("rule_reliability.tex", "llccc",
+    return _tex(f"rule_reliability{_SFX[spec]}.tex", "llccc",
                 "metric & specification & adjusted & within team & within listed position", rows)  # fmt: skip
 
 
-def tab_predictive_validity_player() -> str:
+def tab_predictive_validity_player(spec: str = "phases") -> str:
     """Player-level predictive validity (main specification), both parity directions."""
-    pv = _load(f"reports/phase5/{V}_all/predictive_validity_phases.json")
+    pv = _load(f"reports/phase5/{V}_all/predictive_validity_{spec}.json")
     if pv is None:
         return "skip player predictive validity table"
     pl_ = pv["player_level"]
@@ -554,7 +561,7 @@ def tab_predictive_validity_player() -> str:
             for d in dirs
         )
         rows.append(f"{lab} & {pooled} & {within}")
-    return _tex("predictive_validity_player.tex", "lcc",
+    return _tex(f"predictive_validity_player{_SFX[spec]}.tex", "lcc",
                 r"outcome & pooled $\rho$ & within listed position $\rho$ (95\% CI)", rows)  # fmt: skip
 
 
@@ -614,9 +621,9 @@ def tab_release_density_baseline() -> str:
                 "history) & single-moment network & few-features network & rule ghost", rows)  # fmt: skip
 
 
-def tab_stability_curves() -> str:
+def tab_stability_curves(spec: str = "phases") -> str:
     """Split-half r at n defensive possessions per player per half (main specification)."""
-    rel = _load(f"reports/phase4/{V}_all/reliability_phases.json")
+    rel = _load(f"reports/phase4/{V}_all/reliability_{spec}.json")
     if rel is None:
         return "skip stability curve table"
     m = rel["metrics"]
@@ -625,11 +632,15 @@ def tab_stability_curves() -> str:
                                    for c in ("stability_curve_adjusted",
                                              "stability_curve_within_position")])
             for n in ns]  # fmt: skip
-    return _tex("stability_curves.tex", "rcccc",
+    return _tex(f"stability_curves{_SFX[spec]}.tex", "rcccc",
                 "$n$ & sag, pooled & sag, within position & dev, pooled & dev, within position",
                 rows)  # fmt: skip
 
 
+# context-adjustment specification: "phases" = all phases (old main, D-021; output names
+# unchanged), "ophases" = offense-determined phases only (journal main, D-038; outputs *_ophases)
+_SFX = {"phases": "", "ophases": "_ophases"}
+_SPEC_LABEL = {"phases": "all phases", "ophases": "offense phases"}
 LEARNED_FINAL = "gpu_d128_lr1e-3_final"  # chosen model scored on test (D-026)
 LEARNED_CF = "cf_gpu_d128_lr1e-3"  # its cross-fitted deviations
 
@@ -699,7 +710,7 @@ def fig_ghost_ablations(fig_dir: Path) -> str:
 
 
 def fig_sensitivity_contours(fig_dir: Path) -> str:
-    """Review A5: Cinelli-Hazlett contours of the adjusted early-help estimate over the partial R2
+    """Cinelli-Hazlett contours of the adjusted early-help estimate over the partial R2
     of a confounder with the treatment and with the outcome; benchmarks = k x the strongest
     observed covariates (with the treatment / with the outcome)."""
     s = _load("reports/analysis/help_timing_sensitivity.json")
@@ -779,11 +790,11 @@ def fig_release_baseline(fig_dir: Path) -> str:
     return out.name
 
 
-def fig_learned_vs_rule_reliability(fig_dir: Path) -> str:
+def fig_learned_vs_rule_reliability(fig_dir: Path, spec: str = "phases") -> str:
     """Reliability (within-team split-half r) and independence of position / size / guarded
     threat, for the rule-ghost and learned-ghost player measures (main specification)."""
-    rel = _load(f"reports/phase4/{V}_all/reliability_learned_{LEARNED_CF}_phases.json")
-    mm = _load(f"reports/analysis/meta_metrics_learned_{LEARNED_CF}.json")
+    rel = _load(f"reports/phase4/{V}_all/reliability_learned_{LEARNED_CF}_{spec}.json")
+    mm = _load(f"reports/analysis/meta_metrics_learned_{LEARNED_CF}{_SFX[spec]}.json")
     if rel is None or mm is None:
         return "skip learned reliability (run phase4_reliability / analysis_meta_metrics)"
     items = [("sag_ft", "sag\n(rule)"), ("dev_ft", "deviation\n(rule)"),
@@ -804,7 +815,7 @@ def fig_learned_vs_rule_reliability(fig_dir: Path) -> str:
     ax.set_ylim(0, 1.12)
     ax.legend(fontsize=7, frameon=False, loc="upper right", ncol=2)
     ax.set_title("player measures: reliability and what they add beyond role", fontsize=9)
-    out = fig_dir / "learned_vs_rule_reliability.png"
+    out = fig_dir / f"learned_vs_rule_reliability{_SFX[spec]}.png"
     fig.savefig(out, dpi=200, bbox_inches="tight")
     plt.close(fig)
     return out.name
@@ -855,6 +866,9 @@ def main() -> None:
         ("fig_reliability_phases", lambda: fig_reliability("_phases")),
         ("fig_team_effects", fig_team_effects),
         ("fig_team_effects_phases", lambda: fig_team_effects("_phases")),
+        ("fig_team_effects_phases_gclust", lambda: fig_team_effects("_phases_gclust")),
+        ("fig_reliability_ophases", lambda: fig_reliability("_ophases")),
+        ("fig_team_effects_ophases_gclust", lambda: fig_team_effects("_ophases_gclust")),
         ("tab_franks", tab_franks),
         ("tab_xfg", tab_xfg),
         ("tab_screen_confidence", tab_screen_confidence),
@@ -875,6 +889,20 @@ def main() -> None:
         ("fig_release_baseline", lambda: fig_release_baseline(FIG)),
         ("fig_sensitivity_contours", lambda: fig_sensitivity_contours(FIG)),
         ("fig_learned_vs_rule_reliability", lambda: fig_learned_vs_rule_reliability(FIG)),
+        (
+            "fig_learned_vs_rule_reliability_ophases",
+            lambda: fig_learned_vs_rule_reliability(FIG, "ophases"),
+        ),
+        *(
+            (f"{f.__name__}_ophases", partial(f, "ophases"))
+            for f in (
+                tab_rule_reliability,
+                tab_meta_metrics,
+                tab_learned_reliability,
+                tab_predictive_validity_player,
+                tab_stability_curves,
+            )
+        ),
         ("fig_learned_ghost_frames", fig_learned_ghost_frames),
     ):
         print(name, "->", f())

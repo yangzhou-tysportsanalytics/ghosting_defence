@@ -45,7 +45,7 @@ CF = "cf_gpu_d128_lr1e-3"
 MIN_POSS_CARD, MIN_POSS_CANDIDATE = 300, 1000
 MIN_CORNER_STEPS = 2000  # 400 s guarding a strong-side corner man
 # player and team effect intervals: hierarchical model with game-clustered cell variances
-# (review 2026-11-02: the pooled intervals, about +/- 0.03 ft, were too narrow)
+# (2026-11-02: the pooled intervals, about +/- 0.03 ft, were too narrow)
 HIER_SUFFIX = "_phases_gclust"
 TEAM_COLORS = ("#2c6fbb", "#e67e22")
 
@@ -84,7 +84,7 @@ def team_cards(base: Path) -> pl.DataFrame:
     hier = json.loads((R4 / "hier_phases.json").read_text())
     sag_team = pl.DataFrame(hier["metrics"]["sag_ft"]["team_effects"]).select(
         pl.col("team"), pl.col("mean").alias("team_sag_effect_ft"))  # fmt: skip
-    # review 2026-11-02: intervals for early help (game bootstrap) and team sag (game-clustered
+    # 2026-11-02: intervals for early help (game bootstrap) and team sag (game-clustered
     # hierarchical model), corner help per drive opportunity (analysis_corner_help_opportunity)
     rng = np.random.default_rng(12)
     eb = []
@@ -122,12 +122,12 @@ def team_cards(base: Path) -> pl.DataFrame:
 
 
 MAIN_TEAM_ROWS = ("pts_allowed_per_100", "early_help_rate", "help_rate_3s",
-                  "team_sag_effect_ft_gclust")  # the slim main-text card (writing request 11-02c)
+                  "team_sag_effect_ft_gclust")  # the slim main-text card
 
 
 def team_pair_figure(T: pl.DataFrame, teams: list[str], rows: tuple[str, ...] | None = None,
                      suffix: str = "") -> str:  # fmt: skip
-    """Review 2026-11-02: the league (30 teams, grey; median tick) with two teams and their 95 %
+    """The league (30 teams, grey; median tick) with two teams and their 95 %
     intervals: the league's best defense by points allowed and the team with the highest early
     help. Selection rule stated in the caption. ``rows``: value columns to keep (all six by
     default); ``suffix`` is added to the file name."""
@@ -335,7 +335,7 @@ CLIP_NO_MATCHUP_TOP = 3
 
 
 def player_group_figure(P: pl.DataFrame, pids: list[int], name: str) -> str:
-    """Review 2026-11-02: several players of one team on one card. Grey: all players with >= 300
+    """Several players of one team on one card. Grey: all players with >= 300
     defensive possessions; each player with the 95 % interval (game-clustered hierarchical
     model; Poisson for the help rate) and his percentile within his listed position."""
     plt.rcParams.update(STYLE)
@@ -386,12 +386,12 @@ def player_group_figure(P: pl.DataFrame, pids: list[int], name: str) -> str:
 
 def clip_list(base: Path, cfg, game: str) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
     """Breakdowns of one game against the learned individual ghost (D-023), as clips for a video
-    room (review h, 2026-11-02). One clip per cascade (the initiator; 1 s window) with the number
+    room (2026-11-02). One clip per cascade (the initiator; 1 s window) with the number
     of defenders involved; left out: starts in the last CLIP_MIN_CLOCK_S of a period, and runs
     longer than CLIP_MAX_DURATION_S. Ranked by the xFG of the possession's shot, then points;
     the top CLIP_TOP kept. Defenders and the man they guarded at the start are given by name,
-    team and listed position (the paper shows team and position only). Final review 2026-11-02
-    (R1, R2, R4): clips whose defender had no man-to-man state from the start of the possession
+    team and listed position (the paper shows team and position only). Since 2026-11-02,
+    clips whose defender had no man-to-man state from the start of the possession
     to the flag (``has_matchup`` false; often just after the ball crosses midcourt) are listed
     separately. Returns (all breakdowns with the filter reasons, the top CLIP_TOP clips with a
     matchup, the top CLIP_NO_MATCHUP_TOP clips without one), each in game order."""
@@ -468,7 +468,7 @@ def main() -> None:
     ap.add_argument("--players", default="", help="comma-separated player ids for card figures")
     ap.add_argument("--game", default="0021500569")
     ap.add_argument("--team-pair", default="SAS,POR",
-                    help="two teams on one card (review 2026-11-02: best points allowed, highest "
+                    help="two teams on one card (best points allowed, highest "
                     "early help)")  # fmt: skip
     ap.add_argument("--player-group", default="DET:203083,203484,1626169",
                     help="name:ids, players of one team on one card")  # fmt: skip

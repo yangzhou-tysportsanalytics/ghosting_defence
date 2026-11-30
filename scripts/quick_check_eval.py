@@ -102,6 +102,9 @@ def matchup_stats(rows: list[dict], weights: dict) -> dict:
             out[f"{m}_steps_with_man"] = T[c[f"{m}_man"]] / T[c["n_man"]]
             out[f"{m}_pool_weighted"] = sum(w[s] / tot * S[s][c[m]] / S[s][c["n"]] for s in strata)
         out["hmm_minus_best_baseline"] = out["hmm"] - max(out[m] for m in METHODS[1:])
+        # the same on the play-type-weighted scale (2026-11-27)
+        out["hmm_minus_best_baseline_pool_weighted"] = out["hmm_pool_weighted"] - max(
+            out[f"{m}_pool_weighted"] for m in METHODS[1:])  # fmt: skip
         return out
 
     est = stats(idx)

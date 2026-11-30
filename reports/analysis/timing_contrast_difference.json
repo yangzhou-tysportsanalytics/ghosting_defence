@@ -1,0 +1,65 @@
+{
+ "n_team_games": 1262,
+ "units": "points allowed per 100 possessions per 10 pp",
+ "contrast": "early - late (coefficient on early with early and total)",
+ "team_fe": {
+  "dyadic": {
+   "filtered": 1.336608961705552,
+   "raw": -1.9276637441812685,
+   "difference_filtered_minus_raw": 3.26427270588682,
+   "se": 0.7883841674773882,
+   "ci95": [
+    1.7190397376311397,
+    4.8095056741425015
+   ],
+   "p_normal": 3.466108232075271e-05,
+   "se_filtered": 0.9609182710428099,
+   "se_raw": 0.9031525164354759,
+   "corr_estimates": 0.6438274967583569
+  },
+  "twoway_cgm": {
+   "filtered": 1.336608961705552,
+   "raw": -1.9276637441812685,
+   "difference_filtered_minus_raw": 3.26427270588682,
+   "se": 1.4993820686627104,
+   "ci95": [
+    0.3254838513079078,
+    6.203061560465732
+   ],
+   "p_normal": 0.029474698923784404,
+   "se_filtered": 1.8243841426893048,
+   "se_raw": 0.8871154806308827,
+   "corr_estimates": 0.5768534707723081
+  }
+ },
+ "team_and_opponent_fe": {
+  "dyadic": {
+   "filtered": 1.037401964930243,
+   "raw": -1.556797281846547,
+   "difference_filtered_minus_raw": 2.59419924677679,
+   "se": 1.092051057068915,
+   "ci95": [
+    0.45377917492171627,
+    4.7346193186318635
+   ],
+   "p_normal": 0.01752380265120479,
+   "se_filtered": 0.8632295809748975,
+   "se_raw": 0.5600022211516139,
+   "corr_estimates": -0.13839968191261373
+  },
+  "twoway_cgm": {
+   "filtered": 1.037401964930243,
+   "raw": -1.556797281846547,
+   "difference_filtered_minus_raw": 2.59419924677679,
+   "se": 1.5228155742095,
+   "ci95": [
+    -0.3905192786738304,
+    5.57891777222741
+   ],
+   "p_normal": 0.0884643575024966,
+   "se_filtered": 1.4087702688281833,
+   "se_raw": 0.5582546380584071,
+   "corr_estimates": -0.014422587984194228
+  }
+ }
+}

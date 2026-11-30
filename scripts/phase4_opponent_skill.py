@@ -36,8 +36,8 @@ from ghost import data as D
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from phase4_reliability import (  # noqa: E402
+    CONTEXTS,
     MIN_POSS,
-    PHASE_COVS,
     adjust,
     listed_positions,
     split_half,
@@ -119,12 +119,14 @@ def ols_coefs(df: pl.DataFrame, y: str, extra: tuple[str, ...]) -> dict:
     return {c: float(beta[k0 + j] * df[c].std()) for j, c in enumerate(extra)}
 
 
-def player_level(df: pl.DataFrame, y: str, players: list[int], pos: dict) -> dict:
+def player_level(
+    df: pl.DataFrame, y: str, players: list[int], pos: dict, covs: tuple[str, ...]
+) -> dict:
     """Player means of the main-specification adjusted metric (phases, no skill terms) against
     the mean skill of the men they guarded: R² pooled and within listed position."""
     from phase4_reliability import _center
 
-    r, _ = adjust(df, y, tuple(PHASE_COVS))
+    r, _ = adjust(df, y, covs)
     d = df.with_columns(pl.Series("adj", r)).filter(
         pl.col("def_id").is_in(players) & pl.col("def_id").is_in(list(pos))
     )
@@ -150,7 +152,20 @@ def player_level(df: pl.DataFrame, y: str, players: list[int], pos: dict) -> dic
     }
 
 
+def _spec() -> tuple[str, tuple[str, ...], str]:
+    """--spec phases (all phases, D-021; output names unchanged) or ophases (offense-determined
+    phases only, D-038; outputs *_ophases): (key, phase covariates, output suffix)."""
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", choices=("phases", "ophases"), default="phases")
+    s = ap.parse_args().spec
+    covs = CONTEXTS["phases" if s == "phases" else "offense_phases"]
+    return s, tuple(covs), "" if s == "phases" else "_ophases"
+
+
 def main() -> None:
+    spec, covs, sfx = _spec()
     cfg = D.DataConfig.load(game_set="all")
     base = cfg.processed_dir / "all"
     shots = pl.read_parquet(base / "analysis" / "shots.parquet")
@@ -169,7 +184,7 @@ def main() -> None:
                  "n_players": len(players), "metrics": {}}  # fmt: skip
     for y in ("sag_ft", "dev_ft"):
         out = {}
-        for ctx, phase in (("base", ()), ("phases", tuple(PHASE_COVS))):
+        for ctx, phase in (("base", ()), (spec, covs)):
             res = {}
             for lab, extra in (("without_skill", phase), ("with_skill", (*phase, *SKILL))):
                 r, r2 = adjust(df, y, extra)
@@ -211,9 +226,10 @@ def main() -> None:
         out["share_of_player_mean_variance_explained_by_guarded_skill"] = float(
             1 - ((yy - fit) ** 2).sum() / ((yy - yy.mean()) ** 2).sum()
         )
-        out["player_level_main_spec"] = player_level(df, y, players, pos)
+        out["player_level_main_spec"] = player_level(df, y, players, pos, covs)
         rep["metrics"][y] = out
-    p = Path("reports/phase4") / f"{cfg.version}_all" / "opponent_skill.json"
+    rep["spec"] = spec
+    p = Path("reports/phase4") / f"{cfg.version}_all" / f"opponent_skill{sfx}.json"
     p.write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1))
 

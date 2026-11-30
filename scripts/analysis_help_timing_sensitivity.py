@@ -1,4 +1,4 @@
-"""Sensitivity of the early-help comparisons to unmeasured confounding (writing request A3).
+"""Sensitivity of the early-help comparisons to unmeasured confounding.
 
 For the four comparisons of analysis_help_timing_matched.py (A: early help vs rest, B: early vs
 late help; outcomes points and xFG of the shot), two summaries of how strong an unmeasured
@@ -15,7 +15,7 @@ confounder would have to be:
   observed covariate group (each covariate with its decile terms): the handler's velocity
   toward the rim (named in the request), and the covariate with the largest partial R2 with
   the treatment.
-Review A5 (2026-10-30), added without changing the values above: a third benchmark, the
+Added 2026-10-30, without changing the values above: a third benchmark, the
 covariate with the largest partial R2 with the outcome; a contour grid of the adjusted estimate
 over partial R2 of the confounder with treatment and outcome (with the zero contour); variance
 ratios treated / control before and after overlap weighting; and a note that the matched

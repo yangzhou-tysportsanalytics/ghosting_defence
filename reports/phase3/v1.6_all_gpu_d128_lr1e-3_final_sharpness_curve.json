@@ -1,0 +1,197 @@
+{
+ "model_run": "gpu_d128_lr1e-3_final",
+ "n_possessions": 2000,
+ "n_defender_steps": 21265,
+ "levels": {
+  "0.50": {
+   "learned_area_mean_sqft": 28.43544578552246,
+   "learned_area_median_sqft": 13.5,
+   "learned_coverage": 0.49955325652480603,
+   "rule_nominal_area_sqft": 149.12429545756504,
+   "rule_nominal_coverage": 0.7642605219844816,
+   "rule_area_at_learned_coverage_sqft": 41.073658343827574,
+   "rule_area_at_nominal_level_actual_sqft": 41.14238749122661
+  },
+  "0.60": {
+   "learned_area_mean_sqft": 38.696319580078125,
+   "learned_area_median_sqft": 18.25,
+   "learned_coverage": 0.5992005643075476,
+   "rule_nominal_area_sqft": 197.1315957956391,
+   "rule_nominal_coverage": 0.8010815894662591,
+   "rule_area_at_learned_coverage_sqft": 62.795965257862484,
+   "rule_area_at_nominal_level_actual_sqft": 63.01960621522684
+  },
+  "0.70": {
+   "learned_area_mean_sqft": 52.5659065246582,
+   "learned_area_median_sqft": 24.5,
+   "learned_coverage": 0.6921702327768634,
+   "rule_nominal_area_sqft": 259.02377046406633,
+   "rule_nominal_coverage": 0.8313660945215142,
+   "rule_area_at_learned_coverage_sqft": 97.330481589214,
+   "rule_area_at_nominal_level_actual_sqft": 101.46788372701556
+  },
+  "0.80": {
+   "learned_area_mean_sqft": 73.39111328125,
+   "learned_area_median_sqft": 33.5,
+   "learned_coverage": 0.7892311309663766,
+   "rule_nominal_area_sqft": 346.2558912532042,
+   "rule_nominal_coverage": 0.8598636256759934,
+   "rule_area_at_learned_coverage_sqft": 179.2403488794181,
+   "rule_area_at_nominal_level_actual_sqft": 195.79688761085026
+  },
+  "0.90": {
+   "learned_area_mean_sqft": 113.37505340576172,
+   "learned_area_median_sqft": 50.0,
+   "learned_coverage": 0.8855396190924053,
+   "rule_nominal_area_sqft": 495.38018671076924,
+   "rule_nominal_coverage": 0.8853515165765342,
+   "rule_area_at_learned_coverage_sqft": 496.6092901516443,
+   "rule_area_at_nominal_level_actual_sqft": 577.6926606086948
+  },
+  "0.95": {
+   "learned_area_mean_sqft": 160.96827697753906,
+   "learned_area_median_sqft": 69.0,
+   "learned_coverage": 0.9354808370561957,
+   "rule_nominal_area_sqft": 644.504482168334,
+   "rule_nominal_coverage": 0.9084411003997178,
+   "rule_area_at_learned_coverage_sqft": 946.5580590740117,
+   "rule_area_at_nominal_level_actual_sqft": 1175.744765957841
+  }
+ },
+ "rule_sigma_ft": 5.851558318693869,
+ "extended": {
+  "n_games": 126,
+  "bootstrap": {
+   "draws": 2000,
+   "unit": "test game"
+  },
+  "levels": {
+   "0.50": {
+    "learned_area_mean_sqft": 28.43544578552246,
+    "learned_area_median_sqft": 13.5,
+    "learned_area_geomean_sqft": 15.776786804199219,
+    "learned_coverage": 0.49955325652480603,
+    "rule_area_at_learned_coverage_sqft": 41.07365834175394,
+    "ratio_rule_to_learned": 1.4444527668585405,
+    "ratio_rule_to_learned_ci95": [
+     1.2933511483703293,
+     1.5959465484757742
+    ],
+    "hetero_coverage": 0.49409828356454266,
+    "hetero_area_mean_sqft": 40.68735856300494,
+    "hetero_area_median_sqft": 45.12616499550803,
+    "hetero_area_geomean_sqft": 39.886359885097356,
+    "ratio_hetero_to_learned": 1.430867617476227,
+    "ratio_hetero_to_learned_ci95": [
+     1.2976279598794105,
+     1.5741455357585747
+    ]
+   },
+   "0.60": {
+    "learned_area_mean_sqft": 38.696319580078125,
+    "learned_area_median_sqft": 18.25,
+    "learned_area_geomean_sqft": 21.31173324584961,
+    "learned_coverage": 0.5992005643075476,
+    "rule_area_at_learned_coverage_sqft": 62.795965161759575,
+    "ratio_rule_to_learned": 1.622789088037421,
+    "ratio_rule_to_learned_ci95": [
+     1.467188959341026,
+     1.8083816275026463
+    ],
+    "hetero_coverage": 0.5914413355278627,
+    "hetero_area_mean_sqft": 61.2803439665276,
+    "hetero_area_median_sqft": 67.67967599550754,
+    "hetero_area_geomean_sqft": 60.17132239381293,
+    "ratio_hetero_to_learned": 1.5836220248210975,
+    "ratio_hetero_to_learned_ci95": [
+     1.4374774631499452,
+     1.7433961808343321
+    ]
+   },
+   "0.70": {
+    "learned_area_mean_sqft": 52.5659065246582,
+    "learned_area_median_sqft": 24.5,
+    "learned_area_geomean_sqft": 28.72602081298828,
+    "learned_coverage": 0.6921702327768634,
+    "rule_area_at_learned_coverage_sqft": 97.33048158058163,
+    "ratio_rule_to_learned": 1.8515895190530913,
+    "ratio_rule_to_learned_ci95": [
+     1.6730782225686327,
+     2.0460135437424056
+    ],
+    "hetero_coverage": 0.6918880790030567,
+    "hetero_area_mean_sqft": 99.10994322179646,
+    "hetero_area_median_sqft": 105.76814210430305,
+    "hetero_area_geomean_sqft": 97.1407561523719,
+    "ratio_hetero_to_learned": 1.8854415299640055,
+    "ratio_hetero_to_learned_ci95": [
+     1.7113462126859698,
+     2.071701240796607
+    ]
+   },
+   "0.80": {
+    "learned_area_mean_sqft": 73.39111328125,
+    "learned_area_median_sqft": 33.5,
+    "learned_area_geomean_sqft": 39.72301483154297,
+    "learned_coverage": 0.7892311309663766,
+    "rule_area_at_learned_coverage_sqft": 179.24034870206933,
+    "ratio_rule_to_learned": 2.442262294280549,
+    "ratio_rule_to_learned_ci95": [
+     2.215000736899673,
+     2.7241181695980257
+    ],
+    "hetero_coverage": 0.7935104632024453,
+    "hetero_area_mean_sqft": 197.04856349393637,
+    "hetero_area_median_sqft": 199.90753440507103,
+    "hetero_area_geomean_sqft": 189.91292172359317,
+    "ratio_hetero_to_learned": 2.6849104024189594,
+    "ratio_hetero_to_learned_ci95": [
+     2.4492414976528756,
+     2.9483840239773627
+    ]
+   },
+   "0.90": {
+    "learned_area_mean_sqft": 113.37505340576172,
+    "learned_area_median_sqft": 50.0,
+    "learned_area_geomean_sqft": 60.486244201660156,
+    "learned_coverage": 0.8855396190924053,
+    "rule_area_at_learned_coverage_sqft": 496.6092452989934,
+    "ratio_rule_to_learned": 4.380233837876681,
+    "ratio_rule_to_learned_ci95": [
+     3.8280751614932367,
+     4.9210036779722035
+    ],
+    "hetero_coverage": 0.8955090524335763,
+    "hetero_area_mean_sqft": 580.1256496835455,
+    "hetero_area_median_sqft": 591.7513248116861,
+    "hetero_area_geomean_sqft": 528.9444336429726,
+    "ratio_hetero_to_learned": 5.116872118307319,
+    "ratio_hetero_to_learned_ci95": [
+     4.706047238451199,
+     5.57084367616635
+    ]
+   },
+   "0.95": {
+    "learned_area_mean_sqft": 160.96827697753906,
+    "learned_area_median_sqft": 69.0,
+    "learned_area_geomean_sqft": 85.51777648925781,
+    "learned_coverage": 0.9354808370561957,
+    "rule_area_at_learned_coverage_sqft": 946.5580537491629,
+    "ratio_rule_to_learned": 5.880401228878422,
+    "ratio_rule_to_learned_ci95": [
+     5.276281310528199,
+     6.528932545541529
+    ],
+    "hetero_coverage": 0.9452151422525277,
+    "hetero_area_mean_sqft": 1091.9141511658843,
+    "hetero_area_median_sqft": 1039.7294129268184,
+    "hetero_area_geomean_sqft": 1021.9503473256163,
+    "ratio_hetero_to_learned": 6.783412058999961,
+    "ratio_hetero_to_learned_ci95": [
+     6.276368768594383,
+     7.334298903207823
+    ]
+   }
+  }
+ }
+}

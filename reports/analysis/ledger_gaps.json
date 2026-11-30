@@ -1,0 +1,18 @@
+{
+ "n_possessions": 122768,
+ "n_games": 631,
+ "share_left_out": 0.12398996481167734,
+ "kept_no_gap": {
+  "n": 107546,
+  "points_per_possession": 1.0229204247484798
+ },
+ "data_gap": {
+  "n": 15203,
+  "points_per_possession": 1.1257646517134776
+ },
+ "flag_missing": {
+  "n": 19,
+  "points_per_possession": 0.5263157894736842
+ },
+ "note": "team-level points allowed use the possessions with data_gap false; the filter ~data_gap also drops the few with a missing flag"
+}

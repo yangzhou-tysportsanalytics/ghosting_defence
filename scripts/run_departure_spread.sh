@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Departure vs map spread (SSAC final review R4 P1): score the spread of the cross-fitted
+# Departure vs map spread: score the spread of the cross-fitted
 # individual ghost for every defender-step, build the spread-free versions and run the player
 # pipeline on them. Resumable: the scoring keeps games already done.
 #   bash scripts/run_departure_spread.sh

@@ -1,4 +1,4 @@
-"""Phase 5 task 1: predictive validity of the rule-ghost deviation.
+"""Phase 5: predictive validity of the rule-ghost deviation.
 
 Possession level: for half-court possessions ending in a field-goal attempt, the shooter's primary
 defender over the 2 s before the release (the defender whose stable matchup is the shooter for
@@ -12,7 +12,7 @@ defensive possessions) against the player's mean location-adjusted openness / xF
 primary defender on the other parity (>= 30 shots); Spearman, player-bootstrap intervals; both
 directions.
 
-Review A7 (2026-10-30): ``--xfg-variant nodef`` = an xFG without any defender term (zone,
+2026-10-30: ``--xfg-variant nodef`` = an xFG without any defender term (zone,
 geometry, dribble / catch-and-shoot, shooter), so the outcome is shot location and type given the
 shooter; ``--window lag`` measures the predictors 2-4 s before the release (primary defender
 defined on that window); the player level is also reported within team (trait and outcome
@@ -74,7 +74,7 @@ def cross_fit(shots: pl.DataFrame, version: str) -> np.ndarray:
 
 
 def cross_fit_m3d(shots: pl.DataFrame, variant: str = "m3d") -> np.ndarray:
-    """As cross_fit for the M3D variant (writing request A4b: + nearest defender's height and
+    """As cross_fit for the M3D variant (+ nearest defender's height and
     closing speed; scripts/analysis_xfg_defender_features.py). ``shots`` already has the def1
     columns."""
     from analysis_xfg_defender_features import TERMS, fit_m3d
@@ -94,7 +94,7 @@ NODEF_GROUPS = ["zone", "geom", "dribble", "shooter"]  # M3 without the "defense
 
 
 def cross_fit_groups(shots: pl.DataFrame, groups: list[str]) -> np.ndarray:
-    """As cross_fit for an xFG with the given feature groups (review A7: no defender terms)."""
+    """As cross_fit for an xFG with the given feature groups (no defender terms)."""
     from ghost.xfg.model import fit_xfg
 
     games = D.games(D.DataConfig.load(game_set="all")).select(["game_id", "fold"])
@@ -154,6 +154,19 @@ def spearman_boot(a: np.ndarray, b: np.ndarray, reps: int, rng) -> dict:
     }
 
 
+def date_halves(base: Path, cutoff_only: bool = False):
+    """Game halves by date as in phase4_context_time_robustness.py: the median of the game dates
+    of the scored games (rule-ghost table); 0 = before it, 1 = on or after it."""
+    g = pl.read_parquet(base / "analysis" / "rule_ghost_dev.parquet", columns=["game_id"]).unique()
+    sp = pl.read_parquet(base / "splits.parquet", columns=["game_id", "game_date"])
+    g = g.join(sp, on="game_id", how="left")
+    dates = g["game_date"].sort()
+    cutoff = dates[len(dates) // 2]
+    if cutoff_only:
+        return str(cutoff)
+    return g.select("game_id", (pl.col("game_date") >= cutoff).cast(pl.Int8).alias("parity"))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--context", default="base", choices=list(CONTEXTS), help="D-021")
@@ -167,6 +180,12 @@ def main() -> None:
         help="rule, or learned:<name> - the learned ghost pre-shot NLL (individual / team) of the "
         "same primary defender as predictor and its player trait; separate *_learned_<name>.json",
     )
+    ap.add_argument("--trait", default=None, choices=["sag_ft", "dev_ft", "nll_ind", "nll_team"],
+                    help="player trait: rule ghost sag_ft (default) or dev_ft (*_dev.json); "
+                    "learned ghost nll_ind (default) or nll_team (*_team.json)")  # fmt: skip
+    ap.add_argument("--split", default="parity", choices=["parity", "date"],
+                    help="halves: odd / even games (default), or games before / from the median "
+                    "date (check 3; 'parity' 0 = early, 1 = late; *_datesplit.json)")  # fmt: skip
     args = ap.parse_args()
     learned = args.ghost.split(":", 1)[1] if args.ghost.startswith("learned:") else None
     cfg = D.DataConfig.load(game_set="all")
@@ -280,6 +299,8 @@ def main() -> None:
         if gi % 100 == 0 or gi == len(games):
             print(f"[{gi}/{len(games)}] {time.time() - t0:.0f}s rows={len(rows)}", flush=True)
     V = pl.DataFrame(rows)
+    if args.split == "date":  # halves by date: 0 = before the median game date, 1 = from it on
+        V = V.drop("parity").join(date_halves(base), on="game_id", how="left")
 
     rep: dict = {"n_shot_possessions": V.height, "possession_level": {}}
     outcomes = ("def1_ft", "xfg_m2_cf", "xfg_m3_cf") + ((vcol,) if args.xfg_variant else ())
@@ -298,12 +319,15 @@ def main() -> None:
         V = V.with_columns(pl.Series(f"{y}_resid", Y - X0 @ np.linalg.lstsq(X0, Y, rcond=None)[0]))
     pos = listed_positions(cfg)
     dev = pl.read_parquet(base / "analysis" / "rule_ghost_dev.parquet")
-    trait_col = "sag_ft"
-    if learned:  # trait = the learned individual-ghost deviation (same rows as the rule table)
+    if args.split == "date":
+        dev = dev.drop("parity").join(date_halves(base), on="game_id", how="left")
+        rep["date_cutoff"] = date_halves(base, cutoff_only=True)
+    trait_col = args.trait or "sag_ft"
+    if learned:  # trait = a learned-ghost deviation (same rows as the rule table)
+        trait_col = args.trait or "nll_ind"
         lgd_ = pl.read_parquet(base / "analysis" / f"learned_ghost_dev_{learned}.parquet")
-        dev = dev.join(lgd_.select(["game_id", "possession_id", "def_id", "nll_ind"]),
+        dev = dev.join(lgd_.select(["game_id", "possession_id", "def_id", trait_col]),
                        on=["game_id", "possession_id", "def_id"], how="inner")  # fmt: skip
-        trait_col = "nll_ind"
     extra: tuple[str, ...] = ()
     if CONTEXTS[args.context]:
         dev, extra = with_phases(dev, base), CONTEXTS[args.context]
@@ -318,6 +342,12 @@ def main() -> None:
         .unique(subset=["def_id"], keep="first", maintain_order=True)
         .select("def_id", pl.col("defense_team_id").alias("team"))
     )
+    # per player and parity: trait means and outcome means (private, for the journal checks)
+    keep_tr = (dev.group_by(["def_id", "parity"]).agg(pl.col("sag_adj").mean().alias("trait"),
+                                                       pl.len().alias("n_poss")))  # fmt: skip
+    keep_oc = (V.group_by(["primary_def_id", "parity"])
+               .agg([pl.col(f"{y}_resid").mean() for y in outcomes] + [pl.len().alias("n_shots")])
+               .rename({"primary_def_id": "def_id"}))  # fmt: skip
     for trait_par, out_par in ((0, 1), (1, 0)):
         tr = (
             dev.filter(pl.col("parity") == trait_par)
@@ -359,7 +389,15 @@ def main() -> None:
     sfx = CONTEXT_SUFFIX[args.context] + (f"_{args.xfg_variant}" if args.xfg_variant else "")
     sfx += "_lag2to4s" if args.window == "lag" else ""
     sfx += f"_learned_{learned}" if learned else ""
+    sfx += "_dev" if args.trait == "dev_ft" and not learned else ""
+    sfx += "_team" if args.trait == "nll_team" and learned else ""
+    sfx += "_datesplit" if args.split == "date" else ""
+    rep["split"] = args.split
     (out / f"predictive_validity{sfx}.json").write_text(json.dumps(rep, indent=2))
+    pdir = base / "analysis" / "pv_players"
+    pdir.mkdir(exist_ok=True)
+    keep_tr.write_parquet(pdir / f"traits{sfx}.parquet")
+    keep_oc.write_parquet(pdir / f"outcomes{sfx}.parquet")
     print(json.dumps(rep, indent=1))
 
 

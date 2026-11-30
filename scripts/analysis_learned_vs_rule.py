@@ -1,4 +1,4 @@
-"""Player-level agreement of the learned-ghost and rule-ghost deviations (writing request, v0.10).
+"""Player-level agreement of the learned-ghost and rule-ghost deviations.
 
 Players with >= 300 defensive half-court possessions. For the learned metrics (cross-fitted, out
 of fold: nll_ind, nll_team, d_mean, d_mode) against the rule-ghost dev and sag: Pearson and
@@ -25,7 +25,7 @@ from scipy import stats
 from ghost import data as D
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from phase4_reliability import MIN_POSS, PHASE_COVS, adjust, load_dev, with_phases  # noqa: E402
+from phase4_reliability import CONTEXTS, MIN_POSS, adjust, load_dev, with_phases  # noqa: E402
 
 LEARNED = ("nll_ind", "nll_team", "d_mean", "d_mode")
 RULE = ("dev_ft", "sag_ft")
@@ -41,7 +41,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ghost", default="cf_gpu_d128_lr1e-3")
     ap.add_argument("--reps", type=int, default=1000)
+    ap.add_argument("--spec", choices=("phases", "ophases"), default="phases",
+                    help="all phases (D-021; file name unchanged) or offense phases (D-038)")  # fmt: skip
     args = ap.parse_args()
+    covs = tuple(CONTEXTS["phases" if args.spec == "phases" else "offense_phases"])
+    sfx = "" if args.spec == "phases" else "_ophases"
     cfg = D.DataConfig.load(game_set="all")
     base = cfg.processed_dir / "all"
     df, _, _ = load_dev(base, f"learned:{args.ghost}")
@@ -49,7 +53,7 @@ def main() -> None:
     players = df.group_by("def_id").len().filter(pl.col("len") >= MIN_POSS)["def_id"].to_list()
     cols = {}
     for m in LEARNED + RULE:
-        res, _ = adjust(df, m, tuple(PHASE_COVS))
+        res, _ = adjust(df, m, covs)
         d = df.with_columns(pl.Series("adj", res))
         tm = d.group_by("defense_team_id").agg(pl.col("adj").mean().alias("tm"))
         d = d.join(tm, on="defense_team_id").with_columns((pl.col("adj") - pl.col("tm")).alias("w"))
@@ -63,7 +67,7 @@ def main() -> None:
     rng = np.random.default_rng(9)
     rep: dict = {"ghost": args.ghost, "n_players": len(players), "min_possessions": MIN_POSS,
                  "specifications": {"raw": "player means of the per-possession values",
-                                    "main": "context-adjusted (D-021 phases), within team"},
+                                    "main": f"context-adjusted ({args.spec}), within team"},
                  "correlations": {}}  # fmt: skip
     for spec in ("raw", "main"):
         out = {}
@@ -74,7 +78,11 @@ def main() -> None:
                                     "pearson_ci95_player_bootstrap": boot_ci(x, y, args.reps, rng),
                                     "spearman": float(stats.spearmanr(x, y)[0])}  # fmt: skip
         rep["correlations"][spec] = out
-    p = Path("reports/phase4") / f"{cfg.version}_all" / f"learned_vs_rule_players_{args.ghost}.json"
+    p = (
+        Path("reports/phase4")
+        / f"{cfg.version}_all"
+        / f"learned_vs_rule_players_{args.ghost}{sfx}.json"
+    )
     p.write_text(json.dumps(rep, indent=1))
     for spec, out in rep["correlations"].items():
         for k, v in out.items():

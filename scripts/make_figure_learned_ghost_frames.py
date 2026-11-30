@@ -1,5 +1,5 @@
-"""Figure C: the learned ghost at on-ball screens, two held-out possessions (writing request
-2026-10-23; D-029).
+"""Figure C: the learned ghost at on-ball screens, two held-out possessions
+(2026-10-23; D-029).
 
 Selection (fixed rule, no manual choice):
 * on-ball screens of the test games with screen_confidence >= 0.81 (as the overlay animations);

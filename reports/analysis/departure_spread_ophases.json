@@ -1,0 +1,150 @@
+{
+ "spec": "ophases",
+ "spread": {
+  "defender_step": {
+   "r": 0.46922567486763,
+   "n": 22802480.0,
+   "entropy_mean": 4.1576948165893555,
+   "nll_mean": 4.2253947257995605,
+   "coverage_80": 0.7911829327336325
+  },
+  "player_level": {
+   "n_players": 348,
+   "r2_mean_departure_on_mean_entropy": 0.28105870963824037,
+   "r2_within_team": 0.2031461924103845
+  }
+ },
+ "versions": {
+  "departure": {
+   "ghost": "cf_gpu_d128_lr1e-3",
+   "split_half_r_within_team": 0.8622405794033536,
+   "share_unexplained_by_role": 0.9491982924346961,
+   "predictive_rho_xfg_m3": {
+    "trait_parity0_outcome_parity1": {
+     "rho": 0.1567657450353686,
+     "ci95": [
+      0.0333402446847217,
+      0.264952648864269
+     ]
+    },
+    "trait_parity1_outcome_parity0": {
+     "rho": 0.053563036785938246,
+     "ci95": [
+      -0.055175461942449856,
+      0.1664040147804294
+     ]
+    }
+   },
+   "detroit": {
+    "Drummond": {
+     "effect_mean": 0.15102061091662006,
+     "effect_lo95": 0.10088529935266637,
+     "effect_hi95": 0.1982899931190048
+    },
+    "Caldwell-Pope": {
+     "effect_mean": 0.2914308796629365,
+     "effect_lo95": 0.22371321061202737,
+     "effect_hi95": 0.3540173415803964
+    },
+    "S. Johnson": {
+     "effect_mean": 0.46812854784280616,
+     "effect_lo95": 0.3489830086966984,
+     "effect_hi95": 0.5797586648855207
+    }
+   },
+   "detroit_percentile": {
+    "Drummond": 0.8939828080229226,
+    "Caldwell-Pope": 0.9828080229226361,
+    "S. Johnson": 0.997134670487106
+   }
+  },
+  "excess": {
+   "ghost": "cf_gpu_d128_lr1e-3_excess",
+   "split_half_r_within_team": 0.8921185564541521,
+   "share_unexplained_by_role": 0.9855975609013962,
+   "predictive_rho_xfg_m3": {
+    "trait_parity0_outcome_parity1": {
+     "rho": 0.23792752330832279,
+     "ci95": [
+      0.12247235271896913,
+      0.3417869807182525
+     ]
+    },
+    "trait_parity1_outcome_parity0": {
+     "rho": 0.12712189954080838,
+     "ci95": [
+      0.01181559134041094,
+      0.24198194604710282
+     ]
+    }
+   },
+   "detroit": {
+    "Drummond": {
+     "effect_mean": 0.237913172745793,
+     "effect_lo95": 0.19571000791324336,
+     "effect_hi95": 0.2796664409474382
+    },
+    "Caldwell-Pope": {
+     "effect_mean": 0.27553739712545167,
+     "effect_lo95": 0.2109696461789222,
+     "effect_hi95": 0.33774837537127717
+    },
+    "S. Johnson": {
+     "effect_mean": 0.41894153223344577,
+     "effect_lo95": 0.2987750640881155,
+     "effect_hi95": 0.533127467867745
+    }
+   },
+   "detroit_percentile": {
+    "Drummond": 0.9684813753581661,
+    "Caldwell-Pope": 0.9770773638968482,
+    "S. Johnson": 0.997134670487106
+   },
+   "rank_corr_with_departure_effects": 0.9417449055791169
+  },
+  "pit": {
+   "ghost": "cf_gpu_d128_lr1e-3_pit",
+   "split_half_r_within_team": 0.9260982416895588,
+   "share_unexplained_by_role": 0.9890910110078209,
+   "predictive_rho_xfg_m3": {
+    "trait_parity0_outcome_parity1": {
+     "rho": 0.2238925358271725,
+     "ci95": [
+      0.10928321900882003,
+      0.3247965462276671
+     ]
+    },
+    "trait_parity1_outcome_parity0": {
+     "rho": 0.133424397259792,
+     "ci95": [
+      0.016889313919974242,
+      0.2490412300843541
+     ]
+    }
+   },
+   "detroit": {
+    "Drummond": {
+     "effect_mean": 0.04851740002734667,
+     "effect_lo95": 0.04021399159740906,
+     "effect_hi95": 0.05674900519935215
+    },
+    "Caldwell-Pope": {
+     "effect_mean": 0.06318497481299644,
+     "effect_lo95": 0.052164675855975305,
+     "effect_hi95": 0.07457046433127894
+    },
+    "S. Johnson": {
+     "effect_mean": 0.09187848133323796,
+     "effect_lo95": 0.07513216928400836,
+     "effect_hi95": 0.10790756948476958
+    }
+   },
+   "detroit_percentile": {
+    "Drummond": 0.9541547277936963,
+    "Caldwell-Pope": 0.9770773638968482,
+    "S. Johnson": 0.997134670487106
+   },
+   "rank_corr_with_departure_effects": 0.9254536922670918
+  }
+ }
+}

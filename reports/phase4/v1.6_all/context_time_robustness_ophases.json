@@ -1,0 +1,84 @@
+{
+ "spec": "ophases",
+ "n_rows": 443393,
+ "n_players": 348,
+ "date_cutoff": "2015-12-09",
+ "metrics": {
+  "sag_ft": {
+   "main_specification": {
+    "n_rows": 443393,
+    "context_r2": 0.09898417020462325,
+    "split_half_r_adjusted": 0.9576232531948863,
+    "split_half_r_player_within_team": 0.9543834917954076,
+    "split_half_r_within_position": 0.9217396450988292,
+    "team_share_of_systematic": 0.08198798237783682
+   },
+   "with_score_and_clock": {
+    "n_rows": 443393,
+    "context_r2": 0.10043751490358366,
+    "split_half_r_adjusted": 0.9569861962976351,
+    "split_half_r_player_within_team": 0.9536655999937531,
+    "split_half_r_within_position": 0.9207457889019834,
+    "team_share_of_systematic": 0.08217124039530804,
+    "corr_player_means_with_main_spec": 0.9998447239406181
+   },
+   "garbage_time_dropped": {
+    "n_rows": 418378,
+    "context_r2": 0.0991885941595948,
+    "split_half_r_adjusted": 0.9549832134658532,
+    "split_half_r_player_within_team": 0.9515839004411245,
+    "split_half_r_within_position": 0.9172278488179668,
+    "team_share_of_systematic": 0.08236333235863741,
+    "corr_player_means_with_main_spec": 0.9992784377414401,
+    "share_rows_dropped": 0.05641721903593422
+   },
+   "split_by_date": {
+    "n_rows": 443393,
+    "context_r2": 0.09898417020462325,
+    "split_half_r_adjusted": 0.9219608042881361,
+    "split_half_r_player_within_team": 0.9163935736656621,
+    "split_half_r_within_position": 0.8567032942221134,
+    "team_share_of_systematic": 0.08198798237783682,
+    "corr_player_means_with_main_spec": 1.0
+   }
+  },
+  "dev_ft": {
+   "main_specification": {
+    "n_rows": 443393,
+    "context_r2": 0.14977662482003795,
+    "split_half_r_adjusted": 0.9315770073006916,
+    "split_half_r_player_within_team": 0.9225526779562295,
+    "split_half_r_within_position": 0.9207734665451232,
+    "team_share_of_systematic": 0.15001786935488604
+   },
+   "with_score_and_clock": {
+    "n_rows": 443393,
+    "context_r2": 0.15036522551219988,
+    "split_half_r_adjusted": 0.9319915516771659,
+    "split_half_r_player_within_team": 0.9232167048953803,
+    "split_half_r_within_position": 0.9213073674962726,
+    "team_share_of_systematic": 0.1478992842446633,
+    "corr_player_means_with_main_spec": 0.9997384618024692
+   },
+   "garbage_time_dropped": {
+    "n_rows": 418378,
+    "context_r2": 0.149566192360842,
+    "split_half_r_adjusted": 0.9238530139338783,
+    "split_half_r_player_within_team": 0.9138598724360052,
+    "split_half_r_within_position": 0.9119007351802795,
+    "team_share_of_systematic": 0.1526068993371865,
+    "corr_player_means_with_main_spec": 0.9984774246114035,
+    "share_rows_dropped": 0.05641721903593422
+   },
+   "split_by_date": {
+    "n_rows": 443393,
+    "context_r2": 0.14977662482003795,
+    "split_half_r_adjusted": 0.8730633430825426,
+    "split_half_r_player_within_team": 0.856765041920537,
+    "split_half_r_within_position": 0.8532467039699088,
+    "team_share_of_systematic": 0.150017869354886,
+    "corr_player_means_with_main_spec": 1.0
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Phase 3 task 6: real defence vs learned-ghost overlay animations for on-ball screens.
+"""Phase 3: real defence vs learned-ghost overlay animations for on-ball screens.
 
 Picks likely-real on-ball screens (screen_confidence >= 0.81) in held-out games, half with a
 switch and half without (seeded), and renders the whole possession: team ghost (grey circles)

@@ -12,7 +12,7 @@ draws farther from the shooter than the real defender, over all defenders and fo
 whose ghost is nearest to the shooter (0.5 if calibrated; > 0.5 = real defenders closer than the
 ghost expects). Defenders are never selected by their real position (selection bias).
 
-Review A4: game-bootstrap 95 % intervals (resampling games) for the coverage overall and by
+Game-bootstrap 95 % intervals (resampling games) for the coverage overall and by
 context, and the per-game hit counts (reports/phase3/<version>_all_<tag>_calibration_per_game.parquet).
 
 Output (aggregates only): reports/phase3/<version>_all_<tag>_calibration_by_context.json

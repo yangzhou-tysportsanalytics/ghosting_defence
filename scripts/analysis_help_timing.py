@@ -1,4 +1,4 @@
-"""Help timing after on-ball screens (Phase 5 task 3a) and screen-confidence sensitivity.
+"""Help timing after on-ball screens (Phase 5) and screen-confidence sensitivity.
 
 Input: onball_screens.parquet (analysis_team_screen_defense.py): one row per on-ball screen group
 with the first third-defender help (help B) within 3 s, its delay and helper, the group's highest

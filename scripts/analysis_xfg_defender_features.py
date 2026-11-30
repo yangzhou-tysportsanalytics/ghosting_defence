@@ -1,4 +1,4 @@
-"""Nearest-defender height and closing speed at the release; xFG variant (writing request A4b).
+"""Nearest-defender height and closing speed at the release; xFG variant.
 
 For every shot of shots.parquet (release located from the ball, as the xFG training data):
 * def1_id: the nearest opponent at the release frame (the defender of ``def1_ft``);

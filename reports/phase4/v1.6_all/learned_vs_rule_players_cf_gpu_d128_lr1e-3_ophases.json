@@ -1,0 +1,143 @@
+{
+ "ghost": "cf_gpu_d128_lr1e-3",
+ "n_players": 348,
+ "min_possessions": 300,
+ "specifications": {
+  "raw": "player means of the per-possession values",
+  "main": "context-adjusted (ophases), within team"
+ },
+ "correlations": {
+  "raw": {
+   "nll_ind__dev_ft": {
+    "pearson": 0.6869887177558633,
+    "pearson_ci95_player_bootstrap": [
+     0.6244223759348079,
+     0.7412596610924336
+    ],
+    "spearman": 0.6754865550470431
+   },
+   "nll_ind__sag_ft": {
+    "pearson": -0.2980230726983449,
+    "pearson_ci95_player_bootstrap": [
+     -0.3922608408073635,
+     -0.20067115780597355
+    ],
+    "spearman": -0.3179829538093393
+   },
+   "nll_team__dev_ft": {
+    "pearson": 0.9133591625918499,
+    "pearson_ci95_player_bootstrap": [
+     0.8968396873051213,
+     0.9273266098806137
+    ],
+    "spearman": 0.9232724950291671
+   },
+   "nll_team__sag_ft": {
+    "pearson": -0.7511587391283933,
+    "pearson_ci95_player_bootstrap": [
+     -0.7943859307301715,
+     -0.7038659387442018
+    ],
+    "spearman": -0.7887526349044001
+   },
+   "d_mean__dev_ft": {
+    "pearson": 0.6098635095999767,
+    "pearson_ci95_player_bootstrap": [
+     0.5349158294241944,
+     0.6723663277924399
+    ],
+    "spearman": 0.5788646142482874
+   },
+   "d_mean__sag_ft": {
+    "pearson": -0.2944454363558917,
+    "pearson_ci95_player_bootstrap": [
+     -0.38913495482236926,
+     -0.19964965774388474
+    ],
+    "spearman": -0.2972414191738181
+   },
+   "d_mode__dev_ft": {
+    "pearson": 0.6117432711972385,
+    "pearson_ci95_player_bootstrap": [
+     0.544885281968734,
+     0.6720333209295167
+    ],
+    "spearman": 0.5987900866375643
+   },
+   "d_mode__sag_ft": {
+    "pearson": -0.22531696104417856,
+    "pearson_ci95_player_bootstrap": [
+     -0.31967327255788713,
+     -0.1266252322312698
+    ],
+    "spearman": -0.2481273421570182
+   }
+  },
+  "main": {
+   "nll_ind__dev_ft": {
+    "pearson": 0.7322889103477425,
+    "pearson_ci95_player_bootstrap": [
+     0.6775520417281468,
+     0.7801392434048595
+    ],
+    "spearman": 0.7057776694503709
+   },
+   "nll_ind__sag_ft": {
+    "pearson": -0.27097543353855474,
+    "pearson_ci95_player_bootstrap": [
+     -0.3714573919382044,
+     -0.15920397446631956
+    ],
+    "spearman": -0.25857470429133134
+   },
+   "nll_team__dev_ft": {
+    "pearson": 0.876525929277956,
+    "pearson_ci95_player_bootstrap": [
+     0.8520353337840253,
+     0.8987975530295891
+    ],
+    "spearman": 0.8753087639561308
+   },
+   "nll_team__sag_ft": {
+    "pearson": -0.61359471797144,
+    "pearson_ci95_player_bootstrap": [
+     -0.6853231316212379,
+     -0.5309564161258007
+    ],
+    "spearman": -0.6456991441027543
+   },
+   "d_mean__dev_ft": {
+    "pearson": 0.678992971355017,
+    "pearson_ci95_player_bootstrap": [
+     0.6148174239095622,
+     0.7360178271798876
+    ],
+    "spearman": 0.6432643401014866
+   },
+   "d_mean__sag_ft": {
+    "pearson": -0.3838752700025317,
+    "pearson_ci95_player_bootstrap": [
+     -0.4808616221573371,
+     -0.2837200774059549
+    ],
+    "spearman": -0.36525647731611754
+   },
+   "d_mode__dev_ft": {
+    "pearson": 0.669406104676817,
+    "pearson_ci95_player_bootstrap": [
+     0.6094263988556412,
+     0.7206043674401693
+    ],
+    "spearman": 0.6506069071440184
+   },
+   "d_mode__sag_ft": {
+    "pearson": -0.31196630832445227,
+    "pearson_ci95_player_bootstrap": [
+     -0.4148546093188295,
+     -0.20902892736741566
+    ],
+    "spearman": -0.31869935737233646
+   }
+  }
+ }
+}

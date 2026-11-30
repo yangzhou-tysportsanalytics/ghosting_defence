@@ -1,4 +1,4 @@
-"""Single-moment conditional density baselines at the shot release (writing request B3).
+"""Single-moment conditional density baselines at the shot release.
 
 NFL Ghosts (Yurko et al. 2024) model a defender's position at one moment from features of that
 moment. Here, at the release of every half-court shot (shots.parquet, trusted releases), a
@@ -13,7 +13,7 @@ Scored on the test games by NLL (ft^-2 units, as the ghosts) against, on the sam
 the same step: the learned ghost (nll_ind / nll_team of phase4_learned_ghost_dev.py; by default
 cross-fitted, out of fold; ``--learned gpu_d128_lr1e-3_final_test`` = the final model, trained on
 the same train games as the MDNs with validation for selection: the like-for-like comparison,
-review R3 2026-11-02) and the rule ghost (individual: left-over attacker, sigma fitted on
+2026-11-02) and the rule ghost (individual: left-over attacker, sigma fitted on
 validation; team: equal-weight attacker mixture). Differences with game-bootstrap intervals.
 
 Output: reports/phase3/<version>_all_release_density_baseline[_<learned>].json (suffix when

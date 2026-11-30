@@ -11,7 +11,7 @@
 #               on the test games; nothing is retrained or tuned on test
 #   calibration CONFIG=<sweep tag> : calibration by game situation of the final model on test
 #   ablation    CONFIG=<sweep tag> : same config with the unanchored head and with the L2 loss
-#   conditions  CONFIG=<sweep tag> : lineup- and scheme-conditioned ghosts (Phase 3 task 4; shrunk
+#   conditions  CONFIG=<sweep tag> : lineup- and scheme-conditioned ghosts (Phase 3; shrunk
 #               identity embeddings), compared with the league ghost on val
 #   crossfit    CONFIG=<sweep tag> : 5 models, each trained without one nbacore fold (all splits)
 #   deviations  CONFIG=<sweep tag> : score every possession with its out-of-fold model

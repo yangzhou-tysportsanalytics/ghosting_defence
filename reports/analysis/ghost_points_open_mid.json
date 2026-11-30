@@ -1,0 +1,77 @@
+{
+ "open_ft": 10.0,
+ "rule_zone_matched": 1.0,
+ "learned_zone_matched": 1.0,
+ "rule_share_open_mid": 0.00983403180174592,
+ "learned_share_open_mid_shots": 0.008975960037464877,
+ "rule": {
+  "all": {
+   "n_shots": 66097,
+   "mean_xfg_real": 0.4256545247702555,
+   "mean_xfg_team_ghost": 0.40590679776839483,
+   "mean_dEP_team_per_shot": 0.033664631711990696,
+   "team_dEP_range": [
+    0.021265745112295148,
+    0.05320114701752966
+   ],
+   "team_split_half_r": 0.5575807420162615,
+   "team_dEP_vs_pts_allowed_r": 0.07879824683297094,
+   "team_dEP_vs_pts_allowed_p": 0.6789464449889693
+  },
+  "drop_open_mid": {
+   "n_shots": 65447,
+   "mean_xfg_real": 0.4249042726959059,
+   "mean_xfg_team_ghost": 0.40493060978124684,
+   "mean_dEP_team_per_shot": 0.03406256818583195,
+   "team_dEP_range": [
+    0.021442830948133495,
+    0.05369058773915003
+   ],
+   "team_split_half_r": 0.5563131966552479,
+   "team_dEP_vs_pts_allowed_r": 0.08297526809213239,
+   "team_dEP_vs_pts_allowed_p": 0.662897671270194
+  },
+  "drop_mid": {
+   "n_shots": 47497,
+   "mean_xfg_real": 0.439461546007505,
+   "mean_xfg_team_ghost": 0.4037184602360636,
+   "mean_dEP_team_per_shot": 0.06349262230586296,
+   "team_dEP_range": [
+    0.04526128452281985,
+    0.08672051486003746
+   ],
+   "team_split_half_r": 0.5468529588564277,
+   "team_dEP_vs_pts_allowed_r": -0.0133294037526232,
+   "team_dEP_vs_pts_allowed_p": 0.9442661930768486
+  }
+ },
+ "learned": {
+  "all": {
+   "n_shots": 64060,
+   "mean_xfg_real": 0.4280252623565563,
+   "mean_xfg_individual_ghost": 0.42753202504541343,
+   "mean_dEP_individual_per_defender_shot": 0.001033571710784379,
+   "player_split_half_r": 0.4813079252589729,
+   "player_n_ge_100_per_half": 331,
+   "player_sd_ge_200": 0.0041721977367819175
+  },
+  "drop_open_mid": {
+   "n_shots": 63485,
+   "mean_xfg_real": 0.42731857329294803,
+   "mean_xfg_individual_ghost": 0.42713155100538447,
+   "mean_dEP_individual_per_defender_shot": 0.00042156823408974573,
+   "player_split_half_r": 0.4696652433592545,
+   "player_n_ge_100_per_half": 330,
+   "player_sd_ge_200": 0.004100184670841611
+  },
+  "drop_mid": {
+   "n_shots": 45811,
+   "mean_xfg_real": 0.4424638869747552,
+   "mean_xfg_individual_ghost": 0.44215976400314455,
+   "mean_dEP_individual_per_defender_shot": 0.0006741043503558529,
+   "player_split_half_r": 0.48655821607018584,
+   "player_n_ge_100_per_half": 311,
+   "player_sd_ge_200": 0.005022373414987792
+  }
+ }
+}

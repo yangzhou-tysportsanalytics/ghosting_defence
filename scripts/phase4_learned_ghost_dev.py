@@ -1,4 +1,4 @@
-"""Phase 4 task 1: deviations of every defender from the learned ghost (D-006, D-007, D-013, D-015).
+"""Phase 4: deviations of every defender from the learned ghost (D-006, D-007, D-013, D-015).
 
 For each half-court possession (packed arrays of phase3_export_arrays.py), with the online model:
 * team ghost (all five defenders hidden): identity-free NLL of each real defender, -log of the

@@ -1,0 +1,427 @@
+{
+ "offense_phases": {
+  "rule": {
+   "sag_ft": {
+    "rep_within_team": 0.9543834917954073,
+    "rep_within_team_spearman_brown": 0.9766593872716931,
+    "rep_within_position": 0.9217396450988292,
+    "share_explained_by_position": 0.4727461236296713,
+    "independence": 0.32649600798084794,
+    "stability_date": 0.954440801374971,
+    "discrimination": 0.9783882101073778,
+    "pred_xfg": [
+     0.2861419292700296,
+     0.28706440780572734
+    ],
+    "pred_xfg_within_position": [
+     0.15286645721428327,
+     0.12911203513897931
+    ],
+    "pred_space": [
+     0.4480006910704313,
+     0.4274453628490991
+    ],
+    "pred_space_within_position": [
+     0.1800843840528696,
+     0.18829314422626914
+    ],
+    "team_share_descriptive": 0.08198798237783682,
+    "hier_team_share": [
+     0.07812669464946552,
+     0.07067132680456514,
+     0.0859636969070678
+    ],
+    "hier_tau_team": 0.05345391854643822,
+    "hier_tau_player": 0.6430017948150635,
+    "hier_player_intervals_excl_zero": 0.8051575931232091,
+    "pred_xfg_height_within_position": [
+     -0.021645151204532587,
+     0.000268468280014826
+    ],
+    "independence_ci95": [
+     0.2695290444730056,
+     0.3769940280277609
+    ]
+   },
+   "dev_ft": {
+    "rep_within_team": 0.9225526779562294,
+    "rep_within_team_spearman_brown": 0.9597164109302321,
+    "rep_within_position": 0.9207734665451227,
+    "share_explained_by_position": 0.14742845941888794,
+    "independence": 0.7341444956918276,
+    "stability_date": 0.9354242556408989,
+    "discrimination": 0.9559166520245899,
+    "pred_xfg": [
+     0.049650735089894704,
+     -0.010277467028287496
+    ],
+    "pred_xfg_within_position": [
+     0.14668672766134103,
+     0.09366024447483122
+    ],
+    "pred_space": [
+     -0.12287427256788212,
+     -0.2061768911951562
+    ],
+    "pred_space_within_position": [
+     0.04413124080471615,
+     -0.06569761024671608
+    ],
+    "team_share_descriptive": 0.150017869354886,
+    "hier_team_share": [
+     0.14558324586381352,
+     0.13231889150986745,
+     0.1598217415333821
+    ],
+    "hier_tau_team": 0.055919233709573746,
+    "hier_tau_player": 0.18159841001033783,
+    "hier_player_intervals_excl_zero": 0.7020057306590258,
+    "pred_xfg_height_within_position": [
+     0.2627484696349593,
+     0.19736033504070163
+    ],
+    "independence_ci95": [
+     0.6389380441005311,
+     0.8021142466466951
+    ]
+   }
+  },
+  "learned": {
+   "excess": {
+    "rep_within_team": 0.8921185564541521,
+    "rep_within_position": 0.9068869507781885,
+    "independence": 0.9855975609013962,
+    "stability_date": 0.9092741719567222,
+    "team_share_descriptive": 0.19706752613197104,
+    "pred_xfg": [
+     0.23792752330832279,
+     0.12712189954080838
+    ],
+    "pred_xfg_within_position": [
+     0.2489751275861576,
+     0.13629946600357734
+    ],
+    "hier_team_share": [
+     0.18542344586613474,
+     0.1686678130208105,
+     0.202003828299054
+    ],
+    "hier_player_intervals_excl_zero": 0.66189111747851,
+    "independence_ci95": [
+     0.9220812452878914,
+     1.0022021720881131
+    ],
+    "pred_xfg_height_within_position": [
+     0.3253597227918792,
+     0.21929857962446253
+    ]
+   },
+   "departure": {
+    "rep_within_team": 0.8622405794033536,
+    "rep_within_position": 0.8892249169092447,
+    "independence": 0.9491982924346961,
+    "stability_date": 0.8918953138624232,
+    "team_share_descriptive": 0.27791670624230974,
+    "pred_xfg": [
+     0.1567657450353686,
+     0.053563036785938246
+    ],
+    "pred_xfg_within_position": [
+     0.2025904258177383,
+     0.10206277145059149
+    ],
+    "hier_team_share": [
+     0.27218230184511905,
+     0.2505986738794675,
+     0.2939817710478897
+    ],
+    "hier_player_intervals_excl_zero": 0.5931232091690545,
+    "independence_ci95": [
+     0.8767318999082114,
+     0.9819664376933922
+    ],
+    "pred_xfg_height_within_position": [
+     0.2908515470523057,
+     0.19142511349653185
+    ]
+   },
+   "pit": {
+    "rep_within_team": 0.9260982416895588,
+    "rep_within_position": 0.9354181540175507,
+    "independence": 0.9890910110078209,
+    "stability_date": 0.9205649049674882,
+    "team_share_descriptive": 0.1739190645484009,
+    "pred_xfg": [
+     0.2238925358271725,
+     0.133424397259792
+    ],
+    "pred_xfg_within_position": [
+     0.23243296922900075,
+     0.13808090004834359
+    ],
+    "hier_team_share": [
+     0.1645032997959979,
+     0.15028802042713973,
+     0.17877236347069994
+    ],
+    "hier_player_intervals_excl_zero": 0.7134670487106017,
+    "independence_ci95": [
+     0.9312480283945327,
+     1.003892980519
+    ],
+    "pred_xfg_height_within_position": [
+     0.29823838256870067,
+     0.21793551266596714
+    ]
+   },
+   "team_ghost": {
+    "rep_within_team": 0.9395515250916011,
+    "rep_within_position": 0.9390754260599076,
+    "independence": 0.743983751286432,
+    "stability_date": 0.9292211062260923,
+    "team_share_descriptive": 0.16242680662962264,
+    "pred_xfg": [
+     0.03401458639275972,
+     -0.04880049625662676
+    ],
+    "pred_xfg_within_position": [
+     0.16016894948905452,
+     0.07690531745530631
+    ],
+    "hier_team_share": [
+     0.15514228802231528,
+     0.14301168412595489,
+     0.1678027151790193
+    ],
+    "hier_player_intervals_excl_zero": 0.7392550143266475,
+    "independence_ci95": [
+     0.6450474106144871,
+     0.8102251828190254
+    ],
+    "pred_xfg_height_within_position": [
+     0.2831813001057238,
+     0.18033838571035407
+    ]
+   }
+  },
+  "rank_corr_effects_vs_departure": {
+   "excess": 0.9424240465582588,
+   "pit": 0.9262619707874772
+  }
+ },
+ "phases": {
+  "rule": {
+   "sag_ft": {
+    "rep_within_team": 0.9573911074644763,
+    "rep_within_team_spearman_brown": 0.9782317941605868,
+    "rep_within_position": 0.9250382475730206,
+    "share_explained_by_position": 0.4826694622372505,
+    "independence": 0.3143536304880581,
+    "stability_date": 0.9542765807703403,
+    "discrimination": 0.9799613102230694,
+    "pred_xfg": [
+     0.2900956320857109,
+     0.28992694481651377
+    ],
+    "pred_xfg_within_position": [
+     0.15660159313500427,
+     0.13306579690013126
+    ],
+    "pred_space": [
+     0.45272844718423944,
+     0.4345947165249697
+    ],
+    "pred_space_within_position": [
+     0.1877133662952163,
+     0.19472577917254894
+    ],
+    "team_share_descriptive": 0.07741731220831842,
+    "hier_team_share": [
+     0.07379936339769187,
+     0.06646925656559487,
+     0.08139714363670617
+    ],
+    "hier_tau_team": 0.033488787710666656,
+    "hier_tau_player": 0.6440562605857849,
+    "hier_player_intervals_excl_zero": 0.8051575931232091,
+    "pred_xfg_height_within_position": [
+     -0.017623429645606474,
+     0.0007384082674734533
+    ]
+   },
+   "dev_ft": {
+    "rep_within_team": 0.9214241876955955,
+    "rep_within_team_spearman_brown": 0.9591054318939108,
+    "rep_within_position": 0.9198849384012998,
+    "share_explained_by_position": 0.1463649452248218,
+    "independence": 0.739471391397222,
+    "stability_date": 0.9362391790270428,
+    "discrimination": 0.9557088990058554,
+    "pred_xfg": [
+     0.054325890042260044,
+     -0.0048743621468401
+    ],
+    "pred_xfg_within_position": [
+     0.14916578412347306,
+     0.09795380899614554
+    ],
+    "pred_space": [
+     -0.11710764351558048,
+     -0.19871810011215904
+    ],
+    "pred_space_within_position": [
+     0.04944305119385365,
+     -0.059229308060362466
+    ],
+    "team_share_descriptive": 0.15048066810186136,
+    "hier_team_share": [
+     0.14622139454791003,
+     0.13322101417137802,
+     0.16047999043198868
+    ],
+    "hier_tau_team": 0.05561407655477524,
+    "hier_tau_player": 0.18038910627365112,
+    "hier_player_intervals_excl_zero": 0.7077363896848138
+   }
+  },
+  "learned": {
+   "excess": {
+    "rep_within_team": 0.8927220254030375,
+    "rep_within_position": 0.9071301320905442,
+    "independence": 0.9850563108134295,
+    "stability_date": 0.9102549393734186,
+    "team_share_descriptive": 0.1951116578107668,
+    "pred_xfg": [
+     0.23737158344686796,
+     0.1263738514787204
+    ],
+    "pred_xfg_within_position": [
+     0.24831715960983541,
+     0.13486843849304947
+    ],
+    "hier_team_share": [
+     0.1835992834765597,
+     0.1669106185300809,
+     0.2017852016970215
+    ],
+    "hier_player_intervals_excl_zero": 0.670487106017192
+   },
+   "departure": {
+    "rep_within_team": 0.8624176556104997,
+    "rep_within_position": 0.8894854422890034,
+    "independence": 0.9523872187908058,
+    "stability_date": 0.8920655586518266,
+    "team_share_descriptive": 0.27830632671662686,
+    "pred_xfg": [
+     0.1604156307978893,
+     0.05959272831733047
+    ],
+    "pred_xfg_within_position": [
+     0.2046151170749945,
+     0.10605412841074009
+    ],
+    "hier_team_share": [
+     0.272035457687486,
+     0.24952470288923406,
+     0.29471707037392086
+    ],
+    "hier_player_intervals_excl_zero": 0.5931232091690545
+   },
+   "pit": {
+    "rep_within_team": 0.92647299184678,
+    "rep_within_position": 0.9356321533879259,
+    "independence": 0.98870141776883,
+    "stability_date": 0.9210192059465419,
+    "team_share_descriptive": 0.17271383303434612,
+    "pred_xfg": [
+     0.22275979702300097,
+     0.13135232340739747
+    ],
+    "pred_xfg_within_position": [
+     0.23118323818644798,
+     0.1364194814465283
+    ],
+    "hier_team_share": [
+     0.1636113415047713,
+     0.15052558851020667,
+     0.17859556742690977
+    ],
+    "hier_player_intervals_excl_zero": 0.7134670487106017
+   },
+   "team_ghost": {
+    "rep_within_team": 0.9395972342107938,
+    "rep_within_position": 0.9390958891321649,
+    "independence": 0.7462644370334383,
+    "stability_date": 0.9294383070843681,
+    "team_share_descriptive": 0.16143140888424828,
+    "hier_team_share": [
+     0.1539569221638572,
+     0.14157295268185008,
+     0.1667387551757387
+    ],
+    "hier_player_intervals_excl_zero": 0.7306590257879656
+   }
+  },
+  "rank_corr_effects_vs_departure": {
+   "excess": 0.9467275932399521,
+   "pit": 0.9292688156305816
+  }
+ },
+ "player_validity_journal": {
+  "sag_effect": {
+   "mean_all_defense": 0.041412912873243744,
+   "mean_others": -0.01755009544702182,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.7222808540873267
+  },
+  "dev_effect": {
+   "mean_all_defense": 0.06417448897654406,
+   "mean_others": -0.01570965238433674,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.00295885148087957
+  },
+  "nll_ind_learned_effect": {
+   "mean_all_defense": 0.041943948176047394,
+   "mean_others": -0.007833927770872655,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.04882848439211056
+  },
+  "nll_team_learned_effect": {
+   "mean_all_defense": 0.03845817059423639,
+   "mean_others": -0.0078216360245704,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.053385733849473656
+  },
+  "excess_learned_effect": {
+   "mean_all_defense": 0.051163229821917414,
+   "mean_others": -0.01047611731812129,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.007342213875128962
+  },
+  "pit_learned_effect": {
+   "mean_all_defense": 0.010826871713477883,
+   "mean_others": -0.0019642807053447415,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.0107981833551858
+  },
+  "help_b_rate": {
+   "mean_all_defense": 0.5159435881041291,
+   "mean_others": 0.5113705230823982,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.8331658426980062
+  },
+  "help_a_rate": {
+   "mean_all_defense": 0.23321505307765172,
+   "mean_others": 0.21799616104457734,
+   "n_all_defense": 49,
+   "p_mannwhitney": 0.14642164053154744
+  },
+  "indiv_dep": {
+   "mean_all_defense": 0.045697098168694605,
+   "mean_others": 0.03973431014787724,
+   "n_all_defense": 44,
+   "p_mannwhitney": 0.416414436966396
+  }
+ },
+ "note": "split-half values are uncorrected (Spearman-Brown in rep_within_team_spearman_brown)"
+}

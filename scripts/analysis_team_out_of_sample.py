@@ -1,4 +1,4 @@
-"""Out-of-sample team check (review A3): early help in the tracked games vs defensive rating in
+"""Out-of-sample team check : early help in the tracked games vs defensive rating in
 the rest of the 2015-16 regular season.
 
 * Early-help rate per defence (tracking period, games through 2016-01-23): share of on-ball

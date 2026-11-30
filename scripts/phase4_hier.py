@@ -31,7 +31,7 @@ spec.loader.exec_module(rel)
 
 
 def cell_se_game_clustered(d: pl.DataFrame, c: pl.DataFrame, sigma_e: float) -> np.ndarray:
-    """Per-cell SE of the mean residual with possessions clustered by game (review A8): within a
+    """Per-cell SE of the mean residual with possessions clustered by game: within a
     game a defender's possessions share opponent, lineup and plan, so they are not independent.
     se_c^2 = G/(G-1) * sum_g (sum_{i in g} (r_i - ybar_c))^2 / n_c^2, floored at sigma_e^2 / n_c."""
     g = (
@@ -57,8 +57,8 @@ def main() -> None:
     ap.add_argument("--context", default="base", choices=list(rel.CONTEXTS), help="D-021")
     ap.add_argument("--ghost", default="rule", help='"rule" or "learned:<name>"')
     ap.add_argument("--cell-variance", default="pooled", choices=["pooled", "game_clustered"],
-                    help="SE of a cell mean: pooled sigma_e/sqrt(n), or clustered by game (review A8;"
-                    " never below the pooled value)")  # fmt: skip
+                    help="SE of a cell mean: pooled sigma_e/sqrt(n), or clustered by game (never"
+                    " below the pooled value)")  # fmt: skip
     args = ap.parse_args()
     extra = rel.CONTEXTS[args.context]
     suffix = rel.CONTEXT_SUFFIX[args.context]  # prefixed by the ghost suffix below

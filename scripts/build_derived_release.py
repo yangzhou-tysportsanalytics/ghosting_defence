@@ -12,6 +12,7 @@ Usage:
     uv run python scripts/build_derived_release.py [--package-id ghost-defense-derived-v1.1]
         [--ghost-crossfit <config tag>] [--ghost-final <run tag>]   # v1.2 learned-ghost outputs
         [--anonymous]   # double-blind review: the nbacore link is replaced by a neutral note
+        [--journal]     # v1.3: journal-version files (offense-phase effects, excess / PIT, filtered help)
 Anonymity of the result is checked with check_identity.py (private term list).
 """
 
@@ -109,6 +110,31 @@ DESCRIPTIONS = {
     "percentiles within listed position (>= 300 defensive possessions); not a ranking",
     "team_cards.csv": "team-card values: points allowed per 100 possessions, help and switch rates, "
     "corner help per drive and team sag, with 95 % intervals",
+    # v1.3 additions (journal version, --journal): offense-phase specification (D-038)
+    "learned_ghost_measures.parquet": "per (possession, defender), individual ghost, cross-fitted: "
+    "mean departure (negative log density), excess (departure minus the ghost's entropy) and PIT "
+    "(coverage level of the smallest highest-density region holding the real position) over the "
+    "possession's steps; the same three over the steps not in the matchup model's help state "
+    "(_nohelp; missing when every step is in it)",
+    "events_help_ghost_filtered.parquet": "help events of definition B (events_help.parquet) with "
+    "the ghost filter (cross-fitted individual ghost, onset step or within 0.4 s): keep = the real "
+    "defender is outside his ghost's 80 % highest-density region and nearer the handler than the "
+    "ghost expects; u_max = largest HPD level of the real position, nearer = nearer the handler "
+    "than the ghost's mean at some step; join on game_id, possession_id, def_id, t_start_ms",
+    "ghost_help_spot.parquet": "one row per third defender of an on-ball screen group, 1 s after "
+    "contact: p_spot = probability under his individual ghost of standing in a help spot (>= 6 ft "
+    "from his man and nearer the handler than his man), real_spot = whether he really stood in "
+    "one; join on screen_group (onball_screens.parquet)",
+    "hier_players_sag_ft_ophases_gclust.csv": "player sag effects, offense-phase specification "
+    "(D-038), game-clustered variation; not a ranking of defenders",
+    "hier_players_dev_ft_ophases_gclust.csv": "as above for |deviation| from the rule ghost",
+    "hier_players_departure_ind_ophases_gclust.csv": "as above for the departure from the "
+    "individual learned ghost",
+    "hier_players_departure_team_ophases_gclust.csv": "as above for the departure from the "
+    "identity-free team ghost",
+    "hier_players_excess_ind_ophases_gclust.csv": "as above for the excess (the primary "
+    "learned-ghost measure)",
+    "hier_players_pit_ind_ophases_gclust.csv": "as above for the PIT level",
 }
 
 
@@ -168,6 +194,66 @@ def quick_check_files(out: Path) -> tuple[list[str], list[str]]:
         included.append("quick_check_eval.json")
     else:
         skipped.append("quick_check_eval.json")
+    return included, skipped
+
+
+def journal_files(out: Path, base: Path, r4: Path, n: str, zstd: dict) -> tuple[list, list]:
+    """v1.3 (journal version): learned-ghost measures, offense-phase player effects, ghost-filtered
+    help events. Returns (included, skipped)."""
+    ana = base / "analysis"
+    included, skipped = [], []
+    keys = ["game_id", "possession_id", "def_id"]
+    src = {
+        (v, h): ana / f"learned_ghost_dev_{n}{s}{'_nohelp' if h else ''}.parquet"
+        for v, s in (("departure", ""), ("excess", "_excess"), ("pit", "_pit"))
+        for h in (False, True)
+    }
+    name = "learned_ghost_measures.parquet"
+    if all(p.exists() for p in src.values()):
+        M = None
+        for h in (False, True):
+            sfx = "_nohelp" if h else ""
+            T = None
+            for v in ("departure", "excess", "pit"):
+                X = pl.read_parquet(src[(v, h)]).select(
+                    *keys, pl.col("n_steps_ghost").alias(f"n_steps{sfx}"),
+                    pl.col("nll_ind").alias(f"{v}_ind{sfx}"),
+                )  # fmt: skip
+                T = X if T is None else T.join(X.drop(f"n_steps{sfx}"), on=keys, how="inner")
+            M = T if M is None else M.join(T, on=keys, how="left")
+        M.sort(keys).write_parquet(out / name, **zstd)
+        included.append(name)
+    else:
+        skipped.append(name)
+    gh = ana / "ghost_help_events.parquet"
+    if gh.exists():
+        pl.read_parquet(gh).sort(
+            ["game_id", "possession_id", "def_id", "t_start_ms"]
+        ).write_parquet(out / "events_help_ghost_filtered.parquet", **zstd)
+        included.append("events_help_ghost_filtered.parquet")
+    else:
+        skipped.append("events_help_ghost_filtered.parquet")
+    gs = ana / "ghost_help_screens.parquet"
+    if gs.exists():
+        pl.read_parquet(gs).write_parquet(out / "ghost_help_spot.parquet", **zstd)
+        included.append("ghost_help_spot.parquet")
+    else:
+        skipped.append("ghost_help_spot.parquet")
+    hier = {
+        "sag_ft": "hier_players_sag_ft_ophases_gclust.csv",
+        "dev_ft": "hier_players_dev_ft_ophases_gclust.csv",
+        "departure_ind": f"hier_players_nll_ind_learned_{n}_ophases_gclust.csv",
+        "departure_team": f"hier_players_nll_team_learned_{n}_ophases_gclust.csv",
+        "excess_ind": f"hier_players_nll_ind_learned_{n}_excess_ophases_gclust.csv",
+        "pit_ind": f"hier_players_nll_ind_learned_{n}_pit_ophases_gclust.csv",
+    }
+    for k, f in hier.items():
+        dst = f"hier_players_{k}_ophases_gclust.csv"
+        if (r4 / f).exists():
+            shutil.copy2(r4 / f, out / dst)
+            included.append(dst)
+        else:
+            skipped.append(dst)
     return included, skipped
 
 
@@ -235,6 +321,10 @@ def add_optional(out: Path, base: Path, cfg, args, zstd: dict) -> tuple[list[str
             included.append("ghost_models_crossfit.zip")
         else:
             skipped.append("ghost_models_crossfit.zip")
+    if args.journal and args.ghost_crossfit:
+        inc, skp = journal_files(out, base, r4, f"cf_{args.ghost_crossfit}", zstd)
+        included += inc
+        skipped += skp
     included_q, skipped_q = quick_check_files(out)
     included += included_q
     skipped += skipped_q
@@ -247,6 +337,8 @@ def main() -> None:
     ap.add_argument("--ghost-crossfit", default=None, help="cross-fitting config tag (cf_<tag>)")
     ap.add_argument("--ghost-final", default=None, help="run tag of the model scored on test")
     ap.add_argument("--anonymous", action="store_true", help="neutral nbacore source (review)")
+    ap.add_argument("--journal", action="store_true",
+                    help="v1.3: add the journal-version files (needs --ghost-crossfit)")  # fmt: skip
     args = ap.parse_args()
     nbacore = dict(NBACORE_PACKAGE, release=ANON_RELEASE) if args.anonymous else NBACORE_PACKAGE
     cfg = D.DataConfig.load(game_set="all")

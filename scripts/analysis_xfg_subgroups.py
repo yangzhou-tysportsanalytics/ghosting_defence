@@ -1,4 +1,4 @@
-"""xFG calibration by shooter subgroup on the test games (writing request A4a).
+"""xFG calibration by shooter subgroup on the test games.
 
 A shared expected-make model can be biased for the best shooters (Davis & Robberechts 2024).
 The models are refitted on the train games exactly as scripts/phase4_xfg.py (and xfg-v1.0):

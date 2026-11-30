@@ -1,4 +1,4 @@
-"""Convert rule-ghost deviations into expected points at the shot (Phase 4 task 3, minimal path).
+"""Convert rule-ghost deviations into expected points at the shot (Phase 4).
 
 For every half-court possession ending in a field-goal attempt, at the release step of the 5 Hz
 grid (all features recomputed on the grid so real and ghost are compared consistently):

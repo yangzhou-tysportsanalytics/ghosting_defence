@@ -1,4 +1,4 @@
-"""Blind annotation subset (decision D-027; writing request A1b).
+"""Blind annotation subset (decision D-027).
 
 Two possessions per stratum (10) of the core bundle gd_v2_core100, drawn at random (seeded) from
 those not flagged for double annotation, copied without any model output: no event pre-labels

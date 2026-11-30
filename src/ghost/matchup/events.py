@@ -1,4 +1,4 @@
-"""Switch, help and closeout events derived from matchup paths (Phase 2 task 3).
+"""Switch, help and closeout events derived from matchup paths (Phase 2).
 
 All computations run on the 5 Hz possession grid (left half). Screens and passes are **inputs**
 from nbacore (>= v1.1); this module never detects them itself (D-016).

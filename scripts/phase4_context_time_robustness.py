@@ -30,8 +30,8 @@ from ghost import data as D
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from phase4_reliability import (  # noqa: E402
+    CONTEXTS,
     MIN_POSS,
-    PHASE_COVS,
     adjust,
     listed_positions,
     split_half,
@@ -86,7 +86,20 @@ def metrics(df: pl.DataFrame, y: str, extra: tuple[str, ...], players, pos, ref=
     return out, pm
 
 
+def _spec() -> tuple[str, tuple[str, ...], str]:
+    """--spec phases (all phases, D-021; output names unchanged) or ophases (offense-determined
+    phases only, D-038; outputs *_ophases): (key, phase covariates, output suffix)."""
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--spec", choices=("phases", "ophases"), default="phases")
+    s = ap.parse_args().spec
+    covs = CONTEXTS["phases" if s == "phases" else "offense_phases"]
+    return s, tuple(covs), "" if s == "phases" else "_ophases"
+
+
 def main() -> None:
+    spec, covs, sfx = _spec()
     cfg = D.DataConfig.load(game_set="all")
     base = cfg.processed_dir / "all"
     poss = pl.read_parquet(base / "possessions.parquet")
@@ -94,10 +107,10 @@ def main() -> None:
     df = add_context(df, poss)
     players = df.group_by("def_id").len().filter(pl.col("len") >= MIN_POSS)["def_id"].to_list()
     pos = listed_positions(cfg)
-    main_spec = tuple(PHASE_COVS)
+    main_spec = covs
     cutoff = df.select(pl.col("game_id"), pl.col("game_date")).unique()["game_date"].sort()
     cutoff = cutoff[len(cutoff) // 2]
-    rep: dict = {"n_rows": df.height, "n_players": len(players), "date_cutoff": str(cutoff),
+    rep: dict = {"spec": spec, "n_rows": df.height, "n_players": len(players), "date_cutoff": str(cutoff),
                  "metrics": {}}  # fmt: skip
     for y in ("sag_ft", "dev_ft"):
         res = {}
@@ -111,7 +124,7 @@ def main() -> None:
         t = df.with_columns((pl.col("game_date") >= cutoff).cast(pl.Int8).alias("parity"))
         res["split_by_date"], _ = metrics(t, y, main_spec, players, pos, ref_pm)
         rep["metrics"][y] = res
-    out = Path("reports/phase4") / f"{cfg.version}_all" / "context_time_robustness.json"
+    out = Path("reports/phase4") / f"{cfg.version}_all" / f"context_time_robustness{sfx}.json"
     out.write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep, indent=1))
 

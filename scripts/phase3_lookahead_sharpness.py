@@ -1,5 +1,5 @@
-"""Velocity look-ahead and sharpness of the final learned ghost on the test games (SSAC27 review
-d, e; 2026-11-02).
+"""Velocity look-ahead and sharpness of the final learned ghost on the test games
+(2026-11-02).
 
 (d) Look-ahead. The inputs carry central-difference velocities, which reach 0.2 s ahead (D-031).
     The final model is scored on the test games twice, as phase3_test_uncertainty.py replays

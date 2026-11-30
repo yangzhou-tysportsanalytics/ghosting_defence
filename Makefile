@@ -2,7 +2,7 @@
 PY := uv run python
 export PYTHONUTF8=1
 
-.PHONY: sensitivity-second-chance setup lint test pipeline pipeline-all figures release-data release-check
+.PHONY: journal sensitivity-second-chance setup lint test pipeline pipeline-all figures release-data release-check
 
 setup:
 	uv sync
@@ -51,6 +51,12 @@ pipeline-all: pipeline
 
 figures:
 	$(PY) scripts/make_figures.py
+	$(PY) scripts/make_journal_tables.py
+
+# Journal manuscript: the analyses that are not in pipeline-all or the learned-ghost steps
+# (CPU, ~6-8 h; see the header of the script; SECTION=n runs one section).
+journal:
+	bash scripts/run_journal.sh
 
 release-data:
 	$(PY) scripts/build_derived_release.py

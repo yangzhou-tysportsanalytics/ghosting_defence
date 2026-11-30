@@ -1,0 +1,265 @@
+{
+ "units": "points allowed per 100 possessions per 10 pp (of the measured or the real rate)",
+ "n_team_games": 1262,
+ "clips": {
+  "n": 48,
+  "confirmed": 12,
+  "pi": 0.25,
+  "n_strict": 7,
+  "confirmed_strict": 5,
+  "pi_strict": 0.7142857142857143,
+  "by_category": {
+   "help_corner": {
+    "n": 10,
+    "confirmed": 2
+   },
+   "help_early": {
+    "n": 23,
+    "confirmed": 6
+   },
+   "help_late": {
+    "n": 15,
+    "confirmed": 4
+   }
+  }
+ },
+ "rates": {
+  "mean_R": 0.28021341374423664,
+  "mean_S": 0.054763080841058194,
+  "within_team_corr_R_S": 0.47765767805719306
+ },
+ "gamma0_correction": {
+  "team_fe": {
+   "single_early": {
+    "beta_R": -1.382221960670091,
+    "pi": 0.25,
+    "beta_T": -5.528887842680364,
+    "ci95": [
+     -14.714264383016978,
+     -0.12313866222271165
+    ],
+    "beta_T_pi_early_only": -5.298517515902016,
+    "share_draws_negative": 0.976,
+    "breakdown_gamma": -1.8429626142267879
+   },
+   "joint": {
+    "pi_early": 0.2608695652173913,
+    "pi_late": 0.26666666666666666,
+    "beta_T_early": -4.864036359300638,
+    "beta_T_late": 2.4704426022336747,
+    "difference": -7.3344789615343124,
+    "difference_ci95": [
+     -22.780550638511098,
+     -0.3515913583791527
+    ],
+    "share_draws_negative": 0.9783266129032258,
+    "draws_used": 1984,
+    "corr_early_late_implied": -0.07016020974064804
+   }
+  },
+  "team_and_opponent_fe": {
+   "single_early": {
+    "beta_R": -0.9663319708910247,
+    "pi": 0.25,
+    "beta_T": -3.865327883564099,
+    "ci95": [
+     -9.814199263573661,
+     -0.16033355914653266
+    ],
+    "beta_T_pi_early_only": -3.7042725550822615,
+    "share_draws_negative": 0.9775,
+    "breakdown_gamma": -1.2884426278546997
+   },
+   "joint": {
+    "pi_early": 0.2608695652173913,
+    "pi_late": 0.26666666666666666,
+    "beta_T_early": -3.1434715000687863,
+    "beta_T_late": 2.762854643816293,
+    "difference": -5.90632614388508,
+    "difference_ci95": [
+     -18.218270904836217,
+     -0.9946007065588329
+    ],
+    "share_draws_negative": 0.9903699949315763,
+    "draws_used": 1973,
+    "corr_early_late_implied": 0.33365710916472063
+   }
+  }
+ },
+ "two_measure": {
+  "beta_R": -1.3822219606703539,
+  "slope_S_on_R": 0.20608447932671384,
+  "mean_ratio_S_to_R": 0.19543347375598127,
+  "var_u_pp2": 7.20304921232156,
+  "var_R_within_pp2": 51.965163763656854,
+  "var_resid_within_pp2": 7.519364665267045,
+  "var_resid_predicted_pp2": 8.1611759748898,
+  "k_T_minus_k_F": 0.5103044249994819,
+  "cov_points_resid": -6.927239510336287e-06,
+  "beta_T_minus_gamma": -0.18845796077878196,
+  "beta_T_two_measure": -1.5235654312544407,
+  "gamma_two_measure": -1.3351074704756585,
+  "beta_T_if_gamma0": -5.528887842681415,
+  "gamma_breakdown": -1.8429626142271385,
+  "bootstrap": {
+   "draws": 1997,
+   "beta_R_ci95_team_bootstrap": [
+    -2.106171410030788,
+    -0.6416127678531733
+   ],
+   "beta_T_minus_gamma_ci95": [
+    -6.780623575041315,
+    5.48145878687324
+   ],
+   "beta_T_ci95": [
+    -6.691631498888225,
+    2.9578884774398753
+   ],
+   "gamma_ci95": [
+    -2.8980410647623605,
+    0.32275116183968466
+   ],
+   "share_beta_T_negative": 0.8100250626566416,
+   "draws_not_identified": 2,
+   "share_pi_s_le_pi": 0.011517275913870806,
+   "unit": "48 clips and 30 defence teams, resampled jointly"
+  }
+ },
+ "thinning_check_bootstrap": {
+  "observed_pp2_ci95": [
+   6.595842960105926,
+   8.517774605570644
+  ],
+  "predicted_pp2_ci95": [
+   6.226916556958738,
+   13.596882142904468
+  ],
+  "ratio_observed_to_predicted": 0.921357986692424,
+  "ratio_ci95": [
+   0.552737604011214,
+   1.2122012689793416
+  ]
+ },
+ "pi_sensitivity": {
+  "0.20": {
+   "rescale_factor": 5.0,
+   "team_fe": {
+    "beta_T_if_gamma0": -6.911109803350454,
+    "breakdown_gamma": -1.7277774508376136
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -4.831659854455124,
+    "breakdown_gamma": -1.207914963613781
+   }
+  },
+  "0.25": {
+   "rescale_factor": 4.0,
+   "team_fe": {
+    "beta_T_if_gamma0": -5.528887842680364,
+    "breakdown_gamma": -1.8429626142267879
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -3.865327883564099,
+    "breakdown_gamma": -1.2884426278546997
+   }
+  },
+  "0.30": {
+   "rescale_factor": 3.3333333333333335,
+   "team_fe": {
+    "beta_T_if_gamma0": -4.60740653556697,
+    "breakdown_gamma": -1.974602800957273
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -3.221106569636749,
+    "breakdown_gamma": -1.3804742441300355
+   }
+  },
+  "0.35": {
+   "rescale_factor": 2.857142857142857,
+   "team_fe": {
+    "beta_T_if_gamma0": -3.949205601914546,
+    "breakdown_gamma": -2.1264953241078324
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -2.760948488260071,
+    "breakdown_gamma": -1.4866645706015764
+   }
+  },
+  "0.40": {
+   "rescale_factor": 2.5,
+   "team_fe": {
+    "beta_T_if_gamma0": -3.455554901675227,
+    "breakdown_gamma": -2.303703267783485
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -2.415829927227562,
+    "breakdown_gamma": -1.6105532848183746
+   }
+  },
+  "0.50": {
+   "rescale_factor": 2.0,
+   "team_fe": {
+    "beta_T_if_gamma0": -2.764443921340182,
+    "breakdown_gamma": -2.764443921340182
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -1.9326639417820495,
+    "breakdown_gamma": -1.9326639417820495
+   }
+  },
+  "0.63": {
+   "rescale_factor": 1.5873015873015872,
+   "team_fe": {
+    "beta_T_if_gamma0": -2.1940031121747476,
+    "breakdown_gamma": -3.7357350288380835
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -1.5338602712555949,
+    "breakdown_gamma": -2.611708029435202
+   }
+  },
+  "0.65": {
+   "rescale_factor": 1.5384615384615383,
+   "team_fe": {
+    "beta_T_if_gamma0": -2.1264953241078324,
+    "breakdown_gamma": -3.949205601914546
+   },
+   "team_and_opponent_fe": {
+    "beta_T_if_gamma0": -1.4866645706015764,
+    "breakdown_gamma": -2.760948488260071
+   }
+  }
+ },
+ "fieller": {
+  "team_fe": {
+   "estimate": -5.528887842680364,
+   "interval": [
+    -14.684095013858151,
+    0.13247547791825523
+   ],
+   "kind": "bounded",
+   "includes_zero": true
+  },
+  "team_and_opponent_fe": {
+   "estimate": -3.865327883564099,
+   "interval": [
+    -10.079715118145867,
+    -0.09353895097927765
+   ],
+   "kind": "bounded",
+   "includes_zero": false
+  }
+ },
+ "regression_calibration_note": "Under A1 the regression-calibration estimate E[T | R] = pi R gives beta_R / pi, the rescaling above; the 48 clips validate events, not team-games, so they cannot estimate a game-level calibration beyond pi",
+ "assumptions": [
+  "A1: within a defence, the share of real events among detections varies across its games only by chance (binomial thinning), so lambda = clip precision",
+  "A2: one association per unit of real help (beta_T) and one per unit of false detection (gamma), the same for broad and strict detections",
+  "A3: the strict filter keeps real and false detections with fixed probabilities",
+  "the clip precisions (test games) hold for all games; the strict thresholds were read off the same 48 clips (in-sample, optimistic pi_strict)",
+  "as for Table 9: descriptive within-team associations, no causal claim"
+ ],
+ "bootstrap": {
+  "draws": 2000,
+  "seed": 20261127
+ }
+}

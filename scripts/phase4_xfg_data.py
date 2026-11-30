@@ -1,4 +1,4 @@
-"""Shot table for the shot-quality model (Phase 4 task 3).
+"""Shot table for the shot-quality model (Phase 4).
 
 One row per field-goal attempt of the tracked games (nbacore v1.1 ``shot_release`` events with
 ``offense_match``). Geometry is taken from the 25 Hz L1 frame at the release, mapped so that the

@@ -1,4 +1,4 @@
-"""Data provenance (review request A10): games per team, missing games, raw-file checksums.
+"""Data provenance: games per team, missing games, raw-file checksums.
 
 * Games: the tracking archive against the 2015-16 regular-season schedule (nbacore box_games,
   all 1,230 games) between the first and last archive dates; games per team among the games

@@ -1,0 +1,116 @@
+{
+  "nll_ind": {
+    "split_half_r_within_position": 0.9111204712406334,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.01960384543502902,
+    "by_position": {
+      "C": {
+        "r": 0.8829921111240767,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.9062105037848373,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.9255595505480507,
+        "n_players": 156
+      }
+    }
+  },
+  "nll_team": {
+    "split_half_r_within_position": 0.9454023139401645,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.3435253073462623,
+    "by_position": {
+      "C": {
+        "r": 0.8972555403592818,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.9663257920057373,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.9228132422652683,
+        "n_players": 156
+      }
+    }
+  },
+  "d_mean": {
+    "split_half_r_within_position": 0.834188405015945,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.017346793934041815,
+    "by_position": {
+      "C": {
+        "r": 0.8208806789111949,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.8103122540859674,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.8577421717519853,
+        "n_players": 156
+      }
+    }
+  },
+  "d_mode": {
+    "split_half_r_within_position": 0.8317143193286445,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.021081835066266374,
+    "by_position": {
+      "C": {
+        "r": 0.8361816905735039,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.8142417990748008,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.8462046444359774,
+        "n_players": 156
+      }
+    }
+  },
+  "dev_ft": {
+    "split_half_r_within_position": 0.9287877068863472,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.3329824756503541,
+    "by_position": {
+      "C": {
+        "r": 0.8359773753613519,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.9515929227263409,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.9200111697473679,
+        "n_players": 156
+      }
+    }
+  },
+  "sag_ft": {
+    "split_half_r_within_position": 0.9270380338558758,
+    "n_players": 348,
+    "share_player_variance_explained_by_position": 0.5606440582528617,
+    "by_position": {
+      "C": {
+        "r": 0.9338109779206072,
+        "n_players": 49
+      },
+      "F": {
+        "r": 0.9357503945128431,
+        "n_players": 143
+      },
+      "G": {
+        "r": 0.9172037350095948,
+        "n_players": 156
+      }
+    }
+  }
+}

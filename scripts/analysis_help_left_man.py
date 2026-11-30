@@ -1,4 +1,4 @@
-"""Help by whom the helper leaves (writing request B1; Pelechrinis & Goldsberry 2021).
+"""Help by whom the helper leaves (Pelechrinis & Goldsberry 2021).
 
 For every help-B onset (events/help.parquet; definition D-018), the man the helper leaves
 (``man_off_id``) at the onset step:
@@ -14,7 +14,7 @@ Team early help (on-ball screens, help within 1 s; analysis_team_screen_defense.
 without early helps that leave a man in the corner, and without those that leave a corner man in
 the top threat tercile; Spearman correlation of team rates with the original.
 
-Review A1 (2026-10-30), added without changing the values above: the side of the man left,
+Added 2026-10-30, without changing the values above: the side of the man left,
 relative to the ball, at the help onset: strong (same side of the rim-to-rim line y = 25 as the
 ball), weak, or middle (ball within 4 ft of that line, side undefined); sensitivity with the
 side 1 s before the onset (a drive across the middle can flip it). Rates by location x side and
@@ -75,7 +75,7 @@ def boot_mean(v: np.ndarray, games: np.ndarray, rng) -> list[float]:
 def by_side(
     rep: dict, X: pl.DataFrame, E: pl.DataFrame, first: pl.DataFrame, S: pl.DataFrame, terc
 ) -> None:
-    """Review A1: everything by the side of the man left (separate random stream)."""
+    """Everything by the side of the man left (separate random stream)."""
     rng = np.random.default_rng(10)
     out: dict = {
         "sides": list(SIDES),

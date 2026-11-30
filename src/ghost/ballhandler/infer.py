@@ -1,4 +1,4 @@
-"""Ball-handler inference on raw 25 Hz frames (Phase 1, task 4).
+"""Ball-handler inference on raw 25 Hz frames (Phase 1).
 
 Rule (Phase 1 plan): at each frame the *candidate* handler is the nearest offensive
 player if they are within ``max_dist_ft`` of the ball and the ball is lower than ``max_ball_z_ft``;

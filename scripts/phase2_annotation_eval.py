@@ -1,10 +1,10 @@
-"""Phase 2 task 5: evaluate the matchup model and its events against the annotated possessions.
+"""Phase 2: evaluate the matchup model and its events against the annotated possessions.
 
 Inputs: the bundle given to annotators (data/annotations/bundles/<bundle>.json) and the files
 they saved (data/annotations/raw/<bundle>__<initials>.json). Only possessions marked ``done``.
 
 * Matchup lanes. Truth per defender and 5 Hz step = the model lane overridden by the annotator's
-  ``matchup`` segments (the tool's own rule). Compared (writing request A1a): the HMM lane (the
+  ``matchup`` segments (the tool's own rule). Compared: the HMM lane (the
   pre-label: strong / weak side weights, help state, stable path) and three baselines that never
   say "no man": min-residual (each step, the attacker whose rule position g_o O_k + g_b B + g_h H
   is nearest), nearest defender (each step, the nearest attacker; Keshri et al. 2019) and the
@@ -17,14 +17,14 @@ they saved (data/annotations/raw/<bundle>__<initials>.json). Only possessions ma
   starting within 2 steps (0.4 s). Precision, recall, F1 by type and kind; pre-label review
   counts (confirmed / edited / deleted); help kinds (annotated pre_positioned / leave_man /
   recovery_scramble) against model definitions A and B (D-018).
-* Intervals (review R1, 2026-11-02): 95 % intervals for frame accuracy (raw and population-
+* Intervals (2026-11-02): 95 % intervals for frame accuracy (raw and population-
   weighted) and event precision / recall / F1 from a bootstrap of possessions within strata, so
   the defender-steps and events of one possession move together (``intervals``).
 * Two annotators on the double-annotated possessions: lane agreement and event F1 between them.
 * B2 (D-030): when reports/phase2/<version>_all/event_hmm.json exists, the event-dependent HMM
   and its constant-switching refit are decoded on the bundle arrays and evaluated like the
   baselines (``event_hmm``, ``event_hmm_constant``; ``--no-b2`` skips them).
-* Blind subset (``--blind gd_v2_blind10``; writing request A1b): the same annotator labels 10
+* Blind subset (``--blind gd_v2_blind10``): the same annotator labels 10
   core possessions first without any model output, later again with the pre-labels. HMM and
   baseline accuracy against the blind and the assisted labels on the same steps (the difference
   is the anchoring of the pre-labels), lane agreement blind vs assisted, and event precision /

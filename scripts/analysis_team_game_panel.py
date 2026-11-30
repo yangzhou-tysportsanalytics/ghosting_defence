@@ -40,11 +40,11 @@ def panel(cfg: D.DataConfig) -> pl.DataFrame:
         pl.col("helped_3s").cast(pl.Float64).mean().alias("help_rate_3s"),
         pl.col("switched").cast(pl.Float64).mean().alias("switch_rate"),
     )
-    rates = rates.with_columns(  # help after 1 s but within 3 s (review A2.2)
+    rates = rates.with_columns(  # help after 1 s but within 3 s
         (pl.col("help_rate_3s") - pl.col("early_help_rate")).alias("late_help_rate")
     )
     led = D.L.ledger(cfg.version).filter(~pl.col("data_gap"))
-    # possessions with at least one on-ball screen, and half-court possessions (review A2.3)
+    # possessions with at least one on-ball screen, and half-court possessions
     P = pl.read_parquet(base / "possessions.parquet").select(
         ["poss_uid", "game_id", "possession_id", "is_transition"]
     )
@@ -175,7 +175,7 @@ def design_multi(df: pl.DataFrame, xs: list[str], fe: tuple[str, ...]) -> np.nda
 
 
 def extend(rep: dict, P: pl.DataFrame, y, w, boot_idx) -> None:
-    """Review A2 (2026-10-30): crossed-dependence inference, early vs 3 s help, outcome split by
+    """2026-10-30: crossed-dependence inference, early vs 3 s help, outcome split by
     screen possessions. Separate random streams, so the earlier results are unchanged."""
     rng = np.random.default_rng(10)
     scale = 100 * 0.10
