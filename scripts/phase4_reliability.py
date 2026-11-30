@@ -47,9 +47,13 @@ CONTEXTS = {
     "help_only": ("share_help",),
     # no context adjustment at all : the measure minus its mean
     "none": ("__none__",),
+    # check C of 2026-11-30 (docs/journal_v34_checks_definitions.md): the two offense shares from
+    # the offense's timing only (analysis_offense_timing_shares.py), no priority rule
+    "offense_timing": ("share_pre_screen_ot", "share_screen_ot"),
 }
 CONTEXT_SUFFIX = {"base": "", "phases": "_phases", "offense_phases": "_ophases",
-                  "help_only": "_helponly", "none": "_noadj"}  # fmt: skip
+                  "help_only": "_helponly", "none": "_noadj", "offense_timing": "_otiming"}  # fmt: skip
+OT_COVS = ["share_pre_screen_ot", "share_screen_ot"]
 
 
 def with_phases(df: pl.DataFrame, base) -> pl.DataFrame:
@@ -58,6 +62,10 @@ def with_phases(df: pl.DataFrame, base) -> pl.DataFrame:
         ["game_id", "possession_id", "def_id", *PHASE_COVS]
     )
     out = df.join(ph, on=["game_id", "possession_id", "def_id"], how="inner")
+    ot = base / "analysis" / "phase_context_otiming.parquet"
+    if ot.exists():  # offense-timing shares (context "offense_timing")
+        out = out.join(pl.read_parquet(ot).select(["game_id", "possession_id", "def_id", *OT_COVS]),
+                       on=["game_id", "possession_id", "def_id"], how="inner")  # fmt: skip
     if out.height != df.height:
         raise ValueError(f"phase shares missing for {df.height - out.height} rows")
     return out

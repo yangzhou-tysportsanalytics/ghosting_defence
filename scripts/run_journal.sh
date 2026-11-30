@@ -99,6 +99,31 @@ if run 7; then
   $PY scripts/analysis_measure_checks.py --set datesplit
 fi
 
+if run 9; then
+  echo "=== 9. checks of docs/journal_v34_checks_definitions.md"
+  $PY scripts/phase5_predictive_validity.py --context $CTX --save-rows > /dev/null
+  $PY scripts/phase5_predictive_validity.py --context $CTX --xfg-variant m3h --save-rows > /dev/null
+  $PY scripts/analysis_game_bootstrap_prediction.py
+  $PY scripts/analysis_timing_class_transitions.py
+  $PY scripts/analysis_primary_vs_nearest.py
+  $PY scripts/analysis_offense_timing_shares.py
+  for v in "" _excess _pit; do
+    $PY scripts/phase4_reliability.py --context offense_timing --ghost learned:$G$v
+    $PY scripts/phase4_hier.py --context offense_timing --ghost learned:$G$v --cell-variance game_clustered
+    $PY scripts/analysis_meta_metrics.py --context offense_timing --ghost learned:$G$v
+    $PY scripts/phase5_predictive_validity.py --context offense_timing --ghost learned:$G$v > /dev/null
+  done
+  $PY scripts/phase5_predictive_validity.py --context offense_timing --ghost learned:$G --trait nll_team > /dev/null
+  $PY scripts/phase4_reliability.py --context offense_timing
+  $PY scripts/phase4_hier.py --context offense_timing --cell-variance game_clustered
+  $PY scripts/analysis_meta_metrics.py --context offense_timing
+  $PY scripts/phase5_predictive_validity.py --context offense_timing > /dev/null
+  $PY scripts/phase5_predictive_validity.py --context offense_timing --trait dev_ft > /dev/null
+  $PY scripts/analysis_journal_v21_summary.py --otiming
+  $PY scripts/analysis_measure_checks.py --set otiming
+  $PY scripts/analysis_offense_timing_compare.py
+fi
+
 if run 8; then
   echo "=== 8. supplement summary, tables and figures"
   $PY scripts/analysis_supp_ophases_values.py

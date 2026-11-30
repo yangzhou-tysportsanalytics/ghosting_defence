@@ -1,0 +1,538 @@
+{
+  "game_set": "all",
+  "n_rows_possession_defender": 443393,
+  "n_players_total": 447,
+  "n_players_ge_300": 348,
+  "metrics": {
+    "nll_ind": {
+      "context_r2": 0.19962524802830428,
+      "split_half_r_raw": 0.8932669183852275,
+      "split_half_r_adjusted": 0.8909274293916096,
+      "spearman_brown_adjusted": 0.942317949957771,
+      "split_half_r_player_within_team": 0.8629490775772791,
+      "spearman_brown_player_within_team": 0.9264333501799457,
+      "split_half_r_team_effect": 0.9243115342920593,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.40379415614256386,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.563583316090528,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.7080589648830145,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.7805302001164056,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.8231123816411465,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.8726274545044472,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.8893107693163217,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.025911695223392428,
+        "by_position": {
+          "C": {
+            "r": 0.8477625001543173,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.8936037019132681,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.8988586476393021,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.3665550284538503,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.5551643488923332,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.6966309603666533,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.7804942994232196,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.8204010802865019,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.8653685077443406,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.006882197750148681,
+        "var_player_within_team": 0.018096095119369097,
+        "var_total_possession_level": 0.939220231942126,
+        "share_team_of_systematic": 0.275527146154466
+      },
+      "decision_rule": "player effects reportable"
+    },
+    "nll_team": {
+      "context_r2": 0.1823519753934113,
+      "split_half_r_raw": 0.9630388943011925,
+      "split_half_r_adjusted": 0.9473333888083352,
+      "spearman_brown_adjusted": 0.9729544969062056,
+      "split_half_r_player_within_team": 0.939815528026354,
+      "spearman_brown_player_within_team": 0.9689741260938972,
+      "split_half_r_team_effect": 0.9644115964770262,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.6238888459523521,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.7580486882817016,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.8534982833350819,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.8940064581894142,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.9183894475522839,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.938830785405394,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.9391998442264218,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.16034732055037293,
+        "by_position": {
+          "C": {
+            "r": 0.9180262218707598,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.9579371071478668,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.9234566226708993,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.5760570691923546,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.7215898527983968,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.8402300824581372,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.8844364717862128,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.9115824843612318,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.9325074465126495,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.004048755230361303,
+        "var_player_within_team": 0.02098298405058161,
+        "var_total_possession_level": 0.3857581515158166,
+        "share_team_of_systematic": 0.16174486258906062
+      },
+      "decision_rule": "player effects reportable"
+    },
+    "d_mean": {
+      "context_r2": 0.22324938122143811,
+      "split_half_r_raw": 0.8340301550543969,
+      "split_half_r_adjusted": 0.8341691891129478,
+      "spearman_brown_adjusted": 0.9095880511615986,
+      "split_half_r_player_within_team": 0.789549748363299,
+      "spearman_brown_player_within_team": 0.8824004463529577,
+      "split_half_r_team_effect": 0.8829361225858515,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.23489280100727433,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.3912968858940665,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.5454678961873475,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.651776391150344,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.7202994062338783,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.788986043624822,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.8308619996728916,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.0380165961810397,
+        "by_position": {
+          "C": {
+            "r": 0.8086322782347197,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.817513827194562,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.8484862913309804,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.24530642848283377,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.3580023112884362,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.5507386400810483,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.6458078223291615,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.7084230303824801,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.787965435874588,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.013391193170775022,
+        "var_player_within_team": 0.031600076316095536,
+        "var_total_possession_level": 3.317264331410238,
+        "share_team_of_systematic": 0.2976398159799173
+      },
+      "decision_rule": "player effects reportable"
+    },
+    "d_mode": {
+      "context_r2": 0.19846143156054263,
+      "split_half_r_raw": 0.8334448411708837,
+      "split_half_r_adjusted": 0.82603333978159,
+      "spearman_brown_adjusted": 0.9047297459315732,
+      "split_half_r_player_within_team": 0.7815548800881605,
+      "spearman_brown_player_within_team": 0.8773851300606414,
+      "split_half_r_team_effect": 0.8944955387841017,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.21590241117234651,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.3749098477472572,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.559669768836957,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.6604385006802913,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.7256867923120629,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.792794437300851,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.8190972028077893,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.0494091988211206,
+        "by_position": {
+          "C": {
+            "r": 0.8226001595883161,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.8085435012117647,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.8290113004822284,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.2131632150219886,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.3730167984069534,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.5436145101211531,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.642617061480101,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.7170008698614512,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.7878033448941457,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.0065426757600338115,
+        "var_player_within_team": 0.015630754109718956,
+        "var_total_possession_level": 1.614778993118966,
+        "share_team_of_systematic": 0.2950682775946544
+      },
+      "decision_rule": "player effects reportable"
+    },
+    "dev_ft": {
+      "context_r2": 0.14951986272285678,
+      "split_half_r_raw": 0.9516691816905877,
+      "split_half_r_adjusted": 0.9316903266286022,
+      "spearman_brown_adjusted": 0.9646373580538558,
+      "split_half_r_player_within_team": 0.9226795995024734,
+      "spearman_brown_player_within_team": 0.9597850830073119,
+      "split_half_r_team_effect": 0.9297506328206847,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.5420380103176242,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.6993276807185164,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.8137071856517073,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.8588908962404224,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.88890577512227,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.9151754626220377,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.9208602007404191,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.1479178705489348,
+        "by_position": {
+          "C": {
+            "r": 0.8855263351651985,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.9404314265074779,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.9117142161310303,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.4941546020167359,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.6573894734881817,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.7857085772753092,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.8441106784334306,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.8724554874010174,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.9022578620784379,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.00535542036544544,
+        "var_player_within_team": 0.030341647926914544,
+        "var_total_possession_level": 0.7406917356209191,
+        "share_team_of_systematic": 0.15002409502047614
+      },
+      "decision_rule": "player effects reportable"
+    },
+    "sag_ft": {
+      "context_r2": 0.09972552066626172,
+      "split_half_r_raw": 0.9671884336359275,
+      "split_half_r_adjusted": 0.9576154888864418,
+      "spearman_brown_adjusted": 0.9783489089894422,
+      "split_half_r_player_within_team": 0.9543781839145135,
+      "spearman_brown_player_within_team": 0.9766566079886808,
+      "split_half_r_team_effect": 0.9424115154978011,
+      "n_players": 348,
+      "stability_curve_adjusted": {
+        "25": {
+          "r": 0.7859120940516302,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.8722195517153135,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.9181561659371097,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.9357980674359674,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.9450157116304071,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.9545539699587009,
+          "n_players": 271
+        }
+      },
+      "within_position": {
+        "split_half_r_within_position": 0.9216574115388544,
+        "n_players": 348,
+        "share_player_variance_explained_by_position": 0.47314627629353057,
+        "by_position": {
+          "C": {
+            "r": 0.9267903512409089,
+            "n_players": 49
+          },
+          "F": {
+            "r": 0.9340525091393054,
+            "n_players": 143
+          },
+          "G": {
+            "r": 0.9064771443743539,
+            "n_players": 156
+          }
+        }
+      },
+      "stability_curve_within_position": {
+        "25": {
+          "r": 0.6475584511429916,
+          "n_players": 406
+        },
+        "50": {
+          "r": 0.7711947631670668,
+          "n_players": 388
+        },
+        "100": {
+          "r": 0.8536869037484841,
+          "n_players": 353
+        },
+        "150": {
+          "r": 0.8876213401903004,
+          "n_players": 327
+        },
+        "200": {
+          "r": 0.9024376311198774,
+          "n_players": 309
+        },
+        "300": {
+          "r": 0.9139947499912771,
+          "n_players": 271
+        }
+      },
+      "variance_shares_adjusted": {
+        "var_team_effect": 0.03311431418887336,
+        "var_player_within_team": 0.37140850762110006,
+        "var_total_possession_level": 2.725461381736041,
+        "share_team_of_systematic": 0.08186018786457733
+      },
+      "decision_rule": "player effects reportable"
+    }
+  },
+  "context": "offense_timing",
+  "ghost": "learned:cf_gpu_d128_lr1e-3"
+}

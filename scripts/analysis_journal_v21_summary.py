@@ -11,6 +11,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import polars as pl
@@ -30,10 +31,8 @@ def L(p: Path):
 
 
 def rule(spec: str) -> dict:
-    sx = "_phases" if spec == "phases" else "_ophases"
-    mm = L(A / ("meta_metrics.json" if spec == "phases" else "meta_metrics_ophases.json"))[
-        "metrics"
-    ]
+    sx = f"_{spec}"  # phases, ophases, otiming (check C of 2026-11-30)
+    mm = L(A / ("meta_metrics.json" if spec == "phases" else f"meta_metrics{sx}.json"))["metrics"]
     rel, pos = (
         L(R4 / f"reliability{sx}.json")["metrics"],
         L(R4 / f"reliability_within_position{sx}.json"),
@@ -76,7 +75,7 @@ def rule(spec: str) -> dict:
 
 
 def learned(spec: str) -> dict:
-    sx = "_phases" if spec == "phases" else "_ophases"
+    sx = f"_{spec}"
     out = {}
     for name, v, met, pvs in (("excess", "_excess", "nll_ind", "_excess"), ("departure", "", "nll_ind", ""),
                               ("pit", "_pit", "nll_ind", "_pit"), ("team_ghost", "", "nll_team", "_team")):  # fmt: skip
@@ -85,7 +84,7 @@ def learned(spec: str) -> dict:
         mmf = A / (
             f"meta_metrics_learned_{CF}{v}.json"
             if spec == "phases"
-            else f"meta_metrics_learned_{CF}{v}_ophases.json"
+            else f"meta_metrics_learned_{CF}{v}{sx}.json"
         )
         mm = L(mmf)["metrics"][f"{met}_within_team"]
         pvf = R5 / f"predictive_validity{sx}_learned_{CF}{pvs}.json"
@@ -112,7 +111,7 @@ def learned(spec: str) -> dict:
             d["independence_ci95"] = mm["independence_ci95_player_bootstrap"][
                 "position_height_guarded_threat"
             ]
-            m3h = R5 / f"predictive_validity_ophases_m3h_learned_{CF}{pvs}.json"
+            m3h = R5 / f"predictive_validity{sx}_m3h_learned_{CF}{pvs}.json"
             if m3h.exists():
                 pm = L(m3h)["player_level"]
                 d["pred_xfg_height_within_position"] = [
@@ -139,6 +138,17 @@ def rank_corr(spec_sfx: str) -> dict:
 
 
 def main() -> None:
+    if "--otiming" in sys.argv:  # check C of 2026-11-30: offense-timing shares, separate file
+        rep = {
+            "offense_timing": {
+                "rule": rule("otiming"),
+                "learned": learned("otiming"),
+                "rank_corr_effects_vs_departure": rank_corr("_otiming_gclust"),
+            }
+        }
+        Path(A / "journal_v21_measures_summary_otiming.json").write_text(json.dumps(rep, indent=1))
+        print(json.dumps(rep, indent=1, default=float)[:4000])
+        return
     rep = {"offense_phases": {"rule": rule("ophases"), "learned": learned("ophases"),
                               "rank_corr_effects_vs_departure": rank_corr("_ophases_gclust")},
            "phases": {"rule": rule("phases"), "learned": learned("phases"),

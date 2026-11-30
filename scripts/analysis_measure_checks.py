@@ -71,6 +71,9 @@ SETS = {
                    "departure": f"_ophases_learned_{CF}_datesplit",
                    "pit": f"_ophases_learned_{CF}_pit_datesplit", "sag": "_ophases_datesplit"},
                   "_datesplit", "measure_checks_datesplit.json"),
+    # check C of 2026-11-30 (docs/journal_v34_checks_definitions.md): offense-timing shares
+    "otiming": ({k: v.replace("_ophases", "_otiming") for k, v in MEASURES.items()
+                 if k != "departure_winsorised"}, "_otiming", "measure_checks_otiming.json"),
 }  # fmt: skip
 OUTCOME = "xfg_m3_cf_resid"
 MIN_TRAIT, MIN_SHOTS, B = 150, 30, 2000

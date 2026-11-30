@@ -1,0 +1,110 @@
+{
+ "definitions": "docs/journal_v34_checks_definitions.md",
+ "n_attributed_shots": 47950,
+ "n_without_nearest_defender": 0,
+ "share_agree": 0.7898852971845672,
+ "by_flags": {
+  "switch_0_help_0": {
+   "n": 9635,
+   "share_of_shots": 0.20093847758081335,
+   "share_agree": 0.9628437986507524
+  },
+  "switch_0_help_1": {
+   "n": 12832,
+   "share_of_shots": 0.2676120959332638,
+   "share_agree": 0.8662718204488778
+  },
+  "switch_1_help_0": {
+   "n": 8009,
+   "share_of_shots": 0.1670281543274244,
+   "share_agree": 0.793856910975153
+  },
+  "switch_1_help_1": {
+   "n": 17474,
+   "share_of_shots": 0.36442127215849845,
+   "share_agree": 0.6366029529586815
+  }
+ },
+ "share_agree_any_switch": 0.6860259781030491,
+ "share_agree_any_help": 0.733848082887877,
+ "share_agree_neither": 0.9628437986507524,
+ "n_agreeing_shots": 37875,
+ "player_level": {
+  "sag": {
+   "xfg_m3_all_shots": {
+    "trait0_outcome1": {
+     "n_players": 298,
+     "pooled": 0.2861419292700296,
+     "within_position": 0.15286645721428327
+    },
+    "trait1_outcome0": {
+     "n_players": 292,
+     "pooled": 0.28706440780572734,
+     "within_position": 0.12911203513897931
+    }
+   },
+   "xfg_m3_agreeing_shots": {
+    "trait0_outcome1": {
+     "n_players": 264,
+     "pooled": 0.26951587762262846,
+     "within_position": 0.08570785696117499
+    },
+    "trait1_outcome0": {
+     "n_players": 264,
+     "pooled": 0.3466532749838582,
+     "within_position": 0.16546967631693937
+    }
+   },
+   "xfg_m3h_all_shots": {
+    "trait0_outcome1": {
+     "n_players": 298,
+     "pooled": -0.3395797212546556,
+     "within_position": -0.021645151204532587
+    },
+    "trait1_outcome0": {
+     "n_players": 292,
+     "pooled": -0.351331954521377,
+     "within_position": 0.000268468280014826
+    }
+   },
+   "xfg_m3h_agreeing_shots": {
+    "trait0_outcome1": {
+     "n_players": 264,
+     "pooled": -0.5188607504125117,
+     "within_position": -0.13355660051262316
+    },
+    "trait1_outcome0": {
+     "n_players": 264,
+     "pooled": -0.46192827188594454,
+     "within_position": -0.05247735262083493
+    }
+   }
+  },
+  "excess": {
+   "xfg_m3_all_shots": {
+    "trait0_outcome1": {
+     "n_players": 298,
+     "pooled": 0.23792752330832279,
+     "within_position": 0.2489751275861576
+    },
+    "trait1_outcome0": {
+     "n_players": 292,
+     "pooled": 0.12712189954080838,
+     "within_position": 0.13629946600357734
+    }
+   },
+   "xfg_m3_agreeing_shots": {
+    "trait0_outcome1": {
+     "n_players": 264,
+     "pooled": 0.23795368129968889,
+     "within_position": 0.24625804642305105
+    },
+    "trait1_outcome0": {
+     "n_players": 264,
+     "pooled": 0.1611880335748619,
+     "within_position": 0.17504385993517205
+    }
+   }
+  }
+ }
+}

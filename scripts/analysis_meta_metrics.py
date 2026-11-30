@@ -124,7 +124,7 @@ def external(pt: pl.DataFrame, ext: pl.DataFrame, disc: float) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ghost", default="rule", help='"rule" or "learned:<name>"')
-    ap.add_argument("--context", default="phases", choices=["phases", "offense_phases", "none"],
+    ap.add_argument("--context", default="phases", choices=["phases", "offense_phases", "offense_timing", "none"],
                     help="phases = main specification (D-021); offense_phases = offense phases only (D-038)")  # fmt: skip
     args = ap.parse_args()
     cfg = D.DataConfig.load(game_set="all")

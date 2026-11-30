@@ -2,7 +2,8 @@
 
 For each section of the manuscript and its supplement, the result files (and, where useful, the
 keys inside them) that every printed number is read from, as recorded next to the text while it
-was written. Paths are relative to the repository root. A file named without a directory is in
+was written (draft v5.3; the notes of the checks of 2026-11-30 were added from the result
+files). Paths are relative to the repository root. A file named without a directory is in
 `reports/phase4/v1.6_all/`, `reports/phase5/v1.6_all/`, `reports/analysis/` or `reports/phase3/`
 (`git ls-files | grep <name>` finds it). Braces list variants, e.g. `predictive_validity_ophases{,_learned_cf_gpu_d128_lr1e-3}`.
 The script that writes each file is named in its docstring and in the README tables;
@@ -40,11 +41,13 @@ learned-ghost steps. Tables are written by `scripts/make_journal_tables.py` and
 ## 4.3 Sag, role and shot quality
 
 - Supplement E.4–E.6 (Table S17: 0.92 / 0.85 at 100 possessions); journal_v21_measures_summary.json (position share 0.473); hier_ophases_gclust.json (7.8 % [7.1, 8.6]; 349 cells, one player traded); predictive_validity_phases*.json (0.45 / 0.43; 0.29 / 0.29; 0.15 / 0.13; with height −0.02 / 0.00)
+- reports/analysis/primary_vs_nearest.json share_agree (0.790: primary = nearest defender on 79 % of 47,950 attributed shots); player_level.sag.xfg_m3_agreeing_shots, xfg_m3h_agreeing_shots (pattern on the agreeing shots; scripts/analysis_primary_vs_nearest.py)
 
 ## 4.4 What changes when the entropy is removed?
 
 - departure_spread.json (r2 0.281 / 0.203); measure_checks.json (corr 0.056; role share of entropy 0.74; +0.077 [0.044, 0.113]; outcome reliability 0.33 [0.22, 0.44]; disattenuated 0.337 [0.170, 0.504]); journal_v21_measures_summary.json (rank corr with departure effects 0.942); predictive_validity_phases_m3h*.json (0.33 / 0.22); measure_checks_datesplit.json (0.21 [0.09, 0.33], 278; +0.084 [0.037, 0.130]); nohelp_players.json (0.988; 0.53 / 0.49); measure_checks_nohelp.json (+0.097 [0.058, 0.141])
 - predictive_validity_phases_learned_cf_gpu_d128_lr1e-3.json (0.32 ft, 1.27 pp per SD); predictive_validity_phases_nodef_learned_cf_gpu_d128_lr1e-3.json (0.66); player_validity_journal.json (excess p 0.007)
+- reports/analysis/game_bootstrap_prediction.json paired_differences.excess_minus_departure.pooled.{ci95 [0.039, 0.090], bc_ci95 [0.065, 0.109]} (games resampled within each half, 2,000 draws, conditional on the fitted ghosts and shot model; scripts/analysis_game_bootstrap_prediction.py)
 
 ## 5. Help after a ball screen
 
@@ -54,6 +57,7 @@ learned-ghost steps. Tables are written by `scripts/make_journal_tables.py` and
 
 - reports/analysis/ghost_help_dyadic.json (filtered) and panel_dyadic.json (raw), as paper/tables/help_ghost_filtered.tex and help_panel_dyadic.tex
 - reports/analysis/timing_contrast_difference.json (+3.26 [1.72, 4.81]; +2.59 [0.45, 4.73]; CGM +3.26 [0.33, 6.20], +2.59 [−0.39, 5.58]); Supplement H.7 (36 %; −1.28 [−2.75, 0.18]; −0.87 [−1.81, 0.07]; selection-adjusted p 0.14 / 0.042); ghost_help_dyadic_b9999.json (p 0.49 / 0.49, 0.48 / 0.49); team_validity.json (r −0.46 [−0.71, −0.12], Bonferroni 0.059)
+- reports/analysis/timing_class_transitions.json counts_raw_x_filtered (early: 6,052 early / 747 late / 19,406 none of 26,205 = 74 % none, 2.9 % late; late: 4,200 late / 14,391 none of 18,591 = 77 % none; 747 = 0.8 % of 93,453 screens); panel_without_early_to_late.filtered.team_fe.early_minus_late (+0.97 [−1.75, 3.69]) (scripts/analysis_timing_class_transitions.py)
 
 ## A.1 Data
 
@@ -104,6 +108,8 @@ learned-ghost steps. Tables are written by `scripts/make_journal_tables.py` and
 ## C.1 Rule ghost and deviations
 
 - reports/phase4/v1.6_all/reliability.json, reliability_phases.json metrics.*.context_r2 (sag 0.098 / 0.128; dev 0.149 / 0.1549)
+- reports/analysis/offense_timing_shares.json man_steps_in_indicator_by_priority_label.{screen.share_reassigned_help_closeout_recovery 0.119, pre_screen 0.023} (scripts/analysis_offense_timing_shares.py)
+- reports/analysis/offense_timing_compare.json table3.*.{old, new} and changed_at_two_decimals (departure independence 0.95 → 0.94, pooled prediction 0.16 / 0.05 → 0.15 / 0.05; every cell within 0.01); measure_checks_otiming.json paired_differences.excess_minus_departure.pred (0.079); journal_v21_measures_summary_otiming.json offense_timing.rule.sag_ft.hier_team_share (7.8 %) (context offense_timing of scripts/phase4_reliability.py; scripts/analysis_offense_timing_compare.py)
 
 ## C.2 Score, clock and garbage time
 
@@ -180,6 +186,8 @@ learned-ghost steps. Tables are written by `scripts/make_journal_tables.py` and
 - reports/phase5/v1.6_all/predictive_validity_phases_learned_cf_gpu_d128_lr1e-3.json possession_level.{def1_ft, xfg_m3_cf, xfg_m3_cf__with_rule_terms}.*.per_sd; player_level.*.xfg_m3_cf(__within_position).{rho, ci95}
 - reports/analysis/nohelp_variants.json; reports/phase4/v1.6_all/reliability_learned_cf_gpu_d128_lr1e-3{,_excess,_pit}_nohelp_ophases.json; hier_learned_*_nohelp_ophases_gclust.json; reports/analysis/meta_metrics_learned_*_nohelp_ophases.json; reports/phase5/v1.6_all/predictive_validity_ophases_learned_*_nohelp.json; reports/analysis/measure_checks_nohelp.json; reports/analysis/nohelp_players.json
 - reports/analysis/measure_checks_datesplit.json (analysis_measure_checks.py --set datesplit); reports/phase5/v1.6_all/predictive_validity_ophases{,_learned_cf_gpu_d128_lr1e-3{,_excess,_pit}}_datesplit.json (phase5_predictive_validity.py --split date; cutoff 2015-12-09)
+- Game-level resampling: reports/analysis/game_bootstrap_prediction.json measures.{excess, departure, pit}.{fwd, rev, pooled}{, _ci95, _bc.bc_ci95}, n_players_draws_quantiles_5_50_95 (medians 281 / 280), paired_differences.{excess_minus_departure, pit_minus_departure}.pooled (scripts/analysis_game_bootstrap_prediction.py; definitions docs/journal_v34_checks_definitions.md)
+- Primary and nearest defender: reports/analysis/primary_vs_nearest.json share_agree 0.790, by_flags.*.share_agree (96.3 / 86.6 / 79.4 / 63.7 %), n_agreeing_shots 37,875, player_level.{sag, excess}.*_agreeing_shots (264 players each direction) (scripts/analysis_primary_vs_nearest.py)
 
 ## F.1 Departure as a log score: derivations
 
@@ -232,6 +240,7 @@ learned-ghost steps. Tables are written by `scripts/make_journal_tables.py` and
 ## H.6 Ghost-expected help
 
 - reports/analysis/timing_contrast_difference.json (scripts/analysis_timing_contrast_difference.py)
+- Which screens change timing class: reports/analysis/timing_class_transitions.json counts_raw_x_filtered, per_team_game_share, panel_full and panel_without_early_to_late.{raw, filtered}.{team_fe, team_and_opponent_fe} (filtered late −2.73 [−4.73, −0.73], −2.59 [−4.61, −0.57]; early − late +0.97 [−1.75, 3.69], +1.01 [−1.17, 3.18]; raw rows change by at most 0.051) (scripts/analysis_timing_class_transitions.py)
 
 ## Methods
 

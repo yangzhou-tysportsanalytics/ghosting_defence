@@ -388,3 +388,10 @@ check, all on test games, so it is a held-out check of the matchup model and of 
   ghost (`analysis_visible_help_calibration.py`), player measures without the help-state steps
   (`analysis_nohelp_variants.py`, `analysis_nohelp_players.py`), and forward prediction by date
   (`phase5_predictive_validity.py --split date`).
+- Four further checks, definitions committed before computing
+  (`docs/journal_v34_checks_definitions.md`): game-level resampling of the cross-half prediction
+  (`analysis_game_bootstrap_prediction.py`), screens that change timing class under the ghost
+  filter (`analysis_timing_class_transitions.py`), phase shares built from the offense's timing
+  alone (`analysis_offense_timing_shares.py`, context `offense_timing`; the main specification of
+  D-038 is kept), and primary vs nearest defender at the release
+  (`analysis_primary_vs_nearest.py`).

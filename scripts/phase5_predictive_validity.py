@@ -186,6 +186,9 @@ def main() -> None:
     ap.add_argument("--split", default="parity", choices=["parity", "date"],
                     help="halves: odd / even games (default), or games before / from the median "
                     "date (check 3; 'parity' 0 = early, 1 = late; *_datesplit.json)")  # fmt: skip
+    ap.add_argument("--save-rows", action="store_true",
+                    help="also write the per-shot rows and the per-(possession, defender) adjusted "
+                    "trait (private, pv_players/rows<sfx>.parquet, poss<sfx>.parquet)")  # fmt: skip
     args = ap.parse_args()
     learned = args.ghost.split(":", 1)[1] if args.ghost.startswith("learned:") else None
     cfg = D.DataConfig.load(game_set="all")
@@ -398,6 +401,12 @@ def main() -> None:
     pdir.mkdir(exist_ok=True)
     keep_tr.write_parquet(pdir / f"traits{sfx}.parquet")
     keep_oc.write_parquet(pdir / f"outcomes{sfx}.parquet")
+    if args.save_rows:  # journal checks of 2026-11-30 (docs/journal_v34_checks_definitions.md)
+        V.select(["game_id", "event_uid", "possession_id", "primary_def_id", "parity", "pre_steps",
+                  *[f"{y}_resid" for y in outcomes], *outcomes]).write_parquet(
+            pdir / f"rows{sfx}.parquet")  # fmt: skip
+        dev.select(["game_id", "possession_id", "def_id", "defense_team_id", "parity",
+                    pl.col("sag_adj").alias("trait")]).write_parquet(pdir / f"poss{sfx}.parquet")  # fmt: skip
     print(json.dumps(rep, indent=1))
 
 

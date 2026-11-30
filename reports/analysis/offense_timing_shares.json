@@ -1,0 +1,40 @@
+{
+ "definitions": "docs/journal_v34_checks_definitions.md",
+ "n_rows": 443393,
+ "n_rows_phase_table": 443393,
+ "n_rows_matched": 443393,
+ "man_steps_in_indicator_by_priority_label": {
+  "screen": {
+   "n_man_steps": 3163869,
+   "help": 0.06120828643663818,
+   "closeout": 0.0011090851106667185,
+   "recovery": 0.05684717034744485,
+   "screen": 0.8808354581052502,
+   "pre_screen": 0.0,
+   "other": 0.0,
+   "share_reassigned_help_closeout_recovery": 0.11916454189474975
+  },
+  "pre_screen": {
+   "n_man_steps": 7021412,
+   "help": 0.0090515981685735,
+   "closeout": 0.0007000016520893518,
+   "recovery": 0.012830182874897528,
+   "screen": 0.0,
+   "pre_screen": 0.9774182173044397,
+   "other": 0.0,
+   "share_reassigned_help_closeout_recovery": 0.022581782695560382
+  }
+ },
+ "old_vs_new": {
+  "screen": {
+   "mean_old": 0.13404314362282724,
+   "mean_new": 0.15227933160020796,
+   "pearson": 0.8958569117812907
+  },
+  "pre_screen": {
+   "mean_old": 0.2989691540233904,
+   "mean_new": 0.3071545500155211,
+   "pearson": 0.9684298872632203
+  }
+ }
+}
